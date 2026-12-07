@@ -1012,6 +1012,7 @@ body.values-hidden .hero-prev-val,body.values-hidden .hero-prev small,body.value
 .dash-mini-acc{min-width:0 !important;}
 
 /* ═══ Contas, desfazer e fixas (dez/2026) ═══ */
+.toast.acao:not(.show){pointer-events:none !important;}
 .toast.acao{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;}
 .toast.acao button{background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;padding:8px 14px;border-radius:20px;}
 .acc-prev{margin-top:10px;font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;position:relative;z-index:1;}
@@ -1027,6 +1028,27 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
 .fixas-resumo div{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px;}
 .fixas-resumo span{display:block;font-size:.64rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px;}
 .fixas-resumo b{font-size:.9rem;}
+
+/* ═══ Seletor com busca (dez/2026) ═══ */
+.pick-btn{width:100%;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:13px 14px;color:var(--white);font-size:.95rem;font-weight:600;text-align:left;}
+.pick-btn i{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.pick-btn .tx{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pick-btn small{color:var(--muted);font-weight:500;}
+.pick-btn .ar{color:var(--muted);font-size:.8rem;}
+.pick-btn:active{background:var(--surface2);}
+#modal-picker .modal-box{max-height:85vh;display:flex;flex-direction:column;}
+.picker-busca{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;color:var(--white);font-size:.95rem;margin-bottom:10px;}
+.picker-busca:focus{outline:none;border-color:var(--blue);}
+.picker-lista{overflow-y:auto;flex:1;min-height:120px;}
+.picker-item{display:flex;align-items:center;gap:11px;padding:13px 6px;border-bottom:1px solid var(--border);cursor:pointer;}
+.picker-item:active{background:var(--surface2);}
+.picker-item i{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.picker-item .tx{flex:1;font-size:.93rem;font-weight:600;}
+.picker-item .tx small{display:block;color:var(--muted);font-weight:500;font-size:.75rem;}
+.picker-item .ck{color:var(--blue);font-weight:800;}
+.picker-letra{font-size:.7rem;font-weight:800;color:var(--muted);padding:10px 6px 2px;}
+.picker-vazio{color:var(--muted);font-size:.85rem;padding:16px 6px;}
+.recorr-item .li-body{cursor:pointer;}
 </style>
 </head>
 <body class="values-hidden">
@@ -1576,7 +1598,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <button class="modal-close" onclick="closeModal('modal-recorrentes')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title">🔁 Contas recorrentes</div>
     <p style="color:var(--muted);font-size:.78rem;margin:-8px 0 14px;line-height:1.4;">
-      Marque "Repetir todo mês" ao criar/editar uma conta em Pagar ou Receber. A partir daí, ela nasce sozinha em cada novo mês. Aqui você pode pausar ou excluir os modelos ativos.
+      Marque "Repetir todo mês" ao criar/editar uma conta em Pagar ou Receber. A partir daí, ela nasce sozinha em cada novo mês. Toque numa recorrente para editar; o círculo pausa ou reativa.
     </p>
     <div class="field">
       <label>Provisionar quantos meses à frente?</label>
@@ -1816,6 +1838,38 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
 
 <div class="toast" id="toast"></div>
 
+<!-- ═══ MODAL: Editar conta recorrente ═══ -->
+<div class="modal-overlay" id="modal-rec-edit">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-rec-edit')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    <div class="modal-title" id="rec-edit-titulo">Editar recorrente</div>
+    <input type="hidden" id="rec-edit-tipo"><input type="hidden" id="rec-edit-id">
+    <div class="valor-hero"><span>R$</span><input type="text" id="rec-edit-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
+    <div class="field"><label id="rec-edit-pess-label">Fornecedor</label><input type="text" id="rec-edit-pess" autocomplete="off"></div>
+    <div class="field"><label>Descrição <span style="text-transform:none;font-weight:500">(opcional)</span></label><input type="text" id="rec-edit-desc"></div>
+    <div class="field"><label>Todo dia</label><input type="number" id="rec-edit-dia" min="1" max="31" inputmode="numeric"></div>
+    <div class="field"><label>Categoria</label><div id="rec-edit-cat-btn"></div><select id="rec-edit-cat" hidden></select></div>
+    <div class="field"><label>Conta</label><div id="rec-edit-conta-btn"></div><select id="rec-edit-conta" hidden></select></div>
+    <div class="checkbox-field"><input type="checkbox" id="rec-edit-aplicar" checked><label for="rec-edit-aplicar">Atualizar também os próximos lançamentos ainda em aberto</label></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-rec-edit')">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarRecorrenteEdit()">💾 Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Seletor com busca ═══ -->
+<div class="modal-overlay" id="modal-picker">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-picker')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    <div class="modal-title" id="picker-titulo">Escolher</div>
+    <input type="text" class="picker-busca" id="picker-busca" placeholder="🔎 Buscar…" autocomplete="off" oninput="renderPicker()">
+    <div class="picker-lista" id="picker-lista"></div>
+  </div>
+</div>
+
 <!-- ═══ FIREBASE — Sincronização em Nuvem (opcional) ═══════════
      Mesmo padrão do projeto Gerenciador UFG: localStorage é a
      fonte instantânea (offline-first); o Firestore sincroniza em
@@ -1907,6 +1961,7 @@ function fbStartSync(){
     if(d.updatedAt === _fbLastWriteTs) return;
     finData = d.data;
     localStorage.setItem(KEY, JSON.stringify(finData));
+    try{ if(limparRecorrentesParaTras(finData)) setTimeout(()=>saveData(finData), 0); }catch(e){}
     renderAll();
     setSyncStatus('synced');
     hideSkeleton();
@@ -2097,6 +2152,7 @@ function initData(){
 // vale a pena esperar a 1ª sincronização do Firestore antes de mostrar a tela.
 const IS_FRESH_DEVICE = (loadData() === null);
 let finData = initData();
+if(typeof limparRecorrentesParaTras==='function'){ try{ if(limparRecorrentesParaTras(finData)) saveData(finData); }catch(e){} }
 let curYear  = new Date().getFullYear();
 let curMonth = new Date().getMonth(); // 0-indexed
 let activeTab = 'dashboard';
@@ -2128,7 +2184,7 @@ function curMonthData(){
   if(!md.transfNextId) md.transfNextId = 1;
   // Mês sendo visitado pela 1ª vez: gera as contas recorrentes ativas
   // (fatura de cartão, aluguel, salário etc.) automaticamente neste mês.
-  if(mesNovo){ gerarRecorrentes(curYear, curMonth, md); saveData(finData); }
+  if(mesNovo && !mesPassado(curYear, curMonth)){ gerarRecorrentes(curYear, curMonth, md); saveData(finData); }
   return md;
 }
 
@@ -3616,8 +3672,8 @@ function renderRecorrentes(){
       <div class="li-check pagar ${r.ativo?'checked':''}" onclick="toggleRecorrentePagar(${r.id})">
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
-      <div class="li-body">
-        <div class="li-title">${escapeHtml(tituloLanc(r))}</div>
+      <div class="li-body" onclick="editarRecorrente('pagar',${r.id})">
+        <div class="li-title">${escapeHtml(tituloLanc(r))} <span style="opacity:.5;font-size:.8em">✏️</span></div>
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(r.cat||'Outros')}</span><span>Todo dia ${r.dia}${r.ativo?` · próx. ${proximaDataDia(r.dia)}`:' · pausada'}</span><span>${contaNome(r.contaId)}</span></div>
       </div>
       <div class="li-val pagar">${fmtMoney(r.val)}</div>
@@ -3634,8 +3690,8 @@ function renderRecorrentes(){
       <div class="li-check ${r.ativo?'checked':''}" onclick="toggleRecorrenteReceber(${r.id})">
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
-      <div class="li-body">
-        <div class="li-title">${escapeHtml(tituloLanc(r))}</div>
+      <div class="li-body" onclick="editarRecorrente('receber',${r.id})">
+        <div class="li-title">${escapeHtml(tituloLanc(r))} <span style="opacity:.5;font-size:.8em">✏️</span></div>
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(r.cat||'Outros')}</span><span>Todo dia ${r.dia}${r.ativo?` · próx. ${proximaDataDia(r.dia)}`:' · pausada'}</span><span>${contaNome(r.contaId)}</span></div>
       </div>
       <div class="li-val receber">${fmtMoney(r.val)}</div>
@@ -3972,8 +4028,8 @@ function openTransferenciaModal(origemId){
 function renderChipsTransf(){
   ['origem','destino'].forEach(lado=>{
     const sel = document.getElementById('transf-'+lado);
-    document.getElementById(`transf-${lado}-chips`).innerHTML = contasAtivas(sel.value).map(c=>
-      `<button type="button" class="pchip ${String(c.id)===sel.value?'on':''}" onclick="pickContaTransf('${lado}',${c.id})"><i style="background:${c.cor||'#8A90A0'}"></i>${escapeHtml(c.nome)}${c.titular?` <small>${escapeHtml(c.titular)}</small>`:''}</button>`).join('');
+    const cSel = finData.contas.find(c=>String(c.id)===sel.value);
+    document.getElementById(`transf-${lado}-chips`).innerHTML = botaoPicker(cSel ? cSel.cor : '#8A90A0', cSel ? cSel.nome : 'Escolher conta', cSel ? cSel.titular : '', `pickerContaTransf('${lado}')`);
   });
   renderDataChips('transf');
 }
@@ -4080,8 +4136,30 @@ function tituloLanc(x){
 function ensureMonthComRecorrentes(y, m){
   const existia = !!finData.months[mKey(y,m)];
   const md = ensureMonthData(y, m);
-  if(!existia) gerarRecorrentes(y, m, md);
+  if(!existia && !mesPassado(y, m)) gerarRecorrentes(y, m, md);
   return md;
+}
+function mesPassado(y, m){ const h = new Date(); return y < h.getFullYear() || (y===h.getFullYear() && m < h.getMonth()); }
+function limparRecorrentesParaTras(d){
+  if(!d || !d.months || d.limpezaRecorrentesPassadoV1) return false;
+  const chaves = Object.keys(d.months).map(k=>k.split('-').map(Number)).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  // 1º mês com algum lançamento que NÃO veio de recorrente (ou que já foi pago/recebido)
+  const real = chaves.find(([y,m])=>{ const md = d.months[`${y}-${m}`];
+    return (md.despesas||[]).some(x=>!x.recId || x.pago) || (md.receitas||[]).some(x=>!x.recId || x.recebido) || (md.transferencias||[]).length; });
+  let n = 0;
+  if(real){
+    chaves.forEach(([y,m])=>{
+      if(y > real[0] || (y===real[0] && m >= real[1])) return;
+      const md = d.months[`${y}-${m}`];
+      const a = (md.despesas||[]).length + (md.receitas||[]).length;
+      md.despesas = (md.despesas||[]).filter(x=>!(x.recId && !x.pago));
+      md.receitas = (md.receitas||[]).filter(x=>!(x.recId && !x.recebido));
+      n += a - md.despesas.length - md.receitas.length;
+    });
+  }
+  d.limpezaRecorrentesPassadoV1 = true;
+  if(n) setTimeout(()=>toast(`🧹 ${n} recorrente${n>1?'s':''} criada${n>1?'s':''} em meses antigos foram removida${n>1?'s':''}`, true), 1500);
+  return true;
 }
 function isoLocal(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 function isoMaisDias(n){ const d = new Date(); d.setDate(d.getDate()+n); return isoLocal(d); }
@@ -4181,12 +4259,11 @@ function renderDataChips(tipo){
 }
 function renderCatContaChips(tipo){
   const selCat = document.getElementById(`${tipo}-cat`);
-  document.getElementById(`${tipo}-cat-chips`).innerHTML = [...selCat.options].map((o,i)=>
-    `<button type="button" class="pchip ${o.value===selCat.value?'on':''}" onclick="pickChipLanc('${tipo}','cat',${i})"><i style="background:${catInfo(o.value).color}"></i>${escapeHtml(o.value)}</button>`).join('');
+  document.getElementById(`${tipo}-cat-chips`).innerHTML = botaoPicker(catInfo(selCat.value).color, selCat.value || 'Escolher categoria', '', `pickerCampoLanc('${tipo}','cat')`);
   // conta
   const selConta = document.getElementById(`${tipo}-conta`);
-  document.getElementById(`${tipo}-conta-chips`).innerHTML = contasAtivas(selConta.value).map(c=>
-    `<button type="button" class="pchip ${String(c.id)===selConta.value?'on':''}" onclick="pickChipLanc('${tipo}','conta',${c.id})"><i style="background:${c.cor||'#8A90A0'}"></i>${escapeHtml(c.nome)}${c.titular?` <small>${escapeHtml(c.titular)}</small>`:''}</button>`).join('');
+  const cSel = finData.contas.find(c=>String(c.id)===selConta.value);
+  document.getElementById(`${tipo}-conta-chips`).innerHTML = botaoPicker(cSel ? cSel.cor : '#8A90A0', cSel ? cSel.nome : 'Escolher conta', cSel ? cSel.titular : '', `pickerCampoLanc('${tipo}','conta')`);
 }
 function pickChipLanc(tipo, campo, i){
   haptic();
@@ -4596,8 +4673,7 @@ function previewAjuste(){
     if(!sel.value && sel.options.length) sel.selectedIndex = 0;
     sel.dataset.tipo = tipoCat;
   }
-  document.getElementById('ajuste-cat-chips').innerHTML = [...sel.options].map((o,i)=>
-    `<button type="button" class="pchip ${o.value===sel.value?'on':''}" onclick="pickAjCat(${i})"><i style="background:${catInfo(o.value).color}"></i>${escapeHtml(o.value)}</button>`).join('');
+  document.getElementById('ajuste-cat-chips').innerHTML = botaoPicker(catInfo(sel.value).color, sel.value || 'Escolher categoria', '', 'pickerAjCat()');
 }
 function setAjModo(m){ haptic(); _ajModo = m; previewAjuste(); }
 function pickAjCat(i){ haptic(); const sel = document.getElementById('ajuste-cat'); sel.value = sel.options[i].value; previewAjuste(); }
@@ -4656,6 +4732,7 @@ function renderPrevisaoHero(saldoAtual){
   Object.keys(finData.months).forEach(k=>{
     const [ky, km] = k.split('-').map(Number);
     if(ky > curYear || (ky===curYear && km > curMonth)) return;
+    if(ky < hoje.getFullYear() || (ky===hoje.getFullYear() && km < hoje.getMonth())) return;   // meses anteriores ficam de fora (igual aos cartões Falta pagar/receber)
     const md = finData.months[k];
     (md.receitas||[]).forEach(r=>{ if(!r.recebido) entra += r.val; });
     (md.despesas||[]).forEach(d=>{ if(!d.pago) sai += d.val; });
@@ -4752,7 +4829,10 @@ function previsaoConta(contaId){
   const hoje = todayISO();
   const d = new Date(); const fimMes = isoLocal(new Date(d.getFullYear(), d.getMonth()+1, 0));
   const movs = [];
-  Object.values(finData.months).forEach(md=>{
+  const mesAtual = mKey(d.getFullYear(), d.getMonth());
+  Object.entries(finData.months).forEach(([k, md])=>{
+    const [ky, km] = k.split('-').map(Number);
+    if(ky < d.getFullYear() || (ky===d.getFullYear() && km < d.getMonth())) return;   // só do mês atual em diante
     (md.despesas||[]).forEach(x=>{ if(x.contaId===contaId && !x.pago && (x.venc||hoje) <= fimMes) movs.push({ data: (x.venc && x.venc>hoje) ? x.venc : hoje, v: -x.val }); });
     (md.receitas||[]).forEach(x=>{ if(x.contaId===contaId && !x.recebido && (x.data||hoje) <= fimMes) movs.push({ data: (x.data && x.data>hoje) ? x.data : hoje, v: x.val }); });
   });
@@ -4799,6 +4879,7 @@ function blocoPrevisaoShare(){
   Object.keys(finData.months).forEach(k=>{
     const [ky, km] = k.split('-').map(Number);
     if(ky > curYear || (ky===curYear && km > curMonth)) return;
+    if(ky < hoje.getFullYear() || (ky===hoje.getFullYear() && km < hoje.getMonth())) return;
     const md = finData.months[k];
     (md.receitas||[]).forEach(r=>{ if(!r.recebido) entra += r.val; });
     (md.despesas||[]).forEach(d=>{ if(!d.pago) sai += d.val; });
@@ -4820,6 +4901,118 @@ function blocoPrevisaoShare(){
     prox.forEach(d=>{ txt += `• ${fmtDate(d.venc).slice(0,5)} — ${tituloLanc(d)}: ${fmtMoney(d.val)}\n`; });
   }
   return txt + `${SHARE_DIVIDER}\n`;
+}
+
+
+/* ═══ SELETOR COM BUSCA + EDIÇÃO DE RECORRENTES (dez/2026) ════════ */
+function botaoPicker(cor, texto, sub, acao){
+  return `<button type="button" class="pick-btn" onclick="${acao}"><i style="background:${cor||'#8A90A0'}"></i><span class="tx">${escapeHtml(texto)}${sub?` <small>· ${escapeHtml(sub)}</small>`:''}</span><span class="ar">▾</span></button>`;
+}
+let _picker = { itens:[], atual:null, onPick:null };
+function abrirPicker(titulo, itens, atual, onPick){
+  _picker = { itens: itens.slice().sort((a,b)=>a.label.localeCompare(b.label,'pt-BR',{sensitivity:'base'}) || (a.sub||'').localeCompare(b.sub||'','pt-BR')), atual:String(atual), onPick };
+  document.getElementById('picker-titulo').textContent = titulo;
+  const b = document.getElementById('picker-busca');
+  b.value = '';
+  b.style.display = itens.length > 6 ? '' : 'none';
+  renderPicker();
+  openModal('modal-picker');
+}
+function renderPicker(){
+  const q = normTxt(document.getElementById('picker-busca').value);
+  const lista = _picker.itens.filter(x=>!q || normTxt(x.label+' '+(x.sub||'')).includes(q));
+  let letra = '', h = '';
+  lista.forEach(x=>{
+    const l = normTxt(x.label).charAt(0).toUpperCase();
+    if(!q && lista.length > 8 && l !== letra){ letra = l; h += `<div class="picker-letra">${escapeHtml(l)}</div>`; }
+    const idx = _picker.itens.indexOf(x);
+    h += `<div class="picker-item" onclick="escolherPicker(${idx})"><i style="background:${x.cor||'#8A90A0'}"></i><span class="tx">${escapeHtml(x.label)}${x.sub?`<small>${escapeHtml(x.sub)}</small>`:''}</span>${String(x.v)===_picker.atual?'<span class="ck">✓</span>':''}</div>`;
+  });
+  document.getElementById('picker-lista').innerHTML = h || '<div class="picker-vazio">Nada encontrado.</div>';
+}
+function escolherPicker(idx){
+  const x = _picker.itens[idx]; if(!x) return;
+  haptic();
+  closeModal('modal-picker');
+  if(_picker.onPick) _picker.onPick(x.v);
+}
+function itensCategoria(tipo){ return catListSorted(tipo).map(c=>({ v:c.nome, label:c.nome, cor:catInfo(c.nome).color })); }
+function itensConta(incluirId){ return contasAtivas(incluirId).map(c=>({ v:String(c.id), label:c.nome, sub:c.titular||'', cor:c.cor })); }
+function pickerCampoLanc(tipo, campo){
+  const sel = document.getElementById(`${tipo}-${campo}`);
+  if(campo==='cat') abrirPicker('Categoria', itensCategoria(tipo), sel.value, v=>{ sel.value = v; renderChipsLanc(tipo); });
+  else abrirPicker('Conta', itensConta(sel.value), sel.value, v=>{ if(![...sel.options].some(o=>o.value===v)) fillContaSelect(sel.id, v); sel.value = v; renderChipsLanc(tipo); });
+}
+function pickerContaTransf(lado){
+  const sel = document.getElementById('transf-'+lado);
+  abrirPicker(lado==='origem' ? 'Sai da conta' : 'Entra na conta', itensConta(sel.value), sel.value, v=>pickContaTransf(lado, parseInt(v)));
+}
+function pickerAjCat(){
+  const sel = document.getElementById('ajuste-cat');
+  abrirPicker('Categoria', itensCategoria(sel.dataset.tipo || 'pagar'), sel.value, v=>{ sel.value = v; previewAjuste(); });
+}
+
+// Editar modelo de conta recorrente
+function editarRecorrente(tipo, id){
+  const lista = tipo==='pagar' ? finData.recorrentesPagar : finData.recorrentesReceber;
+  const r = (lista||[]).find(x=>x.id===id); if(!r) return;
+  const C = LANC_CFG[tipo];
+  document.getElementById('rec-edit-titulo').textContent = tipo==='pagar' ? 'Editar despesa recorrente' : 'Editar receita recorrente';
+  document.getElementById('rec-edit-tipo').value = tipo;
+  document.getElementById('rec-edit-id').value = id;
+  document.getElementById('rec-edit-val').value = valorParaCampo(r.val);
+  document.getElementById('rec-edit-pess-label').textContent = tipo==='pagar' ? 'Fornecedor' : 'Cliente / pagador';
+  document.getElementById('rec-edit-pess').value = r[C.campo] || '';
+  document.getElementById('rec-edit-desc').value = r.desc || '';
+  document.getElementById('rec-edit-dia').value = r.dia || 1;
+  fillCategoriaSelect('rec-edit-cat', tipo, r.cat || 'Outros');
+  fillContaSelect('rec-edit-conta', r.contaId);
+  document.getElementById('rec-edit-aplicar').checked = true;
+  renderBotoesRecEdit();
+  openModal('modal-rec-edit');
+}
+function renderBotoesRecEdit(){
+  const tipo = document.getElementById('rec-edit-tipo').value;
+  const selCat = document.getElementById('rec-edit-cat'), selConta = document.getElementById('rec-edit-conta');
+  document.getElementById('rec-edit-cat-btn').innerHTML = botaoPicker(catInfo(selCat.value).color, selCat.value || 'Escolher categoria', '', `abrirPicker('Categoria', itensCategoria('${tipo}'), document.getElementById('rec-edit-cat').value, v=>{ document.getElementById('rec-edit-cat').value=v; renderBotoesRecEdit(); })`);
+  const c = finData.contas.find(x=>String(x.id)===selConta.value);
+  document.getElementById('rec-edit-conta-btn').innerHTML = botaoPicker(c?c.cor:'#8A90A0', c?c.nome:'Escolher conta', c?c.titular:'', `abrirPicker('Conta', itensConta(document.getElementById('rec-edit-conta').value), document.getElementById('rec-edit-conta').value, v=>{ const s=document.getElementById('rec-edit-conta'); if(![...s.options].some(o=>o.value===v)) fillContaSelect('rec-edit-conta', v); s.value=v; renderBotoesRecEdit(); })`);
+}
+function salvarRecorrenteEdit(){
+  const tipo = document.getElementById('rec-edit-tipo').value;
+  const id = parseInt(document.getElementById('rec-edit-id').value);
+  const C = LANC_CFG[tipo];
+  const lista = tipo==='pagar' ? finData.recorrentesPagar : finData.recorrentesReceber;
+  const r = lista.find(x=>x.id===id); if(!r) return;
+  const val = lerValor('rec-edit-val');
+  const pessoa = document.getElementById('rec-edit-pess').value.trim();
+  const desc = document.getElementById('rec-edit-desc').value.trim();
+  const dia = Math.max(1, Math.min(31, parseInt(document.getElementById('rec-edit-dia').value) || 1));
+  const cat = document.getElementById('rec-edit-cat').value;
+  const contaId = parseInt(document.getElementById('rec-edit-conta').value) || null;
+  if(val <= 0){ toast('⚠️ Informe o valor.'); return; }
+  if(!pessoa && !desc){ toast('⚠️ Informe o nome ou a descrição.'); return; }
+  const snap = JSON.stringify(finData);
+  Object.assign(r, { val, desc, dia, cat, contaId, [C.campo]:pessoa });
+  let n = 0;
+  if(document.getElementById('rec-edit-aplicar').checked){
+    const h = new Date();
+    Object.entries(finData.months).forEach(([k, md])=>{
+      const [ky, km] = k.split('-').map(Number);
+      if(ky < h.getFullYear() || (ky===h.getFullYear() && km < h.getMonth())) return;   // só do mês atual em diante
+      (md[C.arr]||[]).forEach(x=>{
+        if(x.recId!==id || x[C.feitoF]) return;
+        const dias = new Date(ky, km+1, 0).getDate();
+        Object.assign(x, { val, desc, cat, contaId, [C.campo]:pessoa, [C.dataF]: `${ky}-${String(km+1).padStart(2,'0')}-${String(Math.min(dia,dias)).padStart(2,'0')}` });
+        n++;
+      });
+    });
+  }
+  if(pessoa) upsertPessoa(tipo, pessoa, cat, contaId);
+  saveData(finData);
+  closeModal('modal-rec-edit');
+  renderRecorrentes(); renderAll();
+  toastDesfazer(n ? `✅ Recorrente salva · ${n} lançamento${n>1?'s':''} atualizado${n>1?'s':''}` : '✅ Recorrente salva', snap);
 }
 
 // Tempo fora do app antes de pedir digital/senha de novo (por aparelho)
