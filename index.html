@@ -1124,6 +1124,9 @@ body.values-hidden .saldo-app-row .v{filter:blur(7px);}
 .btn-primary,.filter-menu button.active{color:#fff !important;}
 html.theme-light .bottom-nav{background:rgba(255,255,255,.96);}
 html.theme-light .bottom-nav .nav-btn:not(.active){color:#6B7385;}
+
+/* nomes longos quebram em até 2 linhas em vez de cortar com "…" */
+.li-title,.ext-mov .tx b,.pess-item .tx b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.25;}
 </style>
 </head>
 <body class="values-hidden">
