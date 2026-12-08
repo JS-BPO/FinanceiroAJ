@@ -967,7 +967,7 @@ body.values-hidden .fin-money{filter:blur(7px);user-select:none;}
 .ext-linha-saldo{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);padding:6px 2px;}
 .ext-dia{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin:14px 2px 6px;}
 .ext-mov{display:flex;align-items:center;gap:10px;padding:11px 12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;margin-bottom:6px;}
-.ext-mov:active{background:var(--surface2);}
+
 .ext-mov .ic{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;}
 .ext-mov .ic.in{background:var(--green-glow);color:var(--green);}
 .ext-mov .ic.out{background:var(--red-glow);color:var(--red);}
@@ -1048,7 +1048,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
 .picker-item .ck{color:var(--blue);font-weight:800;}
 .picker-letra{font-size:.7rem;font-weight:800;color:var(--muted);padding:10px 6px 2px;}
 .picker-vazio{color:var(--muted);font-size:.85rem;padding:16px 6px;}
-.recorr-item .li-body{cursor:pointer;}
+
 
 /* ═══ Pix do fornecedor e importação (dez/2026) ═══ */
 .pix-row{display:flex;gap:8px;}
@@ -1076,6 +1076,54 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
 .dash-mini-acc-top .bk{margin-right:2px;}
 .conta-sigla-row{display:flex;gap:10px;align-items:center;}
 .conta-sigla-row input{flex:1;}
+
+/* ═══ Cadastro de fornecedores: lista com busca + edição ═══ */
+.pess-item{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--border);}
+.pess-item i{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.pess-item .tx{flex:1;min-width:0;}
+.pess-item .tx b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pess-item .tx small{display:block;color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pess-item .ed{width:36px;height:36px;border-radius:10px;background:var(--surface2);color:var(--white);flex-shrink:0;font-size:.95rem;}
+.pess-item .li-pix{margin-left:0;}
+#pess-busca{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;color:var(--white);font-size:.92rem;margin-bottom:10px;}
+#pess-busca:focus{outline:none;border-color:var(--blue);}
+/* confirmação e seletor sempre por cima das outras janelas */
+#modal-pess-edit{z-index:1100 !important;}
+.toast{z-index:1400 !important;}
+#modal-picker{z-index:1200 !important;}
+#modal-confirm{z-index:1300 !important;}
+
+.btn-editar{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:9px 12px;border-radius:10px;background:var(--surface3);color:var(--white);font-size:.78rem;font-weight:700;}
+.btn-editar svg{width:13px;height:13px;stroke:var(--white);stroke-width:2;}
+.btn-editar:active{background:var(--surface2);transform:scale(.97);}
+.label-acao{display:flex;justify-content:space-between;align-items:center;}
+.label-acao button{background:none;color:var(--blue);font-weight:700;font-size:.72rem;text-transform:none;letter-spacing:0;padding:0;}
+
+/* ═══ Lápis de editar padrão do app ═══ */
+.btn-lapis{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:9px;background:transparent;flex-shrink:0;align-self:center;margin-left:4px;}
+.btn-lapis svg{width:16px;height:16px;stroke:var(--muted);stroke-width:2;fill:none;}
+.btn-lapis:active{background:var(--surface2);}
+.acc-top .btn-lapis{margin:-4px -6px 0 0;}
+
+/* ═══ Ajuda "?" e padronização visual (dez/2026) ═══ */
+.help-q{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);color:var(--muted);background:transparent;font-size:.66rem;font-weight:800;line-height:1;vertical-align:middle;margin-left:6px;padding:0;text-transform:none;letter-spacing:0;flex-shrink:0;}
+.help-q:active{background:var(--surface2);}
+.modal-title .help-q{width:20px;height:20px;font-size:.72rem;}
+#modal-ajuda{z-index:1350 !important;}
+#modal-ajuda .modal-box{padding-bottom:22px;}
+#ajuda-texto{font-size:.9rem;line-height:1.55;color:var(--white);margin:0 0 18px;}
+#ajuda-texto b{color:var(--white);}
+.field label.label-acao{display:flex;justify-content:space-between;align-items:center;}
+.saldo-app-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--surface2);border-radius:12px;padding:12px 14px;margin-bottom:14px;}
+.saldo-app-row .l{font-size:.72rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.3px;display:flex;align-items:center;}
+.saldo-app-row .v{display:block;font-size:1.05rem;font-weight:800;color:var(--white);margin-top:3px;}
+.saldo-app-row button{flex-shrink:0;padding:10px 14px;border-radius:10px;background:var(--surface3);color:var(--white);font-weight:700;font-size:.8rem;}
+body.values-hidden .saldo-app-row .v{filter:blur(7px);}
+.saldo-app-row .help-q{padding:0;width:18px;height:18px;border-radius:50%;background:transparent;font-size:.66rem;}
+/* tema claro: texto branco nos botões azuis e barra de navegação clara */
+.btn-primary,.filter-menu button.active{color:#fff !important;}
+html.theme-light .bottom-nav{background:rgba(255,255,255,.96);}
+html.theme-light .bottom-nav .nav-btn:not(.active){color:#6B7385;}
 </style>
 </head>
 <body class="values-hidden">
@@ -1458,7 +1506,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <input type="hidden" id="pagar-id">
     <input type="hidden" id="pagar-recid">
     <div class="valor-hero"><span>R$</span><input type="text" id="pagar-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
-    <div class="field ac-wrap"><label>Fornecedor</label>
+    <div class="field ac-wrap"><label class="label-acao"><span>Fornecedor</span><button type="button" id="pagar-pess-editar" style="display:none" onclick="editarPessoaDoForm('pagar')">✎ Editar cadastro</button></label>
       <input type="text" id="pagar-forn" autocomplete="off" placeholder="Ex: Mercado, Enel, Nubank" oninput="acInput('pagar');syncPixCampo()" onfocus="acInput('pagar')" onblur="acBlur('pagar');syncPixCampo()">
       <div class="ac-list" id="pagar-forn-ac"></div>
     </div>
@@ -1480,7 +1528,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-pagar')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarPagar()">💾 Salvar</button>
+      <button class="btn btn-primary" onclick="salvarPagar()">Salvar</button>
     </div>
     <button type="button" class="btn-excluir" id="pagar-excluir" onclick="excluirDoModal('pagar')" style="display:none">🗑 Excluir lançamento</button>
   </div>
@@ -1495,8 +1543,8 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <input type="hidden" id="receber-id">
     <input type="hidden" id="receber-recid">
     <div class="valor-hero"><span>R$</span><input type="text" id="receber-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
-    <div class="field ac-wrap"><label>Cliente / pagador</label>
-      <input type="text" id="receber-cli" autocomplete="off" placeholder="Ex: Empresa X, Salário" oninput="acInput('receber')" onfocus="acInput('receber')" onblur="acBlur('receber')">
+    <div class="field ac-wrap"><label class="label-acao"><span>Cliente / pagador</span><button type="button" id="receber-pess-editar" style="display:none" onclick="editarPessoaDoForm('receber')">✎ Editar cadastro</button></label>
+      <input type="text" id="receber-cli" autocomplete="off" placeholder="Ex: Empresa X, Salário" oninput="acInput('receber');syncBotaoEditarPessoa('receber')" onfocus="acInput('receber')" onblur="acBlur('receber');syncBotaoEditarPessoa('receber')">
       <div class="ac-list" id="receber-cli-ac"></div>
     </div>
     <div class="field"><label>Descrição <span style="text-transform:none;font-weight:500">(opcional)</span></label><input type="text" id="receber-desc" placeholder="Ex: honorário de dezembro"></div>
@@ -1514,7 +1562,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-receber')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarReceber()">💾 Salvar</button>
+      <button class="btn btn-primary" onclick="salvarReceber()">Salvar</button>
     </div>
     <button type="button" class="btn-excluir" id="receber-excluir" onclick="excluirDoModal('receber')" style="display:none">🗑 Excluir lançamento</button>
   </div>
@@ -1528,25 +1576,23 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <div class="modal-title" id="modal-conta-title">Nova conta bancária</div>
     <input type="hidden" id="conta-id">
     <div class="field"><label>Nome da conta</label><input type="text" id="conta-nome" placeholder="Ex: Nubank" oninput="contaNomeDigitado()"></div>
-    <div class="field"><label>Sigla do ícone <span style="text-transform:none;font-weight:500">(automática pelo nome do banco)</span></label>
+    <div class="field"><label style="display:flex;align-items:center">Sigla do ícone<button type="button" class="help-q" onclick="ajuda('sigla')" aria-label="O que é isso?">?</button></label>
       <div class="conta-sigla-row"><span id="conta-sigla-prev"></span><input type="text" id="conta-sigla" maxlength="3" placeholder="Ex: Nu" oninput="previaSigla()"></div></div>
     <div class="field-row">
       <div class="field"><label>Titular</label><input type="text" id="conta-titular" placeholder="Ex: Josimar"></div>
-      <div class="field"><label>Saldo inicial (R$)</label><input type="text" id="conta-saldo" placeholder="0,00" inputmode="numeric" oninput="mascaraValor(this)"></div>
+      <div class="field"><label style="display:flex;align-items:center">Saldo inicial<button type="button" class="help-q" onclick="ajuda('saldoInicial')" aria-label="O que é isso?">?</button></label><input type="text" id="conta-saldo" placeholder="0,00" inputmode="numeric" oninput="mascaraValor(this)"></div>
     </div>
     <div class="checkbox-field" style="margin-top:-4px"><input type="checkbox" id="conta-saldo-neg"><label for="conta-saldo-neg">Saldo inicial negativo (cheque especial)</label></div>
-    <p style="font-size:.74rem;color:var(--muted);margin:-6px 2px 14px;line-height:1.45">É o saldo que a conta tinha quando vocês começaram a usar o app. Para corrigir diferença depois, use <b>Ajustar saldo</b> no extrato da conta.</p>
     <div class="field"><label>Cor</label>
       <div class="color-row" id="conta-cores"></div>
     </div>
-    <div class="aj-info" id="conta-calibrar-wrap" style="display:none">
-      Saldo atual no app: <b id="conta-saldo-atual-hint">R$ 0,00</b><br>
-      Não bate com o app do banco? Use <b>Ajustar saldo</b>: fica registrado no extrato como um ajuste, sem reescrever o histórico.
-      <button type="button" class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="closeModal('modal-conta');abrirAjuste(parseInt(document.getElementById('conta-id').value))">⚖️ Ajustar saldo pelo banco</button>
+    <div class="saldo-app-row" id="conta-calibrar-wrap" style="display:none">
+      <div><span class="l">Saldo atual no app<button type="button" class="help-q" onclick="ajuda('ajusteSaldo')" aria-label="O que é isso?">?</button></span><b class="v" id="conta-saldo-atual-hint">R$ 0,00</b></div>
+      <button type="button" onclick="closeModal('modal-conta');abrirAjuste(parseInt(document.getElementById('conta-id').value))">Ajustar saldo</button>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-conta')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarConta()">💾 Salvar</button>
+      <button class="btn btn-primary" onclick="salvarConta()">Salvar</button>
     </div>
   </div>
 </div>
@@ -1556,7 +1602,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
   <div class="modal-box">
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-transferencia')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-    <div class="modal-title">🔁 Transferir entre contas</div>
+    <div class="modal-title">Transferir entre contas</div>
     <div class="valor-hero"><span>R$</span><input type="text" id="transf-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
     <div class="field"><label>Sai da conta</label><div class="chip-row wrap" id="transf-origem-chips"></div><select id="transf-origem" hidden></select></div>
     <div class="field"><label>Entra na conta</label><div class="chip-row wrap" id="transf-destino-chips"></div><select id="transf-destino" hidden></select></div>
@@ -1564,7 +1610,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <div class="field"><label>Descrição <span style="text-transform:none;font-weight:500">(opcional)</span></label><input type="text" id="transf-desc" placeholder="Ex: dinheiro pra pagar a fatura"></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-transferencia')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarTransferencia()">💾 Transferir</button>
+      <button class="btn btn-primary" onclick="salvarTransferencia()">Transferir</button>
     </div>
   </div>
 </div>
@@ -1574,10 +1620,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
   <div class="modal-box">
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-categorias')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-    <div class="modal-title">🏷️ Categorias</div>
-    <p style="color:var(--muted);font-size:.78rem;margin:-8px 0 14px;line-height:1.4;">
-      Adicione, renomeie ou mude a cor das categorias usadas em Contas a Pagar e a Receber.
-    </p>
+    <div class="modal-title">Categorias<button type="button" class="help-q" onclick="ajuda('categorias')" aria-label="O que é isso?">?</button></div>
     <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
       <span>📤 A pagar</span>
       <button class="li-del" style="width:auto;height:auto;padding:4px 10px;background:var(--surface2);border-radius:8px;color:var(--blue);font-size:.72rem;font-weight:700;" onclick="openCategoriaForm('pagar')">+ Nova</button>
@@ -1606,7 +1649,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-categoria-form')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarCategoria()">💾 Salvar</button>
+      <button class="btn btn-primary" onclick="salvarCategoria()">Salvar</button>
     </div>
   </div>
 </div>
@@ -1628,16 +1671,10 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
   <div class="modal-box">
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-recorrentes')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-    <div class="modal-title">🔁 Contas recorrentes</div>
-    <p style="color:var(--muted);font-size:.78rem;margin:-8px 0 14px;line-height:1.4;">
-      Marque "Repetir todo mês" ao criar/editar uma conta em Pagar ou Receber. A partir daí, ela nasce sozinha em cada novo mês. Toque numa recorrente para editar; o círculo pausa ou reativa.
-    </p>
+    <div class="modal-title">Contas recorrentes<button type="button" class="help-q" onclick="ajuda('recorrentes')" aria-label="O que é isso?">?</button></div>
     <div class="field">
-      <label>Provisionar quantos meses à frente?</label>
+      <label style="display:flex;align-items:center">Lançar quantos meses à frente<button type="button" class="help-q" onclick="ajuda('provisao')" aria-label="O que é isso?">?</button></label>
       <input type="number" id="meses-provisao-recorrente" min="1" max="36" inputmode="numeric" onchange="salvarMesesProvisao(this.value)">
-      <small style="color:var(--muted);font-size:.7rem;display:block;margin-top:4px;line-height:1.4;">
-        Ao marcar "Repetir todo mês", a conta já é lançada de uma vez nesses próximos meses (além do mês atual), sem precisar navegar mês a mês.
-      </small>
     </div>
     <div class="fixas-resumo" id="recorrentes-resumo"></div>
     <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;">📤 A pagar</div>
@@ -1656,7 +1693,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <button class="modal-close" onclick="closeModal('modal-ajuste')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title" id="ajuste-titulo">Ajustar saldo</div>
     <input type="hidden" id="ajuste-conta">
-    <div class="field"><label>Saldo que aparece no app do banco</label></div>
+    <div class="field"><label style="display:flex;align-items:center">Saldo que aparece no app do banco<button type="button" class="help-q" onclick="ajuda('ajusteSaldo')" aria-label="O que é isso?">?</button></label></div>
     <div class="valor-hero" style="margin-top:-8px"><span>R$</span><input type="text" id="ajuste-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this);previewAjuste()"></div>
     <div class="checkbox-field" style="margin-top:-4px"><input type="checkbox" id="ajuste-neg" onchange="previewAjuste()"><label for="ajuste-neg">Saldo negativo</label></div>
     <div class="field"><label>Saldo do dia</label><div class="chip-row" id="ajuste-data-chips"></div><input type="hidden" id="ajuste-data"></div>
@@ -1665,7 +1702,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <div class="field" id="ajuste-cat-wrap" style="display:none"><label>Categoria</label><div class="chip-row wrap" id="ajuste-cat-chips"></div><select id="ajuste-cat" hidden></select></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-ajuste')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarAjuste()">⚖️ Ajustar</button>
+      <button class="btn btn-primary" onclick="salvarAjuste()">Ajustar</button>
     </div>
   </div>
 </div>
@@ -1686,9 +1723,9 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
   <div class="modal-box">
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-pessoas')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-    <div class="modal-title">Fornecedores e clientes</div>
+    <div class="modal-title">Fornecedores e clientes<button type="button" class="help-q" onclick="ajuda('fornecedores')" aria-label="O que é isso?">?</button></div>
     <div class="chip-row" style="margin-bottom:12px"><button class="pchip on" id="pess-tab-pagar" onclick="pessTab('pagar')">Fornecedores</button><button class="pchip" id="pess-tab-receber" onclick="pessTab('receber')">Clientes</button></div>
-    <p style="color:var(--muted);font-size:.78rem;margin:0 0 12px">Aqui ficam os nomes já cadastrados. Toque no nome para renomear (atualiza todos os lançamentos). Nos fornecedores dá para guardar a chave Pix e copiar na hora de pagar.</p>
+    <input type="text" id="pess-busca" placeholder="🔎 Buscar…" autocomplete="off" oninput="renderPessoas()">
     <div class="pess-add"><input type="text" id="pess-novo" placeholder="Novo nome"><button class="btn btn-primary" style="flex:0 0 auto" onclick="pessAdicionar()">Adicionar</button></div>
     <button type="button" class="mais-opcoes" style="padding-top:0" onclick="abrirImportarPessoas()">⤵ Trazer nomes dos lançamentos antigos</button>
     <div id="pess-lista"></div>
@@ -1824,7 +1861,7 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <div class="field"><label>Seu nome</label><input type="text" id="perfil-nome" placeholder="Ex: JoJo" maxlength="20" oninput="atualizarPreviewPerfil(_perfilFotoPendente || (localStorage.getItem('aj_perfilFoto')||''), this.value)"></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="removerFotoPerfil()">Remover foto</button>
-      <button class="btn btn-primary" onclick="salvarPerfil()">💾 Salvar</button>
+      <button class="btn btn-primary" onclick="salvarPerfil()">Salvar</button>
     </div>
   </div>
 </div>
@@ -1887,8 +1924,28 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <div class="checkbox-field"><input type="checkbox" id="rec-edit-aplicar" checked><label for="rec-edit-aplicar">Atualizar também os próximos lançamentos ainda em aberto</label></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-rec-edit')">Cancelar</button>
-      <button class="btn btn-primary" onclick="salvarRecorrenteEdit()">💾 Salvar</button>
+      <button class="btn btn-primary" onclick="salvarRecorrenteEdit()">Salvar</button>
     </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Editar fornecedor/cliente ═══ -->
+<div class="modal-overlay" id="modal-pess-edit">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-pess-edit')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    <div class="modal-title" id="pe-titulo">Editar fornecedor</div>
+    <input type="hidden" id="pe-idx">
+    <div class="field"><label>Nome</label><input type="text" id="pe-nome" autocomplete="off"></div>
+    <div class="field"><label style="display:flex;align-items:center">Categoria padrão<button type="button" class="help-q" onclick="ajuda('padrao')" aria-label="O que é isso?">?</button></label><div id="pe-cat-btn"></div><select id="pe-cat" hidden></select></div>
+    <div class="field"><label>Conta padrão</label><div id="pe-conta-btn"></div><select id="pe-conta" hidden></select></div>
+    <div class="field" id="pe-pix-wrap"><label style="display:flex;align-items:center">Chave Pix<button type="button" class="help-q" onclick="ajuda('pix')" aria-label="O que é isso?">?</button></label>
+      <div class="pix-row"><input type="text" id="pe-pix" autocomplete="off" placeholder="CPF, celular, e-mail ou chave"><button type="button" class="btn-pix" onclick="copiarTexto(document.getElementById('pe-pix').value)">📋 Copiar</button></div></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-pess-edit')">Cancelar</button>
+      <button class="btn btn-primary" onclick="salvarPessEdit()">Salvar</button>
+    </div>
+    <button type="button" class="btn-excluir" onclick="pessExcluir(parseInt(document.getElementById('pe-idx').value))">🗑 Remover do cadastro</button>
   </div>
 </div>
 
@@ -1904,6 +1961,16 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
       <button class="btn btn-ghost" onclick="closeModal('modal-importar-pess')">Cancelar</button>
       <button class="btn btn-primary" onclick="confirmarImportarPessoas()">Cadastrar marcados</button>
     </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Ajuda (?) ═══ -->
+<div class="modal-overlay" id="modal-ajuda" onclick="if(event.target===this)closeModal('modal-ajuda')">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="ajuda-titulo">Ajuda</div>
+    <p id="ajuda-texto"></p>
+    <button class="btn btn-primary" style="width:100%" onclick="closeModal('modal-ajuda')">Entendi</button>
   </div>
 </div>
 
@@ -2993,6 +3060,7 @@ function renderDashboard(){
         </div>
         <div class="li-body"><div class="li-title">${escapeHtml(tituloLanc(d))}</div><div class="li-sub">Venceu em ${fmtDate(d.venc)}</div></div>
         <div class="li-val pagar">${fmtMoney(d.val)}</div>
+        ${botaoPixLista(d.forn)}${lapis(`editPagar(${d.id})`)}
       </div>`).join('');
   } else { cardV.style.display = 'none'; }
 
@@ -3239,11 +3307,12 @@ function renderCategoriaDetalheModal(){
       <div class="li-check ${isPagar?'pagar':''} ${d[doneField]?'checked':''}" onclick="${toggleFn}">
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
-      <div class="li-body" onclick="closeCategoriaDetalhe();${editFn}">
+      <div class="li-body">
         <div class="li-title">${escapeHtml(tituloLanc(d))}${d.recId?' <span title="Conta recorrente" style="opacity:.75">🔁</span>':''}</div>
         <div class="li-sub"><span>${contaNome(d.contaId)}</span><span>${dateLabel}</span></div>
       </div>
       <div class="li-val ${isPagar?'pagar':'receber'}">${fmtMoney(d.val)}</div>
+      ${lapis('closeCategoriaDetalhe();'+editFn)}
     </div>`;
   }).join('');
 }
@@ -3391,7 +3460,7 @@ function pagarItemHtml(d, idx, sel){
   const catMeta = catInfo(d.cat || 'Outros');
   const isSel = sel && selectedIds.pagar.has(d.id);
   const checkOnClick = sel ? `toggleSelectItem('pagar',${d.id})` : `togglePago(${d.id})`;
-  const bodyOnClick  = sel ? `toggleSelectItem('pagar',${d.id})` : `editPagar(${d.id})`;
+  const bodyOnClick  = sel ? `toggleSelectItem('pagar',${d.id})` : '';
   return `
     <div class="list-item ${overdue?'overdue':''} ${d.pago?'done':''} ${urgenciaClass(d.venc,d.pago)} ${isSel?'selected':''}" style="animation-delay:${staggerDelay(idx)}">
       <div class="li-check pagar ${sel ? (isSel?'checked':'') : (d.pago?'checked':'')}" onclick="${checkOnClick}">
@@ -3403,6 +3472,7 @@ function pagarItemHtml(d, idx, sel){
       </div>
       <div class="li-val pagar">${fmtMoney(d.val)}</div>
       ${!d.pago && !sel ? botaoPixLista(d.forn) : ''}
+      ${sel ? '' : lapis(`editPagar(${d.id})`)}
       ${'' && `<button class="li-del" onclick="delPagar(${d.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>`}
     </div>`;
 }
@@ -3537,7 +3607,7 @@ function receberItemHtml(r, idx, sel){
   const overdue = isOverdue(r.data, r.recebido);
   const isSel = sel && selectedIds.receber.has(r.id);
   const checkOnClick = sel ? `toggleSelectItem('receber',${r.id})` : `toggleRecebido(${r.id})`;
-  const bodyOnClick  = sel ? `toggleSelectItem('receber',${r.id})` : `editReceber(${r.id})`;
+  const bodyOnClick  = sel ? `toggleSelectItem('receber',${r.id})` : '';
   return `
     <div class="list-item ${overdue?'overdue':''} ${r.recebido?'done':''} ${urgenciaClass(r.data,r.recebido)} ${isSel?'selected':''}" style="animation-delay:${staggerDelay(idx)}">
       <div class="li-check ${sel ? (isSel?'checked':'') : (r.recebido?'checked':'')}" onclick="${checkOnClick}">
@@ -3548,6 +3618,7 @@ function receberItemHtml(r, idx, sel){
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(r.cat||'Outros')}</span><span>${contaNome(r.contaId)}</span><span class="${urgenciaClass(r.data,r.recebido)}">${labelVencimento(r.data,r.recebido,'receber')}</span></div>
       </div>
       <div class="li-val receber">${fmtMoney(r.val)}</div>
+      ${sel ? '' : lapis(`editReceber(${r.id})`)}
       ${'' && `<button class="li-del" onclick="delReceber(${r.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>`}
     </div>`;
 }
@@ -3722,11 +3793,12 @@ function renderRecorrentes(){
       <div class="li-check pagar ${r.ativo?'checked':''}" onclick="toggleRecorrentePagar(${r.id})">
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
-      <div class="li-body" onclick="editarRecorrente('pagar',${r.id})">
-        <div class="li-title">${escapeHtml(tituloLanc(r))} <span style="opacity:.5;font-size:.8em">✏️</span></div>
+      <div class="li-body">
+        <div class="li-title">${escapeHtml(tituloLanc(r))}</div>
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(r.cat||'Outros')}</span><span>Todo dia ${r.dia}${r.ativo?` · próx. ${proximaDataDia(r.dia)}`:' · pausada'}</span><span>${contaNome(r.contaId)}</span></div>
       </div>
       <div class="li-val pagar">${fmtMoney(r.val)}</div>
+      ${lapis(`editarRecorrente('pagar',${r.id})`)}
       <button class="li-del" onclick="delRecorrentePagar(${r.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>
     </div>`;
   }).join('') : `<div class="empty-state"><span class="emoji">📤</span>Nenhuma conta a pagar recorrente ainda.</div>`;
@@ -3740,11 +3812,12 @@ function renderRecorrentes(){
       <div class="li-check ${r.ativo?'checked':''}" onclick="toggleRecorrenteReceber(${r.id})">
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
-      <div class="li-body" onclick="editarRecorrente('receber',${r.id})">
-        <div class="li-title">${escapeHtml(tituloLanc(r))} <span style="opacity:.5;font-size:.8em">✏️</span></div>
+      <div class="li-body">
+        <div class="li-title">${escapeHtml(tituloLanc(r))}</div>
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(r.cat||'Outros')}</span><span>Todo dia ${r.dia}${r.ativo?` · próx. ${proximaDataDia(r.dia)}`:' · pausada'}</span><span>${contaNome(r.contaId)}</span></div>
       </div>
       <div class="li-val receber">${fmtMoney(r.val)}</div>
+      ${lapis(`editarRecorrente('receber',${r.id})`)}
       <button class="li-del" onclick="delRecorrenteReceber(${r.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>
     </div>`;
   }).join('') : `<div class="empty-state"><span class="emoji">📥</span>Nenhuma conta a receber recorrente ainda.</div>`;
@@ -3929,13 +4002,13 @@ function renderContas(){
             <div class="acc-owner">Titular: ${escapeHtml(c.titular)}</div>
           </div>
         </div>
+        ${lapis(`editConta(${c.id})`)}
       </div>
       <div class="acc-balance" style="color:${saldo<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo)}</div>
       ${pv.temMov ? `<div class="acc-prev"><span>Previsão fim do mês</span><span class="acc-money" style="${pv.fim<0?'color:var(--red)':''}">${fmtMoney(pv.fim)}</span></div>` : ''}
       ${pv.diaNeg ? `<div class="acc-alerta">⚠️ Fica negativa ${pv.diaNeg===todayISO()?'hoje':'dia '+fmtDate(pv.diaNeg).slice(0,5)} (<span class="acc-money" style="color:inherit">${fmtMoney(pv.saldoNeg)}</span>). Transfira antes.</div>` : ''}
       <div class="acc-actions">
         <button onclick="abrirExtrato(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Extrato</button>
-        <button onclick="editConta(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>Editar</button>
         <button onclick="inativarConta(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path></svg>Inativar</button>
       </div>
     </div>`;
@@ -4003,7 +4076,7 @@ function editConta(id){
   document.getElementById('conta-saldo').value = valorParaCampo(Math.abs(c.saldoInicial||0));
   document.getElementById('conta-saldo-neg').checked = (c.saldoInicial||0) < 0;
   document.getElementById('conta-saldo-atual-hint').textContent = fmtMoney(saldoConta(id));
-  document.getElementById('conta-calibrar-wrap').style.display = 'flex';
+  document.getElementById('conta-calibrar-wrap').style.display = '';
   document.getElementById('conta-sigla').value = c.sigla || '';
   _corTocada = true;
   renderColorPicker(c.cor);
@@ -4283,6 +4356,7 @@ function abrirLanc(tipo, id){
   document.getElementById(`${C.pessoaId}-ac`).classList.remove('show');
   renderChipsLanc(tipo);
   if(tipo==='pagar'){ const r = item && item.forn ? achaPessoa('pagar', item.forn) : null; document.getElementById('pagar-pix').value = r && r.pix ? r.pix : ''; syncPixCampo(); }
+  syncBotaoEditarPessoa(tipo); _pessDoForm = null;
   openModal(`modal-${tipo}`);
   if(!item) setTimeout(()=>{ const v = document.getElementById(`${tipo}-val`); try{ v.focus(); }catch(e){} }, 250);
 }
@@ -4387,6 +4461,7 @@ function acPick(tipo, idx){
   if(!r) return;
   document.getElementById(C.pessoaId).value = r.nome;
   if(tipo==='pagar'){ document.getElementById('pagar-pix').value = r.pix || ''; syncPixCampo(); }
+  syncBotaoEditarPessoa(tipo);
   document.getElementById(`${C.pessoaId}-ac`).classList.remove('show');
   const selCat = document.getElementById(`${tipo}-cat`);
   if(r.cat && [...selCat.options].some(o=>o.value===r.cat)) selCat.value = r.cat;
@@ -4510,11 +4585,20 @@ function pessTab(tipo){
   document.getElementById('pess-tab-pagar').classList.toggle('on', tipo==='pagar');
   document.getElementById('pess-tab-receber').classList.toggle('on', tipo==='receber');
   document.getElementById('pess-novo').placeholder = tipo==='pagar' ? 'Novo fornecedor' : 'Novo cliente';
+  document.getElementById('pess-busca').value = '';
   renderPessoas();
 }
 function renderPessoas(){
   const lista = regPessoas(_pessTipo);
-  const ordem = lista.map((x,i)=>[x,i]).sort((a,b)=>a[0].nome.localeCompare(b[0].nome,'pt-BR'));
+  const q = normTxt((document.getElementById('pess-busca')||{}).value||'');
+  const todos = lista.map((x,i)=>[x,i]).sort((a,b)=>a[0].nome.localeCompare(b[0].nome,'pt-BR'));
+  const ordem = q ? todos.filter(([x])=>normTxt(x.nome+' '+(x.cat||'')).includes(q)) : todos;
+  if(q && !ordem.length){ document.getElementById('pess-lista').innerHTML = '<div class="picker-vazio">Nada encontrado.</div>'; return; }
+  document.getElementById('pess-lista').innerHTML = ordem.length ? ordem.map(([x,i])=>{
+    const conta = finData.contas.find(c=>c.id===x.contaId);
+    return `<div class="pess-item"><i style="background:${catInfo(x.cat||'Outros').color}"></i><div class="tx"><b>${escapeHtml(x.nome)}</b><small>${escapeHtml(x.cat||'Sem categoria')}${conta?` · ${escapeHtml(conta.nome)} ${escapeHtml(conta.titular||'')}`:''}</small></div>${_pessTipo==='pagar' && x.pix ? `<button class="li-pix" data-pix="${escapeHtml(x.pix)}" onclick="copiarTexto(this.dataset.pix)">PIX</button>` : ''}${lapis(`editarPessoa(${i})`)}</div>`;
+  }).join('') : '';
+  if(ordem.length) return;
   document.getElementById('pess-lista').innerHTML = ordem.length ? ordem.map(([x,i])=>
     `<div class="pess-row"><input value="${escapeHtml(x.nome)}" onchange="pessRenomear(${i}, this.value)"><small>${escapeHtml(x.cat||'')}</small><button onclick="pessExcluir(${i})" aria-label="Remover">🗑</button>${_pessTipo==='pagar' ? `<div class="pess-pix"><input value="${escapeHtml(x.pix||'')}" placeholder="+ chave Pix" onchange="pessSalvarPix(${i}, this.value)">${x.pix?`<button class="btn-pix" onclick="copiarTexto(this.previousElementSibling.value)">📋 Copiar</button>`:''}</div>` : ''}</div>`).join('')
     : `<div class="empty-state"><span class="emoji">👤</span>${_pessTipo==='pagar'?'Nenhum fornecedor ainda. Eles entram aqui sozinhos ao lançar uma despesa.':'Nenhum cliente ainda. Eles entram aqui sozinhos ao lançar uma receita.'}</div>`;
@@ -4549,7 +4633,7 @@ function pessExcluir(i){
   if(!r) return;
   confirmAction('Remover do cadastro?', `“${r.nome}” sai da lista de sugestões. Os lançamentos já feitos continuam com o nome.`, ()=>{
     regPessoas(_pessTipo).splice(i,1);
-    saveData(finData); closeModal('modal-confirm'); renderPessoas();
+    saveData(finData); closeModal('modal-confirm'); closeModal('modal-pess-edit'); renderPessoas();
   }, null, 'Remover');
 }
 
@@ -4632,7 +4716,7 @@ function renderExtrato(){
   let corr = ini; const saldoDia = {};
   asc.forEach(x=>{ corr += x.valor; saldoDia[x.data] = corr; });
   const dias = [...new Set(asc.map(x=>x.data))].sort().reverse();
-  const linhaMov = (x, previsto)=>`<div class="ext-mov ${previsto?'prev':''}" onclick="${x.acao}"><div class="ic ${x.ic}">${x.simb}</div><div class="tx"><b>${escapeHtml(x.titulo)}</b><small>${escapeHtml(x.sub)}${previsto?' · '+fmtDate(x.data):''}</small></div><span class="ext-money ${x.valor<0?'neg':'pos'}">${x.valor<0?'−':'+'} ${fmtMoney(Math.abs(x.valor))}</span></div>`;
+  const linhaMov = (x, previsto)=>`<div class="ext-mov ${previsto?'prev':''}"><div class="ic ${x.ic}">${x.simb}</div><div class="tx"><b>${escapeHtml(x.titulo)}</b><small>${escapeHtml(x.sub)}${previsto?' · '+fmtDate(x.data):''}</small></div><span class="ext-money ${x.valor<0?'neg':'pos'}">${x.valor<0?'−':'+'} ${fmtMoney(Math.abs(x.valor))}</span>${x.acao.startsWith('extAbrirLanc') ? lapis(x.acao) : lixeiraBtn(x.acao)}</div>`;
   const listaEf = dias.length ? dias.map(d=>`<div class="ext-dia"><span>${fmtDate(d)} · ${diaSemanaCurto(d)}</span><span>saldo <span class="ext-money">${fmtMoney(saldoDia[d])}</span></span></div>` +
       asc.filter(x=>x.data===d).map(x=>linhaMov(x,false)).join('')).join('')
     : `<div class="empty-state"><span class="emoji">🧾</span>Nenhuma movimentação efetivada neste mês.</div>`;
@@ -4644,7 +4728,7 @@ function renderExtrato(){
       <div><b>${escapeHtml(c.nome)}</b><small>${escapeHtml(c.titular||'')}</small></div></div>
     <div class="ext-saldo"><div class="lbl">Saldo atual no app</div><div class="ext-money grande ${cls(atual)}">${fmtMoney(atual)}</div>
       <small style="color:var(--muted);font-size:.74rem">Confira com o app do banco. Se não bater, ajuste.</small>
-      <div class="ext-btns"><button onclick="abrirAjuste(${c.id})">⚖️ Ajustar saldo</button><button onclick="closeModal('modal-extrato');openTransferenciaModal(${c.id})">⇄ Transferir</button></div></div>
+      <div class="ext-btns"><button onclick="abrirAjuste(${c.id})">Ajustar saldo</button><button onclick="closeModal('modal-extrato');openTransferenciaModal(${c.id})">Transferir</button></div></div>
     <div class="ext-mes"><button onclick="extNav(-1)">‹</button><b>${MONTH_NAMES[m]} ${y}</b><button onclick="extNav(1)">›</button></div>
     <div class="ext-resumo"><div><span>Entrou</span><span class="ext-money pos">+ ${fmtMoney(ent)}</span></div><div><span>Saiu</span><span class="ext-money neg">− ${fmtMoney(Math.abs(sai))}</span></div></div>
     <div class="ext-linha-saldo"><span>Saldo no início do mês</span><span class="ext-money ${cls(ini)}">${fmtMoney(ini)}</span></div>
@@ -4822,9 +4906,9 @@ function renderProximos(){
     const q = it.data===hoje ? 'Hoje' : it.data===amanha ? 'Amanhã' : `${diaSemanaCurto(it.data)} ${fmtDate(it.data).slice(0,5)}`;
     return `<div class="list-item" style="animation-delay:${staggerDelay(idx)}">
       <div class="li-check ${isP?'pagar':''}" onclick="marcarFeitoMes('${it.tipo}',${it.y},${it.m},${it.x.id})"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></div>
-      <div class="li-body" onclick="extAbrirLanc('${it.tipo}',${it.y},${it.m},${it.x.id})"><div class="li-title">${escapeHtml(tituloLanc(it.x))}</div>
+      <div class="li-body"><div class="li-title">${escapeHtml(tituloLanc(it.x))}</div>
         <div class="li-sub"><span class="quando ${it.data===hoje?'hoje':''}">${q}</span><span>${isP?'a pagar':'a receber'} · ${escapeHtml(contaNome(it.x.contaId))}</span></div></div>
-      <div class="li-val ${isP?'pagar':'receber'}">${fmtMoney(it.x.val)}</div>${isP ? botaoPixLista(it.x.forn) : ''}</div>`;
+      <div class="li-val ${isP?'pagar':'receber'}">${fmtMoney(it.x.val)}</div>${isP ? botaoPixLista(it.x.forn) : ''}${lapis(`extAbrirLanc('${it.tipo}',${it.y},${it.m},${it.x.id})`)}</div>`;
   }).join('') + (itens.length>8 ? `<div class="prox-vazio">+ ${itens.length-8} lançamentos</div>` : '');
 }
 function marcarFeitoMes(tipo, y, m, id){
@@ -5077,11 +5161,29 @@ function salvarRecorrenteEdit(){
 
 /* ═══ PIX DO FORNECEDOR + IMPORTAR NOMES ANTIGOS (dez/2026) ═══════ */
 function pixDoFornecedor(nome){ const r = nome ? achaPessoa('pagar', nome) : null; return r && r.pix ? r.pix : ''; }
+function lixeiraBtn(acao){
+  return `<button type="button" class="btn-lapis" onclick="event.stopPropagation();${acao}" aria-label="Excluir"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>`;
+}
+function lapis(acao){
+  return `<button type="button" class="btn-lapis" onclick="event.stopPropagation();${acao}" aria-label="Editar"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>`;
+}
 function botaoPixLista(nome){
   const pix = pixDoFornecedor(nome);
   return pix ? `<button class="li-pix" data-pix="${escapeHtml(pix)}" onclick="event.stopPropagation();copiarTexto(this.dataset.pix)">PIX</button>` : '';
 }
+function syncBotaoEditarPessoa(tipo){
+  const C = LANC_CFG[tipo]; const b = document.getElementById(tipo+'-pess-editar'); if(!b) return;
+  b.style.display = achaPessoa(tipo, document.getElementById(C.pessoaId).value.trim()) ? '' : 'none';
+}
+function editarPessoaDoForm(tipo){
+  const C = LANC_CFG[tipo];
+  const r = achaPessoa(tipo, document.getElementById(C.pessoaId).value.trim()); if(!r) return;
+  _pessTipo = tipo; _pessDoForm = tipo;
+  editarPessoa(regPessoas(tipo).indexOf(r));
+}
+let _pessDoForm = null;
 function syncPixCampo(){
+  syncBotaoEditarPessoa('pagar');
   const w = document.getElementById('pagar-pix-wrap'); if(!w) return;
   const nome = document.getElementById('pagar-forn').value.trim();
   w.style.display = nome ? '' : 'none';
@@ -5216,8 +5318,86 @@ function contaNomeDigitado(){
 function previaSigla(){
   const el = document.getElementById('conta-sigla-prev'); if(!el) return;
   const c = { nome: document.getElementById('conta-nome').value, sigla: document.getElementById('conta-sigla').value.trim(), cor: selectedColor };
-  el.innerHTML = bancoBadge(c, 42);
-  document.getElementById('conta-sigla').placeholder = 'Automática: ' + siglaConta({ nome:c.nome });
+  el.innerHTML = c.nome.trim() || c.sigla ? bancoBadge(c, 42) : '<span class="bk bk-42" style="background:var(--surface2);color:var(--muted)">🏦</span>';
+  document.getElementById('conta-sigla').placeholder = c.nome.trim() ? 'Automática: ' + siglaConta({ nome:c.nome }) : 'Automática pelo nome';
+}
+
+
+/* ═══ EDITAR FORNECEDOR/CLIENTE ═════════════════════════════════ */
+function editarPessoa(i){
+  const r = regPessoas(_pessTipo)[i]; if(!r) return;
+  const isP = _pessTipo==='pagar';
+  document.getElementById('pe-titulo').textContent = isP ? 'Editar fornecedor' : 'Editar cliente';
+  document.getElementById('pe-idx').value = i;
+  document.getElementById('pe-nome').value = r.nome;
+  fillCategoriaSelect('pe-cat', _pessTipo, r.cat || 'Outros');
+  fillContaSelect('pe-conta', r.contaId);
+  const sc = document.getElementById('pe-conta'); if(!r.contaId && sc.options.length) sc.selectedIndex = 0;
+  document.getElementById('pe-pix-wrap').style.display = isP ? '' : 'none';
+  document.getElementById('pe-pix').value = r.pix || '';
+  renderBotoesPessEdit();
+  openModal('modal-pess-edit');
+}
+function renderBotoesPessEdit(){
+  const tipo = _pessTipo;
+  const sCat = document.getElementById('pe-cat'), sConta = document.getElementById('pe-conta');
+  document.getElementById('pe-cat-btn').innerHTML = botaoPicker(catInfo(sCat.value).color, sCat.value || 'Escolher categoria', '',
+    `abrirPicker('Categoria padrão', itensCategoria('${tipo}'), document.getElementById('pe-cat').value, v=>{ document.getElementById('pe-cat').value=v; renderBotoesPessEdit(); })`);
+  const c = finData.contas.find(x=>String(x.id)===sConta.value);
+  document.getElementById('pe-conta-btn').innerHTML = botaoPicker(c?c.cor:'#8A90A0', c?c.nome:'Escolher conta', c?c.titular:'',
+    `abrirPicker('Conta padrão', itensConta(document.getElementById('pe-conta').value), document.getElementById('pe-conta').value, v=>{ const s=document.getElementById('pe-conta'); if(![...s.options].some(o=>o.value===v)) fillContaSelect('pe-conta', v); s.value=v; renderBotoesPessEdit(); })`,
+    c ? bancoBadge(c, 18) : '');
+}
+function salvarPessEdit(){
+  const i = parseInt(document.getElementById('pe-idx').value);
+  const r = regPessoas(_pessTipo)[i]; if(!r) return;
+  const nome = document.getElementById('pe-nome').value.trim();
+  if(!nome){ toast('⚠️ Informe o nome.'); return; }
+  const outro = achaPessoa(_pessTipo, nome);
+  if(outro && outro !== r){ toast('Já existe um cadastro com esse nome.'); return; }
+  const snap = JSON.stringify(finData);
+  let n = 0;
+  if(nome !== r.nome){
+    const antigo = r.nome, C = LANC_CFG[_pessTipo];
+    Object.values(finData.months).forEach(md=>(md[C.arr]||[]).forEach(x=>{ if(x[C.campo]===antigo){ x[C.campo]=nome; n++; } }));
+    ((_pessTipo==='pagar' ? finData.recorrentesPagar : finData.recorrentesReceber) || []).forEach(x=>{ if(x[C.campo]===antigo) x[C.campo]=nome; });
+    r.nome = nome;
+  }
+  r.cat = document.getElementById('pe-cat').value || r.cat;
+  r.contaId = parseInt(document.getElementById('pe-conta').value) || null;
+  if(_pessTipo==='pagar'){ const pix = document.getElementById('pe-pix').value.trim(); if(pix) r.pix = pix; else delete r.pix; }
+  saveData(finData);
+  closeModal('modal-pess-edit');
+  renderPessoas(); renderAll();
+  if(_pessDoForm){
+    const t = _pessDoForm, C = LANC_CFG[t]; _pessDoForm = null;
+    document.getElementById(C.pessoaId).value = r.nome;
+    const sc = document.getElementById(t+'-cat'); if(r.cat && [...sc.options].some(o=>o.value===r.cat)) sc.value = r.cat;
+    if(r.contaId){ const so = document.getElementById(t+'-conta'); if(![...so.options].some(o=>o.value===String(r.contaId))) fillContaSelect(so.id, r.contaId); so.value = String(r.contaId); }
+    if(t==='pagar') document.getElementById('pagar-pix').value = r.pix || '';
+    renderChipsLanc(t);
+  }
+  toastDesfazer(n ? `✅ Salvo · nome trocado em ${n} lançamento${n>1?'s':''}` : '✅ Salvo', snap);
+}
+
+
+/* ═══ AJUDA "?" ════════════════════════════════════════════════ */
+const AJUDA = {
+  saldoInicial: ['Saldo inicial', 'É o saldo que a conta tinha no dia em que vocês começaram a usar o app. Ele é a base de todo o cálculo.<br><br>Se depois o saldo do app não bater com o do banco, não mude o saldo inicial: use <b>Ajustar saldo</b> no extrato da conta. Assim a diferença fica registrada e o histórico continua certo.'],
+  ajusteSaldo: ['Ajustar saldo', 'Abra o app do banco, veja o saldo e digite aqui.<br><br>O app compara com o saldo calculado e mostra a diferença. Ela pode entrar como <b>gasto</b> (os Pix e gastinhos que não foram lançados) ou <b>só acertar o saldo</b>, sem contar nos gastos e receitas do mês.'],
+  sigla: ['Sigla do ícone', 'O app reconhece o banco pelo nome da conta e mostra a sigla e a cor dele (Nu, CX, In, S…). Se quiser outra sigla, é só escrever aqui (até 3 letras).'],
+  recorrentes: ['Contas recorrentes', 'São as contas que se repetem todo mês, como aluguel, internet e salário. Para criar, marque <b>Repetir todo mês</b> ao lançar uma despesa ou receita.<br><br>Toque no <b>lápis</b> para editar e no <b>círculo</b> para pausar ou reativar.'],
+  provisao: ['Meses à frente', 'Quando uma conta é marcada para repetir, o app já lança ela nos próximos meses, para a previsão e os vencimentos aparecerem sem precisar abrir mês a mês.<br><br>Aqui você escolhe quantos meses à frente.'],
+  categorias: ['Categorias', 'São os grupos dos gastos e das receitas (Moradia, Alimentação, Salário…). Aqui você cria, renomeia e escolhe a cor de cada uma.'],
+  fornecedores: ['Fornecedores e clientes', 'Fornecedor é quem recebe o pagamento (Celesc, Juliano, mercado). Cliente é quem paga vocês.<br><br>Toque no <b>lápis</b> para mudar o nome, a categoria e a conta padrão e a chave Pix.'],
+  padrao: ['Categoria e conta padrão', 'Quando você escolhe esse nome num lançamento, a categoria e a conta já vêm preenchidas. Mudar o nome aqui atualiza todos os lançamentos dele.'],
+  pix: ['Chave Pix', 'Guarde a chave Pix de quem vocês pagam. Nas contas em aberto aparece o botão <b>PIX</b>: um toque copia a chave para colar no app do banco.']
+};
+function ajuda(chave){
+  const a = AJUDA[chave]; if(!a) return;
+  document.getElementById('ajuda-titulo').textContent = a[0];
+  document.getElementById('ajuda-texto').innerHTML = a[1];
+  openModal('modal-ajuda');
 }
 
 // Tempo fora do app antes de pedir digital/senha de novo (por aparelho)
