@@ -2163,16 +2163,9 @@ function defaultData(){
   return {
     // Estrutura padrão de contas (nomes e titulares). Os saldos nascem
     // zerados — cada usuário preenche os valores reais pelo próprio app.
-    contas: [
-      {id:1, nome:'Nubank',    titular:'Amélia',           saldoInicial:0, cor:'#2FA9BE'},
-      {id:2, nome:'Nubank',    titular:'Josimar',           saldoInicial:0, cor:'#1E56C7'},
-      {id:3, nome:'Caixa',     titular:'Amélia',            saldoInicial:0, cor:'#8A5FD1'},
-      {id:4, nome:'Caixa',     titular:'Josimar',           saldoInicial:0, cor:'#2FBE73'},
-      {id:5, nome:'Nu Invest', titular:'Amélia (Helena)',   saldoInicial:0, cor:'#E0A93D'},
-      {id:6, nome:'Inter PJ',  titular:'Josimar',           saldoInicial:0, cor:'#E05252'},
-      {id:7, nome:'Inter PJ',  titular:'Investimento',      saldoInicial:0, cor:'#D97757'}
-    ],
-    contaNextId: 8,
+    // Começa sem contas: cada casal cadastra as suas pelo app.
+    contas: [],
+    contaNextId: 1,
     months: {},
     xlsxImportedV1: false,
     // Modelos de lançamentos recorrentes (contas iguais todo mês, ex: faturas
@@ -5475,17 +5468,23 @@ function importBackup(evt){
   evt.target.value = '';
 }
 function confirmClearData(){
-  confirmAction('⚠️ Apagar todos os dados?', 'Todos os lançamentos e contas serão perdidos permanentemente, neste aparelho e na nuvem.', async ()=>{
-    fbStopSync();
-    localStorage.removeItem(KEY);
-    if(fbDB && fbAuth && fbAuth.currentUser){
-      try{ await fbDB.collection('jojoFinanceiro').doc('data').delete(); }
-      catch(e){ console.warn('Firestore delete:', e.message); }
-    }
-    toast('🗑 Dados apagados. Recarregando...');
+  confirmAction('Apagar todos os dados?', 'Lançamentos, contas, recorrentes, fornecedores e chaves Pix serão apagados neste aparelho, no outro celular e na nuvem. Antes disso o app baixa um backup automático.', ()=>{
+    try{ exportBackup(); }catch(e){}
     closeModal('modal-confirm');
-    setTimeout(()=>location.reload(), 900);
-  });
+    setTimeout(()=>{
+      const novo = defaultData();
+      // marca as limpezas como já feitas pra não rodarem sobre o app novo
+      novo.limpezaRecorrentesPassadoV1 = true; novo.coresBancoV1 = true;
+      finData = novo;
+      // grava o app vazio na nuvem (em vez de só apagar o documento): assim o
+      // outro celular recebe o "zerado" na hora e não ressuscita os dados antigos
+      saveData(finData);
+      ['aj_last_pagar','aj_last_receber'].forEach(k=>localStorage.removeItem(k));
+      Object.keys(localStorage).filter(k=>/^aj_(feito|ajcat)_/.test(k)).forEach(k=>localStorage.removeItem(k));
+      toast('Dados apagados. Recarregando...');
+      setTimeout(()=>location.reload(), 1500);
+    }, 700);
+  }, null, 'Apagar tudo');
 }
 
 /* ─── LOGIN (perfil único) ────────────────────────────────────
