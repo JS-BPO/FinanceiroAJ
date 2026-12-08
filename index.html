@@ -2687,6 +2687,7 @@ function staggerDelay(idx){ return Math.min(idx*30, 240)+'ms'; }
 
 /* ─── TABS / NAV ───────────────────────────────────────────── */
 function switchTab(tab, btn){
+  const trocou = activeTab !== tab;
   activeTab = tab;
   document.body.classList.toggle('tab-dashboard', tab==='dashboard');
   closeAllFilterMenus();
@@ -2697,6 +2698,13 @@ function switchTab(tab, btn){
   else document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
   updateHeaderNav();
   renderAll();
+  // cada aba abre do topo (antes herdava a rolagem da aba anterior);
+  // tocar de novo na aba atual também volta ao topo
+  try{ window.scrollTo({top:0, behavior: trocou ? 'auto' : 'smooth'}); }catch(e){ window.scrollTo(0,0); }
+  // o pill azul do segmentado era calculado com a aba escondida (largura 0)
+  // e só aparecia depois de tocar — recalcula agora que a aba está visível
+  const aba = document.getElementById('tab-'+tab);
+  requestAnimationFrame(()=> aba.querySelectorAll('.seg').forEach(positionSegIndicator));
 }
 
 // Alterna as sub-abas Despesas/Receitas dentro da aba única "Financeiro"
@@ -2708,6 +2716,7 @@ function setFinSubTab(sub, btn){
   positionSegIndicator(document.getElementById('seg-financeiro'));
   document.querySelectorAll('.fin-subsection').forEach(el=>el.classList.remove('active'));
   document.getElementById('finsub-'+sub).classList.add('active');
+  window.scrollTo(0,0);
 }
 
 // Posiciona o pill deslizante (.seg-indicator) por cima do botão ativo de
