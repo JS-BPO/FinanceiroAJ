@@ -1049,6 +1049,33 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
 .picker-letra{font-size:.7rem;font-weight:800;color:var(--muted);padding:10px 6px 2px;}
 .picker-vazio{color:var(--muted);font-size:.85rem;padding:16px 6px;}
 .recorr-item .li-body{cursor:pointer;}
+
+/* ═══ Pix do fornecedor e importação (dez/2026) ═══ */
+.pix-row{display:flex;gap:8px;}
+.pix-row input{flex:1;min-width:0;}
+.btn-pix{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;padding:0 14px;border-radius:var(--radius-sm);background:var(--green-glow);color:var(--green);font-weight:800;font-size:.8rem;border:1px solid transparent;}
+.btn-pix:active{transform:scale(.96);}
+.li-pix{flex-shrink:0;align-self:center;margin-left:6px;padding:6px 9px;border-radius:9px;background:var(--green-glow);color:var(--green);font-weight:800;font-size:.68rem;letter-spacing:.3px;}
+.pess-row{flex-wrap:wrap;}
+.pess-row .pess-pix{flex-basis:100%;display:flex;gap:6px;align-items:center;padding:0 0 4px;}
+.pess-row .pess-pix input{font-size:.8rem;font-weight:500;color:var(--muted);padding:6px 2px;}
+.pess-row .pess-pix input:focus{color:var(--white);}
+.pess-row .pess-pix .btn-pix{height:30px;padding:0 10px;font-size:.72rem;}
+.imp-item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--border);}
+.imp-item input{width:20px;height:20px;accent-color:var(--blue);flex-shrink:0;}
+.imp-item .tx{flex:1;min-width:0;font-size:.9rem;font-weight:600;}
+.imp-item small{color:var(--muted);font-size:.72rem;white-space:nowrap;}
+.imp-lista{max-height:52vh;overflow-y:auto;margin-bottom:6px;}
+
+/* ═══ Ícone do banco (sigla + cor) ═══ */
+.bk{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-weight:800;letter-spacing:-.3px;flex-shrink:0;line-height:1;font-family:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);}
+.bk-34{width:38px;height:38px;font-size:.82rem;}
+.bk-42{width:44px;height:44px;font-size:.9rem;}
+.bk-22{width:24px;height:24px;font-size:.6rem;}
+.bk-18{width:20px;height:20px;font-size:.52rem;}
+.dash-mini-acc-top .bk{margin-right:2px;}
+.conta-sigla-row{display:flex;gap:10px;align-items:center;}
+.conta-sigla-row input{flex:1;}
 </style>
 </head>
 <body class="values-hidden">
@@ -1432,8 +1459,11 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <input type="hidden" id="pagar-recid">
     <div class="valor-hero"><span>R$</span><input type="text" id="pagar-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
     <div class="field ac-wrap"><label>Fornecedor</label>
-      <input type="text" id="pagar-forn" autocomplete="off" placeholder="Ex: Mercado, Enel, Nubank" oninput="acInput('pagar')" onfocus="acInput('pagar')" onblur="acBlur('pagar')">
+      <input type="text" id="pagar-forn" autocomplete="off" placeholder="Ex: Mercado, Enel, Nubank" oninput="acInput('pagar');syncPixCampo()" onfocus="acInput('pagar')" onblur="acBlur('pagar');syncPixCampo()">
       <div class="ac-list" id="pagar-forn-ac"></div>
+    </div>
+    <div class="field" id="pagar-pix-wrap" style="display:none"><label>Chave Pix do fornecedor <span style="text-transform:none;font-weight:500">(opcional)</span></label>
+      <div class="pix-row"><input type="text" id="pagar-pix" autocomplete="off" placeholder="CPF, celular, e-mail ou chave"><button type="button" class="btn-pix" onclick="copiarTexto(document.getElementById('pagar-pix').value)">📋 Copiar</button></div>
     </div>
     <div class="field"><label>Descrição <span style="text-transform:none;font-weight:500">(opcional)</span></label><input type="text" id="pagar-desc" placeholder="Ex: compras da semana"></div>
     <div class="field"><label>Data / vencimento</label><div class="chip-row" id="pagar-data-chips"></div><input type="hidden" id="pagar-venc"></div>
@@ -1497,7 +1527,9 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <button class="modal-close" onclick="closeModal('modal-conta')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title" id="modal-conta-title">Nova conta bancária</div>
     <input type="hidden" id="conta-id">
-    <div class="field"><label>Nome da conta</label><input type="text" id="conta-nome" placeholder="Ex: Nubank"></div>
+    <div class="field"><label>Nome da conta</label><input type="text" id="conta-nome" placeholder="Ex: Nubank" oninput="contaNomeDigitado()"></div>
+    <div class="field"><label>Sigla do ícone <span style="text-transform:none;font-weight:500">(automática pelo nome do banco)</span></label>
+      <div class="conta-sigla-row"><span id="conta-sigla-prev"></span><input type="text" id="conta-sigla" maxlength="3" placeholder="Ex: Nu" oninput="previaSigla()"></div></div>
     <div class="field-row">
       <div class="field"><label>Titular</label><input type="text" id="conta-titular" placeholder="Ex: Josimar"></div>
       <div class="field"><label>Saldo inicial (R$)</label><input type="text" id="conta-saldo" placeholder="0,00" inputmode="numeric" oninput="mascaraValor(this)"></div>
@@ -1656,8 +1688,9 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
     <button class="modal-close" onclick="closeModal('modal-pessoas')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title">Fornecedores e clientes</div>
     <div class="chip-row" style="margin-bottom:12px"><button class="pchip on" id="pess-tab-pagar" onclick="pessTab('pagar')">Fornecedores</button><button class="pchip" id="pess-tab-receber" onclick="pessTab('receber')">Clientes</button></div>
-    <p style="color:var(--muted);font-size:.78rem;margin:0 0 12px">Toque no nome para renomear (atualiza todos os lançamentos). Categoria e conta usadas por último são sugeridas no próximo lançamento.</p>
+    <p style="color:var(--muted);font-size:.78rem;margin:0 0 12px">Aqui ficam os nomes já cadastrados. Toque no nome para renomear (atualiza todos os lançamentos). Nos fornecedores dá para guardar a chave Pix e copiar na hora de pagar.</p>
     <div class="pess-add"><input type="text" id="pess-novo" placeholder="Novo nome"><button class="btn btn-primary" style="flex:0 0 auto" onclick="pessAdicionar()">Adicionar</button></div>
+    <button type="button" class="mais-opcoes" style="padding-top:0" onclick="abrirImportarPessoas()">⤵ Trazer nomes dos lançamentos antigos</button>
     <div id="pess-lista"></div>
   </div>
 </div>
@@ -1859,6 +1892,21 @@ body.values-hidden .acc-money,body.values-hidden .fixas-money{filter:blur(7px);u
   </div>
 </div>
 
+<!-- ═══ MODAL: Importar nomes dos lançamentos antigos ═══ -->
+<div class="modal-overlay" id="modal-importar-pess">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-importar-pess')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    <div class="modal-title" id="imp-titulo">Trazer dos lançamentos</div>
+    <p style="color:var(--muted);font-size:.78rem;margin:-6px 0 12px;line-height:1.45" id="imp-ajuda"></p>
+    <div class="imp-lista" id="imp-lista"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-importar-pess')">Cancelar</button>
+      <button class="btn btn-primary" onclick="confirmarImportarPessoas()">Cadastrar marcados</button>
+    </div>
+  </div>
+</div>
+
 <!-- ═══ MODAL: Seletor com busca ═══ -->
 <div class="modal-overlay" id="modal-picker">
   <div class="modal-box">
@@ -1961,7 +2009,7 @@ function fbStartSync(){
     if(d.updatedAt === _fbLastWriteTs) return;
     finData = d.data;
     localStorage.setItem(KEY, JSON.stringify(finData));
-    try{ if(limparRecorrentesParaTras(finData)) setTimeout(()=>saveData(finData), 0); }catch(e){}
+    try{ const a = limparRecorrentesParaTras(finData), b = aplicarCoresBancos(finData); if(a||b) setTimeout(()=>saveData(finData), 0); }catch(e){}
     renderAll();
     setSyncStatus('synced');
     hideSkeleton();
@@ -2152,6 +2200,7 @@ function initData(){
 // vale a pena esperar a 1ª sincronização do Firestore antes de mostrar a tela.
 const IS_FRESH_DEVICE = (loadData() === null);
 let finData = initData();
+setTimeout(()=>{ try{ if(aplicarCoresBancos(finData)){ saveData(finData); renderAll(); } }catch(e){} }, 0);
 if(typeof limparRecorrentesParaTras==='function'){ try{ if(limparRecorrentesParaTras(finData)) saveData(finData); }catch(e){} }
 let curYear  = new Date().getFullYear();
 let curMonth = new Date().getMonth(); // 0-indexed
@@ -2964,7 +3013,7 @@ function renderDashboard(){
     return `
     <div class="dash-mini-acc" onclick="abrirExtrato(${c.id})">
       <div class="dash-mini-acc-top">
-        <span class="acc-dot" style="background:${c.cor};margin-right:0;"></span>
+        ${bancoBadge(c, 22)}
         <span class="dash-mini-acc-name">${escapeHtml(c.nome)}</span>
       </div>
       <div class="dash-mini-acc-tit">${escapeHtml(c.titular||'')}</div>
@@ -3353,6 +3402,7 @@ function pagarItemHtml(d, idx, sel){
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(d.cat||'Outros')}</span><span>${contaNome(d.contaId)}</span><span class="${urgenciaClass(d.venc,d.pago)}">${labelVencimento(d.venc,d.pago)}</span></div>
       </div>
       <div class="li-val pagar">${fmtMoney(d.val)}</div>
+      ${!d.pago && !sel ? botaoPixLista(d.forn) : ''}
       ${'' && `<button class="li-del" onclick="delPagar(${d.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>`}
     </div>`;
 }
@@ -3873,9 +3923,7 @@ function renderContas(){
     <div class="acc-card" style="animation-delay:${staggerDelay(idx)}" onclick="if(!event.target.closest('.acc-actions'))abrirExtrato(${c.id})">
       <div class="acc-top">
         <div class="acc-top-left">
-          <div class="acc-icon" style="background:${c.cor}22">
-            <svg viewBox="0 0 24 24" fill="none" stroke="${c.cor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"></path><path d="M5 10v9M19 10v9M9 19v-6h6v6"></path><path d="M3 19h18"></path></svg>
-          </div>
+          ${bancoBadge(c, 34)}
           <div>
             <div class="acc-name">${escapeHtml(c.nome)}</div>
             <div class="acc-owner">Titular: ${escapeHtml(c.titular)}</div>
@@ -3892,7 +3940,7 @@ function renderContas(){
       </div>
     </div>`;
   }).join('') + (inativas.length ? `<details class="contas-inativas"><summary>Contas inativas (${inativas.length}) ▾</summary>${inativas.map(c=>`
-    <div class="acc-card inativa"><div class="acc-top"><div class="acc-top-left"><div class="acc-icon" style="background:${c.cor}22"><svg viewBox="0 0 24 24" fill="none" stroke="${c.cor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"></path><path d="M5 10v9M19 10v9M9 19v-6h6v6"></path><path d="M3 19h18"></path></svg></div>
+    <div class="acc-card inativa"><div class="acc-top"><div class="acc-top-left">${bancoBadge(c, 34)}
       <div><div class="acc-name">${escapeHtml(c.nome)}</div><div class="acc-owner">Titular: ${escapeHtml(c.titular)} · saldo <span class="acc-money">${fmtMoney(saldoConta(c.id))}</span></div></div></div></div>
       <div class="acc-actions"><button onclick="reativarConta(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Reativar</button>
         <button onclick="abrirExtrato(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Extrato</button>
@@ -3939,7 +3987,10 @@ function openContaModal(){
   document.getElementById('conta-saldo').value = '';
   document.getElementById('conta-saldo-neg').checked = false;
   document.getElementById('conta-calibrar-wrap').style.display = 'none'; // conta nova não tem histórico pra calibrar
+  document.getElementById('conta-sigla').value = '';
+  _corTocada = false;
   renderColorPicker(COLORS[0]);
+  previaSigla();
   openModal('modal-conta');
 }
 function editConta(id){
@@ -3953,7 +4004,10 @@ function editConta(id){
   document.getElementById('conta-saldo-neg').checked = (c.saldoInicial||0) < 0;
   document.getElementById('conta-saldo-atual-hint').textContent = fmtMoney(saldoConta(id));
   document.getElementById('conta-calibrar-wrap').style.display = 'flex';
+  document.getElementById('conta-sigla').value = c.sigla || '';
+  _corTocada = true;
   renderColorPicker(c.cor);
+  previaSigla();
   openModal('modal-conta');
 }
 let selectedColor = COLORS[0];
@@ -3963,7 +4017,7 @@ function renderColorPicker(sel){
   el.innerHTML = COLORS.map(c=>`<span class="color-dot ${c===sel?'sel':''}" style="background:${c}" onclick="pickColor('${c}',this)"></span>`).join('');
 }
 function pickColor(c, el){
-  selectedColor = c;
+  selectedColor = c; _corTocada = true; setTimeout(previaSigla, 0);
   document.querySelectorAll('.color-dot').forEach(d=>d.classList.remove('sel'));
   el.classList.add('sel');
 }
@@ -3988,8 +4042,10 @@ function salvarConta(){
       saldoInicial = saldoReal - netMovimentos;
     }
     Object.assign(c, {nome,titular,saldoInicial,cor:selectedColor});
+    const sg = document.getElementById('conta-sigla').value.trim(); if(sg) c.sigla = sg; else delete c.sigla;
   } else {
-    finData.contas.push({id: finData.contaNextId++, nome, titular, saldoInicial, cor:selectedColor});
+    const sg = document.getElementById('conta-sigla').value.trim();
+    finData.contas.push(Object.assign({id: finData.contaNextId++, nome, titular, saldoInicial, cor:selectedColor}, sg ? {sigla:sg} : {}));
   }
   saveData(finData);
   closeModal('modal-conta');
@@ -4029,7 +4085,7 @@ function renderChipsTransf(){
   ['origem','destino'].forEach(lado=>{
     const sel = document.getElementById('transf-'+lado);
     const cSel = finData.contas.find(c=>String(c.id)===sel.value);
-    document.getElementById(`transf-${lado}-chips`).innerHTML = botaoPicker(cSel ? cSel.cor : '#8A90A0', cSel ? cSel.nome : 'Escolher conta', cSel ? cSel.titular : '', `pickerContaTransf('${lado}')`);
+    document.getElementById(`transf-${lado}-chips`).innerHTML = botaoPicker(cSel ? cSel.cor : '#8A90A0', cSel ? cSel.nome : 'Escolher conta', cSel ? cSel.titular : '', `pickerContaTransf('${lado}')`, cSel ? bancoBadge(cSel, 18) : '');
   });
   renderDataChips('transf');
 }
@@ -4226,6 +4282,7 @@ function abrirLanc(tipo, id){
   document.getElementById(`${tipo}-excluir`).style.display = item ? '' : 'none';
   document.getElementById(`${C.pessoaId}-ac`).classList.remove('show');
   renderChipsLanc(tipo);
+  if(tipo==='pagar'){ const r = item && item.forn ? achaPessoa('pagar', item.forn) : null; document.getElementById('pagar-pix').value = r && r.pix ? r.pix : ''; syncPixCampo(); }
   openModal(`modal-${tipo}`);
   if(!item) setTimeout(()=>{ const v = document.getElementById(`${tipo}-val`); try{ v.focus(); }catch(e){} }, 250);
 }
@@ -4263,7 +4320,7 @@ function renderCatContaChips(tipo){
   // conta
   const selConta = document.getElementById(`${tipo}-conta`);
   const cSel = finData.contas.find(c=>String(c.id)===selConta.value);
-  document.getElementById(`${tipo}-conta-chips`).innerHTML = botaoPicker(cSel ? cSel.cor : '#8A90A0', cSel ? cSel.nome : 'Escolher conta', cSel ? cSel.titular : '', `pickerCampoLanc('${tipo}','conta')`);
+  document.getElementById(`${tipo}-conta-chips`).innerHTML = botaoPicker(cSel ? cSel.cor : '#8A90A0', cSel ? cSel.nome : 'Escolher conta', cSel ? cSel.titular : '', `pickerCampoLanc('${tipo}','conta')`, cSel ? bancoBadge(cSel, 18) : '');
 }
 function pickChipLanc(tipo, campo, i){
   haptic();
@@ -4329,6 +4386,7 @@ function acPick(tipo, idx){
   const r = regPessoas(tipo)[idx];
   if(!r) return;
   document.getElementById(C.pessoaId).value = r.nome;
+  if(tipo==='pagar'){ document.getElementById('pagar-pix').value = r.pix || ''; syncPixCampo(); }
   document.getElementById(`${C.pessoaId}-ac`).classList.remove('show');
   const selCat = document.getElementById(`${tipo}-cat`);
   if(r.cat && [...selCat.options].some(o=>o.value===r.cat)) selCat.value = r.cat;
@@ -4410,6 +4468,7 @@ function salvarLanc(tipo){
     }
   }
   if(pessoa) upsertPessoa(tipo, pessoa, cat, contaId);
+  if(pessoa && isP){ const pix = document.getElementById('pagar-pix').value.trim(); const r = achaPessoa('pagar', pessoa); if(r && pix !== (r.pix||'')){ if(pix) r.pix = pix; else delete r.pix; } }
   guardaEscolha(tipo, cat, contaId);
   if(!id && dataV <= todayISO()){ try{ localStorage.setItem('aj_feito_'+tipo, feito?'1':'0'); }catch(e){} }
   saveData(finData);
@@ -4457,7 +4516,7 @@ function renderPessoas(){
   const lista = regPessoas(_pessTipo);
   const ordem = lista.map((x,i)=>[x,i]).sort((a,b)=>a[0].nome.localeCompare(b[0].nome,'pt-BR'));
   document.getElementById('pess-lista').innerHTML = ordem.length ? ordem.map(([x,i])=>
-    `<div class="pess-row"><input value="${escapeHtml(x.nome)}" onchange="pessRenomear(${i}, this.value)"><small>${escapeHtml(x.cat||'')}</small><button onclick="pessExcluir(${i})" aria-label="Remover">🗑</button></div>`).join('')
+    `<div class="pess-row"><input value="${escapeHtml(x.nome)}" onchange="pessRenomear(${i}, this.value)"><small>${escapeHtml(x.cat||'')}</small><button onclick="pessExcluir(${i})" aria-label="Remover">🗑</button>${_pessTipo==='pagar' ? `<div class="pess-pix"><input value="${escapeHtml(x.pix||'')}" placeholder="+ chave Pix" onchange="pessSalvarPix(${i}, this.value)">${x.pix?`<button class="btn-pix" onclick="copiarTexto(this.previousElementSibling.value)">📋 Copiar</button>`:''}</div>` : ''}</div>`).join('')
     : `<div class="empty-state"><span class="emoji">👤</span>${_pessTipo==='pagar'?'Nenhum fornecedor ainda. Eles entram aqui sozinhos ao lançar uma despesa.':'Nenhum cliente ainda. Eles entram aqui sozinhos ao lançar uma receita.'}</div>`;
 }
 function pessAdicionar(){
@@ -4581,7 +4640,7 @@ function renderExtrato(){
       prev.sort((a,b)=>a.data.localeCompare(b.data)).map(x=>linhaMov(x,true)).join('') : '';
   const atual = saldoConta(contaId);
   el.innerHTML = `
-    <div class="ext-head"><div class="acc-icon" style="background:${c.cor}22"><svg viewBox="0 0 24 24" fill="none" stroke="${c.cor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"></path><path d="M5 10v9M19 10v9M9 19v-6h6v6"></path><path d="M3 19h18"></path></svg></div>
+    <div class="ext-head">${bancoBadge(c, 42)}
       <div><b>${escapeHtml(c.nome)}</b><small>${escapeHtml(c.titular||'')}</small></div></div>
     <div class="ext-saldo"><div class="lbl">Saldo atual no app</div><div class="ext-money grande ${cls(atual)}">${fmtMoney(atual)}</div>
       <small style="color:var(--muted);font-size:.74rem">Confira com o app do banco. Se não bater, ajuste.</small>
@@ -4765,7 +4824,7 @@ function renderProximos(){
       <div class="li-check ${isP?'pagar':''}" onclick="marcarFeitoMes('${it.tipo}',${it.y},${it.m},${it.x.id})"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg></div>
       <div class="li-body" onclick="extAbrirLanc('${it.tipo}',${it.y},${it.m},${it.x.id})"><div class="li-title">${escapeHtml(tituloLanc(it.x))}</div>
         <div class="li-sub"><span class="quando ${it.data===hoje?'hoje':''}">${q}</span><span>${isP?'a pagar':'a receber'} · ${escapeHtml(contaNome(it.x.contaId))}</span></div></div>
-      <div class="li-val ${isP?'pagar':'receber'}">${fmtMoney(it.x.val)}</div></div>`;
+      <div class="li-val ${isP?'pagar':'receber'}">${fmtMoney(it.x.val)}</div>${isP ? botaoPixLista(it.x.forn) : ''}</div>`;
   }).join('') + (itens.length>8 ? `<div class="prox-vazio">+ ${itens.length-8} lançamentos</div>` : '');
 }
 function marcarFeitoMes(tipo, y, m, id){
@@ -4905,8 +4964,8 @@ function blocoPrevisaoShare(){
 
 
 /* ═══ SELETOR COM BUSCA + EDIÇÃO DE RECORRENTES (dez/2026) ════════ */
-function botaoPicker(cor, texto, sub, acao){
-  return `<button type="button" class="pick-btn" onclick="${acao}"><i style="background:${cor||'#8A90A0'}"></i><span class="tx">${escapeHtml(texto)}${sub?` <small>· ${escapeHtml(sub)}</small>`:''}</span><span class="ar">▾</span></button>`;
+function botaoPicker(cor, texto, sub, acao, badge){
+  return `<button type="button" class="pick-btn" onclick="${acao}">${badge || `<i style="background:${cor||'#8A90A0'}"></i>`}<span class="tx">${escapeHtml(texto)}${sub?` <small>· ${escapeHtml(sub)}</small>`:''}</span><span class="ar">▾</span></button>`;
 }
 let _picker = { itens:[], atual:null, onPick:null };
 function abrirPicker(titulo, itens, atual, onPick){
@@ -4926,7 +4985,7 @@ function renderPicker(){
     const l = normTxt(x.label).charAt(0).toUpperCase();
     if(!q && lista.length > 8 && l !== letra){ letra = l; h += `<div class="picker-letra">${escapeHtml(l)}</div>`; }
     const idx = _picker.itens.indexOf(x);
-    h += `<div class="picker-item" onclick="escolherPicker(${idx})"><i style="background:${x.cor||'#8A90A0'}"></i><span class="tx">${escapeHtml(x.label)}${x.sub?`<small>${escapeHtml(x.sub)}</small>`:''}</span>${String(x.v)===_picker.atual?'<span class="ck">✓</span>':''}</div>`;
+    h += `<div class="picker-item" onclick="escolherPicker(${idx})">${x.badge || `<i style="background:${x.cor||'#8A90A0'}"></i>`}<span class="tx">${escapeHtml(x.label)}${x.sub?`<small>${escapeHtml(x.sub)}</small>`:''}</span>${String(x.v)===_picker.atual?'<span class="ck">✓</span>':''}</div>`;
   });
   document.getElementById('picker-lista').innerHTML = h || '<div class="picker-vazio">Nada encontrado.</div>';
 }
@@ -4937,7 +4996,7 @@ function escolherPicker(idx){
   if(_picker.onPick) _picker.onPick(x.v);
 }
 function itensCategoria(tipo){ return catListSorted(tipo).map(c=>({ v:c.nome, label:c.nome, cor:catInfo(c.nome).color })); }
-function itensConta(incluirId){ return contasAtivas(incluirId).map(c=>({ v:String(c.id), label:c.nome, sub:c.titular||'', cor:c.cor })); }
+function itensConta(incluirId){ return contasAtivas(incluirId).map(c=>({ v:String(c.id), label:c.nome, sub:c.titular||'', cor:c.cor, badge:bancoBadge(c, 22) })); }
 function pickerCampoLanc(tipo, campo){
   const sel = document.getElementById(`${tipo}-${campo}`);
   if(campo==='cat') abrirPicker('Categoria', itensCategoria(tipo), sel.value, v=>{ sel.value = v; renderChipsLanc(tipo); });
@@ -5013,6 +5072,152 @@ function salvarRecorrenteEdit(){
   closeModal('modal-rec-edit');
   renderRecorrentes(); renderAll();
   toastDesfazer(n ? `✅ Recorrente salva · ${n} lançamento${n>1?'s':''} atualizado${n>1?'s':''}` : '✅ Recorrente salva', snap);
+}
+
+
+/* ═══ PIX DO FORNECEDOR + IMPORTAR NOMES ANTIGOS (dez/2026) ═══════ */
+function pixDoFornecedor(nome){ const r = nome ? achaPessoa('pagar', nome) : null; return r && r.pix ? r.pix : ''; }
+function botaoPixLista(nome){
+  const pix = pixDoFornecedor(nome);
+  return pix ? `<button class="li-pix" data-pix="${escapeHtml(pix)}" onclick="event.stopPropagation();copiarTexto(this.dataset.pix)">PIX</button>` : '';
+}
+function syncPixCampo(){
+  const w = document.getElementById('pagar-pix-wrap'); if(!w) return;
+  const nome = document.getElementById('pagar-forn').value.trim();
+  w.style.display = nome ? '' : 'none';
+  const campo = document.getElementById('pagar-pix');
+  if(nome && !campo.value){ const pix = pixDoFornecedor(nome); if(pix) campo.value = pix; }
+}
+async function copiarTexto(t){
+  t = (t||'').trim();
+  if(!t){ toast('Nenhuma chave Pix cadastrada.'); return; }
+  haptic();
+  try{ await navigator.clipboard.writeText(t); }
+  catch(e){
+    const ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(_){} ta.remove();
+  }
+  toast('📋 Chave Pix copiada: ' + (t.length > 28 ? t.slice(0,26)+'…' : t));
+}
+function pessSalvarPix(i, v){
+  const r = regPessoas('pagar')[i]; if(!r) return;
+  v = (v||'').trim();
+  if(v) r.pix = v; else delete r.pix;
+  saveData(finData); renderPessoas(); renderAll();
+  toast(v ? '✅ Chave Pix salva' : 'Chave Pix removida');
+}
+
+// Nomes usados nos lançamentos antigos (só descrição) → cadastro de fornecedores/clientes
+let _impLista = [];
+function abrirImportarPessoas(){
+  const C = LANC_CFG[_pessTipo];
+  const mapa = {};
+  Object.values(finData.months).forEach(md=>(md[C.arr]||[]).forEach(x=>{
+    if(x[C.campo] || !x.desc || x.ajusteSaldo) return;
+    const nome = x.desc.replace(/\s*\(\d+\/\d+\)$/,'').trim();
+    if(!nome || achaPessoa(_pessTipo, nome)) return;
+    const k = normTxt(nome);
+    if(!mapa[k]) mapa[k] = { nome, n:0, cat:x.cat, contaId:x.contaId, rec:false };
+    mapa[k].n++;
+  }));
+  const recs = _pessTipo==='pagar' ? finData.recorrentesPagar : finData.recorrentesReceber;
+  (recs||[]).forEach(r=>{ const k = normTxt(r.desc||''); if(mapa[k]) mapa[k].rec = true; });
+  _impLista = Object.values(mapa).sort((a,b)=> b.n - a.n || a.nome.localeCompare(b.nome,'pt-BR'));
+  const genericos = /^(outros?|lanche|padaria|pizzaria|pizza|mercado|gastos?.*|sanduiche|rifa|jogo|farmacia)$/i;
+  document.getElementById('imp-titulo').textContent = _pessTipo==='pagar' ? 'Trazer fornecedores' : 'Trazer clientes';
+  document.getElementById('imp-ajuda').textContent = 'Estas descrições aparecem nos lançamentos antigos. Marque as que são ' + (_pessTipo==='pagar' ? 'fornecedores (quem recebe o pagamento)' : 'clientes / pagadores') + '. Elas entram no cadastro e os lançamentos passam a usar o nome.';
+  document.getElementById('imp-lista').innerHTML = _impLista.length ? _impLista.map((x,i)=>
+    `<label class="imp-item"><input type="checkbox" data-i="${i}" ${(x.rec || (x.n>=2 && !genericos.test(normTxt(x.nome)))) ? 'checked' : ''}><span class="tx">${escapeHtml(x.nome)}</span><small>${x.n}× ${x.rec?'· 🔁':''}</small></label>`).join('')
+    : '<div class="picker-vazio">Nada para trazer: todos os lançamentos já têm nome cadastrado.</div>';
+  openModal('modal-importar-pess');
+}
+function confirmarImportarPessoas(){
+  const marcados = [...document.querySelectorAll('#imp-lista input:checked')].map(el=>_impLista[parseInt(el.dataset.i)]).filter(Boolean);
+  if(!marcados.length){ closeModal('modal-importar-pess'); return; }
+  const snap = JSON.stringify(finData);
+  const C = LANC_CFG[_pessTipo];
+  const set = {}; marcados.forEach(x=>{ set[normTxt(x.nome)] = x.nome; });
+  let n = 0;
+  Object.values(finData.months).forEach(md=>(md[C.arr]||[]).forEach(x=>{
+    if(x[C.campo] || !x.desc) return;
+    const m = x.desc.match(/^(.*?)(\s*\(\d+\/\d+\))?$/);
+    const nome = set[normTxt(m[1].trim())];
+    if(!nome) return;
+    x[C.campo] = nome; x.desc = m[2] ? m[2].trim() : ''; n++;
+  }));
+  const recs = _pessTipo==='pagar' ? finData.recorrentesPagar : finData.recorrentesReceber;
+  (recs||[]).forEach(r=>{ const nome = !r[C.campo] && set[normTxt(r.desc||'')]; if(nome){ r[C.campo] = nome; r.desc = ''; } });
+  marcados.forEach(x=>{ if(!achaPessoa(_pessTipo, x.nome)) regPessoas(_pessTipo).push({ nome:x.nome, cat:x.cat, contaId:x.contaId, ult:0 }); });
+  saveData(finData);
+  closeModal('modal-importar-pess');
+  renderPessoas(); renderAll();
+  toastDesfazer(`✅ ${marcados.length} cadastrado${marcados.length>1?'s':''} · ${n} lançamento${n>1?'s':''} atualizado${n>1?'s':''}`, snap);
+}
+
+
+/* ═══ ÍCONE DO BANCO: sigla + cor, reconhecido pelo nome ═══════════ */
+const BANCOS = [
+  [/nu ?bank|nuback|nu ?invest|nu ?conta|^nu\b|caixinha.*nu/i, 'Nu', '#820AD1'],
+  [/caixa|cef\b/i, 'CX', '#1E56C7'],
+  [/\binter\b|banco inter/i, 'In', '#FF7A00'],
+  [/santander/i, 'S', '#EC0000'],
+  [/ita[uú]/i, 'It', '#EC7000'],
+  [/bradesco/i, 'Br', '#CC092F'],
+  [/banco do brasil|\bbb\b/i, 'BB', '#F8D117'],
+  [/\bc6\b/i, 'C6', '#242424'],
+  [/picpay/i, 'Pi', '#21C25E'],
+  [/mercado ?pago/i, 'MP', '#009EE3'],
+  [/sicredi/i, 'Si', '#3FA110'],
+  [/sicoob/i, 'Sc', '#003641'],
+  [/btg/i, 'BTG', '#0D2B4E'],
+  [/\bxp\b/i, 'XP', '#1A1A1A'],
+  [/pag ?bank|pag ?seguro/i, 'PB', '#1BB99A'],
+  [/neon/i, 'Ne', '#00A5E3'],
+  [/\boriginal\b/i, 'Or', '#00A651'],
+  [/\bwill\b/i, 'W', '#FFE600'],
+  [/digio/i, 'Di', '#0A1F44'],
+  [/\bnext\b/i, 'Nx', '#00E676'],
+  [/safra/i, 'Sf', '#0B2B5E'],
+  [/banrisul/i, 'Bs', '#004B8D'],
+  [/carteira|dinheiro|esp[eé]cie/i, 'R$', '#2FBE73']
+];
+function bancoDoNome(nome){ const b = BANCOS.find(([re])=>re.test(nome||'')); return b ? { sigla:b[1], cor:b[2] } : null; }
+function siglaConta(c){
+  if(c.sigla) return c.sigla;
+  const b = bancoDoNome(c.nome);
+  if(b) return b.sigla;
+  const pal = (c.nome||'?').trim().split(/\s+/);
+  return (pal.length > 1 ? pal[0][0] + pal[1][0] : pal[0].slice(0,2)).replace(/^./, m=>m.toUpperCase());
+}
+function textoSobre(cor){
+  const h = (cor||'#888').replace('#','');
+  const r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+  return (0.299*r + 0.587*g + 0.114*b) > 170 ? '#1A1A1A' : '#FFFFFF';
+}
+function bancoBadge(c, tam){
+  const cor = c.cor || '#8A90A0';
+  return `<span class="bk bk-${tam||34}" style="background:${cor};color:${textoSobre(cor)}">${escapeHtml(siglaConta(c))}</span>`;
+}
+let _corTocada = false;
+function aplicarCoresBancos(d){
+  if(!d || !Array.isArray(d.contas) || d.coresBancoV1) return false;
+  d.contas.forEach(c=>{ const b = bancoDoNome(c.nome); if(b) c.cor = b.cor; });
+  d.coresBancoV1 = true;
+  return true;
+}
+function contaNomeDigitado(){
+  const b = bancoDoNome(document.getElementById('conta-nome').value);
+  if(b && !_corTocada){
+    selectedColor = b.cor;
+    document.querySelectorAll('#conta-cores .color-dot').forEach(d=>d.classList.remove('sel'));
+  }
+  previaSigla();
+}
+function previaSigla(){
+  const el = document.getElementById('conta-sigla-prev'); if(!el) return;
+  const c = { nome: document.getElementById('conta-nome').value, sigla: document.getElementById('conta-sigla').value.trim(), cor: selectedColor };
+  el.innerHTML = bancoBadge(c, 42);
+  document.getElementById('conta-sigla').placeholder = 'Automática: ' + siglaConta({ nome:c.nome });
 }
 
 // Tempo fora do app antes de pedir digital/senha de novo (por aparelho)
