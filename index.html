@@ -1149,6 +1149,11 @@ html.theme-light .bottom-nav .nav-btn:not(.active){color:#6B7385;}
   border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:600;
   box-shadow:0 10px 30px rgba(0,0,0,.35);animation:fade .15s ease;}
 html.theme-light .balao-nome{background:#fff;color:#1b2030;}
+
+/* cards de conta no Dash: nome e titular empilhados ao lado do ícone */
+.dash-mini-acc-top{align-items:center;gap:8px;margin-bottom:10px;}
+.dash-mini-acc-id{display:flex;flex-direction:column;min-width:0;gap:1px;}
+.dash-mini-acc-id .dash-mini-acc-tit{margin:0;font-size:.68rem;line-height:1.2;}
 </style>
 </head>
 <body class="values-hidden">
@@ -3110,9 +3115,11 @@ function renderDashboard(){
     <div class="dash-mini-acc" onclick="abrirExtrato(${c.id})">
       <div class="dash-mini-acc-top">
         ${bancoBadge(c, 22)}
-        <span class="dash-mini-acc-name">${escapeHtml(c.nome)}</span>
+        <div class="dash-mini-acc-id">
+          <span class="dash-mini-acc-name">${escapeHtml(c.nome)}</span>
+          ${c.titular ? `<span class="dash-mini-acc-tit">${escapeHtml(c.titular)}</span>` : ''}
+        </div>
       </div>
-      <div class="dash-mini-acc-tit">${escapeHtml(c.titular||'')}</div>
       <div class="dash-mini-acc-val" style="color:${saldo<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo)}</div>
     </div>`;
   }).join('') || `<div class="empty-state">Nenhuma conta bancária cadastrada.</div>`;
