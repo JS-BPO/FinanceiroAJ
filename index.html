@@ -1139,6 +1139,16 @@ html.theme-light .bottom-nav .nav-btn:not(.active){color:#6B7385;}
 .list-item:has(> .li-body):has(> .li-val) > .li-pix{grid-column:4;grid-row:2;align-self:end;margin-left:0;}
 .list-item:has(> .li-body):has(> .li-val) > .btn-lapis{grid-column:5;grid-row:1 / 3;margin-left:0;}
 .list-item:has(> .li-body):has(> .li-val) > .li-del{grid-column:5;grid-row:1 / 3;}
+
+/* ═══ Acabamento (dez/2026): nomes inteiros, quebra só se precisar ═══ */
+.dash-mini-acc-name,.dash-mini-acc-tit,.cat-legend-name,.pick-btn .tx,.pess-item .tx small{
+  white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.25;}
+.dash-mini-acc-top{align-items:flex-start;}
+.picker-lista .pick-btn .tx,.picker-lista .tx{-webkit-line-clamp:3;}
+.balao-nome{position:fixed;left:16px;right:16px;bottom:96px;z-index:1450;background:var(--surface3);color:var(--white);
+  border:1px solid var(--border);border-radius:12px;padding:12px 14px;font-size:.9rem;font-weight:600;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);animation:fade .15s ease;}
+html.theme-light .balao-nome{background:#fff;color:#1b2030;}
 </style>
 </head>
 <body class="values-hidden">
@@ -2719,6 +2729,7 @@ function switchTab(tab, btn){
 function setFinSubTab(sub, btn){
   haptic();
   finSubTab = sub;
+  try{ localStorage.setItem('aj_finsub', sub); }catch(e){}
   document.querySelectorAll('#seg-financeiro button').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
   positionSegIndicator(document.getElementById('seg-financeiro'));
@@ -4237,7 +4248,12 @@ function renderTransferencias(){
 }
 
 /* ─── MODAIS GENÉRICOS ─────────────────────────────────────── */
-function openModal(id){ document.getElementById(id).classList.add('show'); }
+function openModal(id){
+  const el = document.getElementById(id);
+  el.classList.add('show');
+  const topo = ()=> el.querySelectorAll('.modal-box, .picker-lista, .imp-lista').forEach(b=>{ b.scrollTop = 0; });
+  topo(); requestAnimationFrame(topo);
+}
 function closeModal(id){ document.getElementById(id).classList.remove('show'); }
 function confirmAction(title, msg, cb, cbAll, labelOne, estilo){
   document.getElementById('confirm-title').textContent = title;
@@ -5803,6 +5819,39 @@ if(!localStorage.getItem('aj_eyeHintSeen')){
   if(eyeBtn) eyeBtn.classList.add('first-hint');
 }
 checkLoginOnLoad();
+</script>
+
+<script>
+/* sub-aba do Financeiro: volta na última usada */
+(function(){
+  try{
+    const sub = localStorage.getItem('aj_finsub');
+    if(sub==='receber'){
+      const b = document.querySelectorAll('#seg-financeiro button')[1];
+      if(b){ const h = window.haptic; window.haptic=()=>{}; setFinSubTab('receber', b); window.haptic=h; }
+    }
+  }catch(e){}
+})();
+/* segurar o dedo num nome cortado mostra o nome inteiro */
+(function(){
+  let t=null, alvo=null, balao=null;
+  const SEL='.li-title,.dash-mini-acc-name,.dash-mini-acc-tit,.cat-legend-name,.ext-mov .tx b,.pess-item .tx b,.pick-btn .tx';
+  function fechar(){ if(balao){ balao.remove(); balao=null; } }
+  document.addEventListener('touchstart', e=>{
+    fechar();
+    const el = e.target.closest && e.target.closest(SEL); if(!el) return;
+    if(el.scrollHeight <= el.clientHeight+1 && el.scrollWidth <= el.clientWidth+1) return; // não está cortado
+    alvo = el;
+    t = setTimeout(()=>{
+      balao = document.createElement('div'); balao.className='balao-nome';
+      balao.textContent = alvo.textContent.trim();
+      document.body.appendChild(balao);
+      try{ navigator.vibrate && navigator.vibrate(10); }catch(_){}
+      setTimeout(fechar, 3000);
+    }, 450);
+  }, {passive:true});
+  ['touchend','touchmove','touchcancel','scroll'].forEach(ev=>document.addEventListener(ev, ()=>{ clearTimeout(t); }, {passive:true}));
+})();
 </script>
 </body>
 </html>
