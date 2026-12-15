@@ -1154,6 +1154,13 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
 .dash-mini-acc-top{align-items:center;gap:8px;margin-bottom:10px;}
 .dash-mini-acc-id{display:flex;flex-direction:column;min-width:0;gap:1px;}
 .dash-mini-acc-id .dash-mini-acc-tit{margin:0;font-size:.68rem;line-height:1.2;}
+
+/* Ajustes numa tela só, em seções */
+.ajustes-sec{font-size:.68rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);margin:16px 4px 2px;}
+.ajustes-sec:first-of-type{margin-top:4px;}
+.ajustes-sair{margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:0 10px;}
+.ajustes-sair .settings-row{border-bottom:none;}
+#modal-config .settings-row svg[stroke="var(--red)"]{stroke:var(--red);}
 </style>
 </head>
 <body class="values-hidden">
@@ -1757,7 +1764,7 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
     <div class="chip-row" style="margin-bottom:12px"><button class="pchip on" id="pess-tab-pagar" onclick="pessTab('pagar')">Fornecedores</button><button class="pchip" id="pess-tab-receber" onclick="pessTab('receber')">Clientes</button></div>
     <input type="text" id="pess-busca" placeholder="🔎 Buscar…" autocomplete="off" oninput="renderPessoas()">
     <div class="pess-add"><input type="text" id="pess-novo" placeholder="Novo nome"><button class="btn btn-primary" style="flex:0 0 auto" onclick="pessAdicionar()">Adicionar</button></div>
-    <button type="button" class="mais-opcoes" style="padding-top:0" onclick="abrirImportarPessoas()">⤵ Trazer nomes dos lançamentos antigos</button>
+    
     <div id="pess-lista"></div>
   </div>
 </div>
@@ -1812,27 +1819,42 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-config')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title">Ajustes</div>
-    <div class="settings-row" onclick="closeModal('modal-config');openPessoasModal();">
+    <div class="ajustes-sec">Cadastros</div><div class="settings-row" onclick="closeModal('modal-config');openPessoasModal();">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
       <div class="txt"><b>Fornecedores e clientes</b><small>Cadastrar, renomear ou remover</small></div>
-    </div>
-    <div class="settings-row" onclick="closeModal('modal-config');openCategoriasModal();">
+    </div><div class="settings-row" onclick="closeModal('modal-config');openCategoriasModal();">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"></path><path d="M2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
       <div class="txt"><b>Categorias</b><small>Adicionar, renomear ou recolorir</small></div>
-    </div>
-    <div class="settings-row" onclick="closeModal('modal-config');openModal('modal-compartilhar');">
+    </div><div class="ajustes-sec">Compartilhar</div><div class="settings-row" onclick="closeModal('modal-config');openModal('modal-compartilhar');">
       <svg viewBox="0 0 32 32" style="width:22px;height:22px;fill:var(--green);stroke:none;"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.703 4.612 1.912 6.475L4 29l7.735-1.874A11.94 11.94 0 0 0 16.001 27c6.628 0 12-5.373 12-12S22.629 3 16.001 3zm5.835 16.663c-.32.9-1.593 1.58-2.155 1.672-.552.09-1.249.124-2.016-.128a17.8 17.8 0 0 1-1.825-.674c-3.211-1.386-5.308-4.62-5.468-4.833-.16-.214-1.307-1.734-1.307-3.307s.827-2.347 1.12-2.667c.293-.32.639-.4.852-.4.213 0 .427.002.613.011.196.01.46-.074.719.548.266.64.905 2.213.985 2.373.08.16.134.347.027.56-.107.213-.16.346-.32.533-.16.187-.336.417-.48.56-.16.16-.327.332-.14.652.187.32.83 1.368 1.782 2.217 1.223 1.09 2.255 1.428 2.575 1.588.32.16.506.133.693-.08.187-.213.8-.931 1.013-1.251.213-.32.426-.267.719-.16.293.106 1.861.878 2.181 1.038.32.16.533.24.613.373.08.133.08.773-.187 1.519z"></path></svg>
       <div class="txt"><b>Compartilhar no WhatsApp</b><small>Fechamento do mês ou contas a pagar</small></div>
-    </div>
-    <div class="settings-row" onclick="bloquearApp()">
+    </div><div class="ajustes-sec">Aparelho</div><div class="settings-row" onclick="closeModal('modal-config');openPerfilModal();">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <div class="txt"><b>Seu perfil</b><small>Nome e foto — só neste aparelho</small></div>
+    </div><div class="settings-row" onclick="toggleTheme()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
+      <div class="txt"><b>Tema</b><small id="theme-label-desc">Escuro</small></div>
+      <div class="theme-toggle" id="theme-toggle-switch"></div>
+    </div><div class="settings-row" id="settings-row-bio" onclick="toggleBiometria()" style="display:none;">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a4 4 0 0 0-4 4c0 2 .5 3.5 1 5"></path><path d="M12 3a9 9 0 0 0-9 9c0 1.5.2 3 .6 4.4"></path><path d="M12 7a5 5 0 0 0-5 5c0 3-.5 5-1.5 7"></path><path d="M16 8.5A5 5 0 0 1 17 12c0 2.5-.3 4.5-1 6"></path><path d="M20 12a8 8 0 0 0-1-4"></path></svg>
+      <div class="txt"><b>Desbloqueio por biometria</b><small id="bio-label-desc">Desativado neste aparelho</small></div>
+      <div class="theme-toggle" id="bio-toggle-switch"></div>
+    </div><div class="settings-row" onclick="ciclarTempoBloqueio()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <div class="txt"><b>Pedir digital/senha ao voltar</b><small id="bloqueio-label-desc">Após 5 minutos fora do app</small></div>
+    </div><div class="ajustes-sec">Dados</div><div class="settings-row" onclick="exportBackup()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
+      <div class="txt"><b>Exportar backup</b><small>Salva um arquivo .json com todos os dados</small></div>
+    </div><div class="settings-row" onclick="document.getElementById('backup-file-input').click()">
+      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>
+      <div class="txt"><b>Restaurar backup</b><small>Substitui os dados atuais pelo arquivo</small></div>
+    </div><input type="file" id="backup-file-input" accept=".json" style="display:none" onchange="importBackup(event)"><div class="settings-row" onclick="confirmClearData()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg>
+      <div class="txt"><b style="color:var(--red)">Apagar todos os dados</b><small>Ação não pode ser desfeita</small></div>
+    </div><div class="ajustes-sair"><div class="settings-row" onclick="bloquearApp()">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><path d="M16 17l5-5-5-5"></path><path d="M21 12H9"></path></svg>
-      <div class="txt"><b>Sair</b><small>Voltar pra tela de senha</small></div>
-    </div>
-    <div class="settings-row" onclick="closeModal('modal-config');openSettings();">
-      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      <div class="txt"><b>Configurações</b><small>Tema, backup e restaurar</small></div>
-    </div>
-    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1" onclick="closeModal('modal-config')">Fechar</button></div>
+      <div class="txt"><b>Sair</b><small>Bloqueia o app e volta pra tela de senha</small></div>
+    </div></div>    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1" onclick="closeModal('modal-config')">Fechar</button></div>
   </div>
 </div>
 
@@ -1896,45 +1918,7 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
   </div>
 </div>
 
-<div class="modal-overlay" id="modal-settings">
-  <div class="modal-box">
-    <div class="modal-handle"></div>
-    <button class="modal-close" onclick="closeModal('modal-settings')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
-    <div class="modal-title">Configurações</div>
-    <div class="settings-row" onclick="closeModal('modal-settings');openPerfilModal();">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-      <div class="txt"><b>Seu perfil</b><small>Nome e foto — só neste aparelho</small></div>
-    </div>
-    <div class="settings-row" onclick="toggleTheme()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>
-      <div class="txt"><b>Tema</b><small id="theme-label-desc">Escuro</small></div>
-      <div class="theme-toggle" id="theme-toggle-switch"></div>
-    </div>
-    <div class="settings-row" id="settings-row-bio" onclick="toggleBiometria()" style="display:none;">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 11a4 4 0 0 0-4 4c0 2 .5 3.5 1 5"></path><path d="M12 3a9 9 0 0 0-9 9c0 1.5.2 3 .6 4.4"></path><path d="M12 7a5 5 0 0 0-5 5c0 3-.5 5-1.5 7"></path><path d="M16 8.5A5 5 0 0 1 17 12c0 2.5-.3 4.5-1 6"></path><path d="M20 12a8 8 0 0 0-1-4"></path></svg>
-      <div class="txt"><b>Desbloqueio por biometria</b><small id="bio-label-desc">Desativado neste aparelho</small></div>
-      <div class="theme-toggle" id="bio-toggle-switch"></div>
-    </div>
-    <div class="settings-row" onclick="ciclarTempoBloqueio()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
-      <div class="txt"><b>Pedir digital/senha ao voltar</b><small id="bloqueio-label-desc">Após 5 minutos fora do app</small></div>
-    </div>
-    <div class="settings-row" onclick="exportBackup()">
-      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M7 10l5 5 5-5"></path><path d="M12 15V3"></path></svg>
-      <div class="txt"><b>Exportar backup</b><small>Salva um arquivo .json com todos os dados</small></div>
-    </div>
-    <div class="settings-row" onclick="document.getElementById('backup-file-input').click()">
-      <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><path d="M17 8l-5-5-5 5"></path><path d="M12 3v12"></path></svg>
-      <div class="txt"><b>Restaurar backup</b><small>Substitui os dados atuais pelo arquivo</small></div>
-    </div>
-    <input type="file" id="backup-file-input" accept=".json" style="display:none" onchange="importBackup(event)">
-    <div class="settings-row" onclick="confirmClearData()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg>
-      <div class="txt"><b style="color:var(--red)">Apagar todos os dados</b><small>Ação não pode ser desfeita</small></div>
-    </div>
-    <div class="modal-actions"><button class="btn btn-ghost" style="flex:1" onclick="closeModal('modal-settings')">Fechar</button></div>
-  </div>
-</div>
+
 
 <div class="toast" id="toast"></div>
 
@@ -4284,7 +4268,7 @@ document.querySelectorAll('.modal-overlay').forEach(ov=>{
 });
 
 /* ─── CONFIGURAÇÕES / BACKUP ───────────────────────────────── */
-function openSettings(){ atualizarUIBiometria(); atualizarLabelBloqueio(); openModal('modal-settings'); }
+function openSettings(){ openConfigMenu(); }
 /* ═══ LANÇAMENTO RÁPIDO (dez/2026) ═════════════════════════════════
    Formulário único de despesa/receita: valor com máscara, fornecedor ou
    cliente com sugestões (cadastro igual ao do iuli), data/categoria/conta
@@ -4641,7 +4625,7 @@ function renderPessoas(){
   if(ordem.length) return;
   document.getElementById('pess-lista').innerHTML = ordem.length ? ordem.map(([x,i])=>
     `<div class="pess-row"><input value="${escapeHtml(x.nome)}" onchange="pessRenomear(${i}, this.value)"><small>${escapeHtml(x.cat||'')}</small><button onclick="pessExcluir(${i})" aria-label="Remover">🗑</button>${_pessTipo==='pagar' ? `<div class="pess-pix"><input value="${escapeHtml(x.pix||'')}" placeholder="+ chave Pix" onchange="pessSalvarPix(${i}, this.value)">${x.pix?`<button class="btn-pix" onclick="copiarTexto(this.previousElementSibling.value)">📋 Copiar</button>`:''}</div>` : ''}</div>`).join('')
-    : `<div class="empty-state"><span class="emoji">👤</span>${_pessTipo==='pagar'?'Nenhum fornecedor ainda. Eles entram aqui sozinhos ao lançar uma despesa.':'Nenhum cliente ainda. Eles entram aqui sozinhos ao lançar uma receita.'}</div>`;
+    : `<div class="empty-state"><span class="emoji">👤</span>${_pessTipo==='pagar'?'Nenhum fornecedor ainda. Eles entram aqui sozinhos ao lançar uma despesa. Depois é só tocar no lápis para guardar a chave Pix.':'Nenhum cliente ainda. Eles entram aqui sozinhos ao lançar uma receita.'}</div>`;
 }
 function pessAdicionar(){
   const el = document.getElementById('pess-novo');
@@ -5472,7 +5456,7 @@ function novoAction(){
   if(activeTab==='contas'){ openContaModal(); return; }
   openCadastroMenu();
 }
-function openConfigMenu(){ openModal('modal-config'); }
+function openConfigMenu(){ try{ atualizarUIBiometria(); atualizarLabelBloqueio(); }catch(e){} openModal('modal-config'); }
 function exportBackup(){
   const blob = new Blob([JSON.stringify(finData, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
