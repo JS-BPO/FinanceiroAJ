@@ -1161,6 +1161,130 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
 .ajustes-sair{margin-top:14px;border:1px solid var(--border);border-radius:12px;padding:0 10px;}
 .ajustes-sair .settings-row{border-bottom:none;}
 #modal-config .settings-row svg[stroke="var(--red)"]{stroke:var(--red);}
+
+/* ═══ Cartões compactos (Saldo em contas / Patrimônio) ═══ */
+.kpi-hero.hero-compacto{padding:14px 16px;}
+.hero-compacto .kpi-hero-top{margin-bottom:4px;}
+.hero-compacto .kpi-hero-icon{display:none;}
+.hero-compacto .kpi-hero-label{font-size:.68rem;flex:1;}
+.hero-compacto .kpi-hero-value{font-size:1.7rem;letter-spacing:-.5px;}
+.hero-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:1;}
+.hero-linha .kpi-hero-value{white-space:nowrap;}
+.hero-compacto .kpi-hero-spark{width:108px;height:30px;margin-top:0;flex-shrink:0;}
+.hero-compacto .hero-prev{margin-top:10px;padding-top:10px;align-items:center;}
+.hero-compacto .hero-prev .l small{display:none;}
+.hero-compacto .hero-prev .l{font-size:.78rem;}
+.hero-compacto .hero-prev .hero-prev-val{font-size:.98rem;}
+#contas-hero .kpi-hero-sub{margin-top:2px;}
+.hero-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:10px;padding:9px 12px;font-weight:700;font-size:.8rem;white-space:nowrap;cursor:pointer;}
+.hero-btn svg{width:15px;height:15px;}
+.hero-btn:active{transform:scale(.97);}
+
+/* ═══ Card de conta v2 ═══ */
+.acc-v2{padding:14px 14px 10px;}
+.acc-v2 .acc-top{align-items:center;}
+.acc-switch{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:2px;cursor:pointer;flex-shrink:0;}
+.acc-switch .tg{width:38px;height:22px;border-radius:12px;background:var(--surface3);position:relative;transition:var(--trans);}
+.acc-switch .tg::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--muted);transition:var(--trans);}
+.acc-switch.on .tg{background:var(--green);}
+.acc-switch.on .tg::after{left:19px;background:#fff;}
+.acc-switch small{font-size:.6rem;font-weight:600;color:var(--muted);}
+.acc-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;position:relative;z-index:1;}
+.acc-nums small{display:block;font-size:.68rem;color:var(--muted);margin-bottom:2px;}
+.acc-nums b{font-size:1.15rem;font-weight:800;letter-spacing:-.3px;white-space:nowrap;}
+.acc-nums b.prev{font-size:.95rem;}
+.acc-foot{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);position:relative;z-index:1;}
+.acc-upd{flex:1;font-size:.68rem;color:var(--muted2);min-width:0;}
+.acc-ext{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;border:0;border-radius:9px;padding:8px 12px;font-weight:700;font-size:.78rem;cursor:pointer;}
+.acc-ext svg{width:14px;height:14px;stroke:#fff;}
+.acc-v2 .btn-lapis{margin:0;border:1px solid var(--border);}
+.btn-lapis.lixo svg{stroke:var(--red);}
+.acc-v2.inativa{opacity:.6;}
+html.theme-light .acc-switch .tg::after{background:#fff;}
+
+/* ═══ Metas, limites e toque do dia ═══ */
+.hdr-engrenagem{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;margin-right:8px;color:var(--muted);cursor:pointer;flex-shrink:0;}
+.hdr-engrenagem svg{width:18px;height:18px;}
+.metas-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 14px;}
+.metas-titulo{margin:0;font-size:1.35rem;font-weight:800;display:flex;align-items:center;}
+.metas-nova{width:auto !important;flex:0 0 auto !important;padding:10px 14px;font-size:.82rem;}
+.metas-hero{margin-bottom:14px;}
+.metas-de{font-size:.85rem;font-weight:600;color:rgba(255,255,255,.75);}
+.metas-barra{display:flex;height:7px;border-radius:4px;overflow:hidden;background:rgba(0,0,0,.35);margin-top:10px;position:relative;z-index:1;}
+.metas-barra span{height:100%;}
+.metas-hero .hero-prev .l{font-size:.8rem;color:rgba(255,255,255,.78);}
+#seg-metas{margin-bottom:14px;}
+.meta-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 14px;margin-bottom:10px;animation:itemIn .32s ease backwards;}
+.meta-card.conquistada{opacity:.75;}
+.meta-linha{display:flex;align-items:center;gap:12px;}
+.meta-anel{position:relative;display:inline-flex;flex-shrink:0;}
+.meta-anel b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;color:var(--white);}
+.meta-txt{flex:1;min-width:0;}
+.meta-nome{font-weight:700;font-size:.95rem;line-height:1.25;}
+.meta-sub{font-size:.75rem;color:var(--muted);margin-top:2px;}
+.meta-chip{font-size:.68rem;font-weight:700;padding:4px 8px;border-radius:10px;white-space:nowrap;}
+.meta-chip.ok{background:var(--green-glow);color:var(--green);}
+.meta-chip.atr{background:rgba(224,169,61,.15);color:var(--amber);}
+.meta-chip.roxo{background:rgba(138,95,209,.16);color:#b48cf0;}
+.meta-card .btn-lapis{margin-left:0;}
+.meta-rodape{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:.75rem;color:var(--muted);}
+.meta-rodape b{color:var(--white);}
+.meta-guardar{background:var(--blue-glow);color:#9db9ff;border:0;border-radius:9px;padding:8px 11px;font-weight:800;font-size:.76rem;white-space:nowrap;cursor:pointer;}
+html.theme-light .meta-guardar{color:var(--blue);}
+.metas-vazio b{display:block;font-size:1rem;margin-bottom:4px;color:var(--white);}
+.metas-vazio .btn{width:auto;}
+.meta-tipo{display:grid;grid-template-columns:1fr 1fr;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:4px;}
+.meta-tipo button{border:0;background:transparent;color:var(--muted);font-weight:700;padding:10px;border-radius:9px;cursor:pointer;font-size:.85rem;}
+.meta-tipo button.active{background:var(--blue);color:#fff;}
+.meta-prazo{display:flex;align-items:center;justify-content:space-between;background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:6px;}
+.meta-prazo button{width:40px;height:40px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--white);font-size:1.2rem;cursor:pointer;}
+.meta-prazo span{font-weight:800;font-size:1rem;}
+.muted-inline{color:var(--muted);font-weight:500;}
+.meta-hist-tit{font-size:.7rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:6px 2px 4px;}
+.meta-hist{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--border);font-size:.8rem;}
+.meta-hist span{flex:1;color:var(--muted);}
+.guardar-sub{font-size:.8rem;color:var(--muted);margin:-8px 0 12px;}
+.guardar-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px;}
+.guardar-chips button{border:1px solid var(--border);background:var(--surface2);color:var(--white);border-radius:10px;padding:10px 0;font-weight:700;cursor:pointer;}
+/* Dashboard */
+.dash-sec-tit{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px;}
+.dash-sec-tit span{font-size:.7rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--muted);}
+.dash-sec-tit button{background:none;border:0;color:#6f9bff;font-weight:600;font-size:.8rem;cursor:pointer;padding:4px 0;}
+html.theme-light .dash-sec-tit button{color:var(--blue);}
+.dash-metas-row{display:flex;justify-content:space-around;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px 4px;margin-bottom:12px;}
+.dash-meta{flex:1 1 0;max-width:25%;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:var(--white);cursor:pointer;padding:0 2px;min-width:0;}
+.dm-nome{font-size:.72rem;font-weight:700;text-align:center;line-height:1.2;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.dm-prazo{font-size:.62rem;color:var(--muted);}
+.dash-metas-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:12px 14px;margin-bottom:12px;color:var(--white);font-size:1.1rem;cursor:pointer;}
+.dash-metas-cta span{flex:1;font-size:.82rem;}
+.dash-metas-cta small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px;}
+.lim-aviso{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:.8rem;color:var(--white);cursor:pointer;}
+.lim-aviso.red{background:var(--red-glow);border:1px solid rgba(224,82,82,.4);}
+.lim-aviso.amber{background:rgba(224,169,61,.10);border:1px solid rgba(224,169,61,.4);}
+.lim-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.lim-aviso.red .lim-dot{background:var(--red);} .lim-aviso.amber .lim-dot{background:var(--amber);}
+.lim-txt{flex:1;min-width:0;line-height:1.35;}
+.lim-mut{color:var(--muted);}
+.lim-tag{font-size:.58rem;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:5px;padding:3px 6px;color:#0A0B0F;}
+.lim-aviso.red .lim-tag{background:#ff7b7b;} .lim-aviso.amber .lim-tag{background:var(--amber);}
+#dash-limites:not(:empty){margin-bottom:6px;}
+.toque{display:flex;align-items:center;gap:10px;border:1px solid rgba(224,169,61,.35);background:linear-gradient(90deg,rgba(224,169,61,.12),var(--surface) 70%);border-radius:var(--radius);padding:10px 10px 10px 12px;margin:0 0 14px;}
+.toque-ic{width:32px;height:32px;border-radius:10px;background:rgba(224,169,61,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.toque-ic svg{width:17px;height:17px;stroke:var(--amber);}
+.toque-txt{flex:1;font-size:.8rem;line-height:1.35;min-width:0;}
+.toque-mut{color:var(--muted);}
+.toque-outro{background:none;border:0;color:var(--muted);font-size:.72rem;font-weight:600;padding:0 0 0 6px;cursor:pointer;}
+.toque-bt{background:var(--amber);color:#1a1408;border:0;border-radius:9px;padding:9px 11px;font-weight:800;font-size:.76rem;white-space:nowrap;cursor:pointer;}
+.toque-x{background:none;border:0;color:var(--muted);font-size:1.2rem;line-height:1;padding:4px;cursor:pointer;}
+body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
+
+/* Metas ligadas às contas */
+.hero-livre{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:.78rem;color:rgba(255,255,255,.85);}
+.hero-livre b{font-size:.92rem;}
+.hero-livre .hl-mut{color:rgba(255,255,255,.65);font-size:.72rem;white-space:nowrap;}
+.acc-res{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.74rem;color:var(--muted);background:var(--surface2);border-radius:9px;padding:7px 10px;position:relative;z-index:1;}
+.acc-res b{color:var(--white);}
+.acc-res-ic{font-size:.85rem;}
 </style>
 </head>
 <body class="values-hidden">
@@ -1221,6 +1345,7 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
 
 <header>
   <div class="header-bar">
+    <button type="button" class="hdr-engrenagem" onclick="openConfigMenu()" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
     <div class="sync-wrap" onclick="showSyncToast()" title="Status de sincronização">
       <span class="sync-status offline" id="sync-status"></span>
       <span class="sync-label" id="sync-label">offline</span>
@@ -1249,7 +1374,8 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
   <!-- ═══ DASHBOARD ═══ -->
   <section class="tab-content active" id="tab-dashboard">
     <div class="dash-greeting" id="dash-greeting"></div>
-    <div class="kpi-hero" id="kpi-saldo">
+    <div id="dash-toque"></div>
+    <div class="kpi-hero hero-compacto" id="kpi-saldo">
       <div class="kpi-hero-top">
         <div class="kpi-hero-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
@@ -1259,11 +1385,16 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"></path><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"></path><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"></path><line x1="2" y1="2" x2="22" y2="22"></line></svg>
         </button>
       </div>
-      <div class="kpi-hero-value" id="kpi-saldo-val">R$ 0,00</div>
-      <div class="kpi-hero-sub">Soma de todas as contas</div>
-      <div class="kpi-hero-spark" id="kpi-saldo-spark"></div>
+      <div class="hero-linha">
+        <div class="kpi-hero-value" id="kpi-saldo-val">R$ 0,00</div>
+        <div class="kpi-hero-spark" id="kpi-saldo-spark"></div>
+      </div>
+      <div class="hero-livre" id="kpi-livre" style="display:none"></div>
       <div class="hero-prev" id="kpi-previsao" style="display:none"></div>
     </div>
+
+    <div id="dash-metas"></div>
+    <div id="dash-limites"></div>
 
     <div class="seg" id="seg-dash-view">
       <span class="seg-indicator" aria-hidden="true"></span>
@@ -1475,22 +1606,38 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
     </div>
   </section>
 
+    <!-- ═══ METAS ═══ -->
+  <section class="tab-content" id="tab-metas">
+    <div class="metas-topo">
+      <h2 class="metas-titulo">Metas <button type="button" class="help-q" onclick="ajuda('metas')" aria-label="Como funcionam as metas?">?</button></h2>
+      <button type="button" class="btn btn-primary metas-nova" onclick="openMetaForm()">+ Nova meta</button>
+    </div>
+    <div id="metas-hero"></div>
+    <div class="seg" id="seg-metas">
+      <span class="seg-indicator" aria-hidden="true"></span>
+      <button class="active" onclick="setMetasFiltro('todas',this)">Todas</button>
+      <button onclick="setMetasFiltro('sonho',this)">Sonhos</button>
+      <button onclick="setMetasFiltro('reserva',this)">Reservas</button>
+    </div>
+    <div id="metas-list"></div>
+  </section>
+
   <!-- ═══ CONTAS BANCÁRIAS ═══ -->
   <section class="tab-content" id="tab-contas">
-    <div class="kpi-hero" style="margin-bottom:16px;">
+    <div class="kpi-hero hero-compacto" id="contas-hero" style="margin-bottom:14px;">
       <div class="kpi-hero-top">
         <div class="kpi-hero-icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"></path><path d="M5 10v9M19 10v9M9 19v-6h6v6"></path><path d="M3 19h18"></path></svg>
         </div>
         <div class="kpi-hero-label">Patrimônio total</div>
       </div>
-      <div class="kpi-hero-value" id="contas-total">R$ 0,00</div>
+      <div class="hero-linha">
+        <div class="kpi-hero-value" id="contas-total">R$ 0,00</div>
+        <button type="button" class="hero-btn" onclick="openTransferenciaModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3l4 4-4 4"></path><path d="M21 7H8"></path><path d="M7 21l-4-4 4-4"></path><path d="M3 17h13"></path></svg>Transferir</button>
+      </div>
       <div class="kpi-hero-sub" id="contas-total-sub">Soma de todas as contas bancárias</div>
     </div>
-    <button class="btn btn-primary" style="width:100%;margin-bottom:16px;" onclick="openTransferenciaModal()">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:17px;height:17px;"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="M16 21l4-4-4-4"></path><path d="M20 17H4"></path></svg>
-      Transferir entre contas
-    </button>
+    
     <div id="contas-list"></div>
     <div class="card" style="margin-top:16px;">
       <div class="card-title">Transferências</div>
@@ -1515,16 +1662,83 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>
     </span>
   </button>
+  <button class="nav-btn" data-tab="metas" onclick="switchTab('metas',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.5"></circle></svg>
+    <span>Metas</span>
+  </button>
   <button class="nav-btn" data-tab="contas" onclick="switchTab('contas',this)">
     <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"></path><path d="M5 10v9M19 10v9M9 19v-6h6v6"></path><path d="M3 19h18"></path></svg>
     <span>Contas</span>
   </button>
-  <button class="nav-btn" onclick="openConfigMenu()" aria-label="Ajustes">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-    <span>Ajustes</span>
-  </button>
+  
 </nav>
 
+<!-- ═══ MODAL: Meta ═══ -->
+<div class="modal-overlay" id="modal-meta">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-meta')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    <div class="modal-title" id="meta-titulo">Nova meta</div>
+    <input type="hidden" id="meta-id">
+    <div class="field"><label>Nome da meta</label><input type="text" id="meta-nome" maxlength="40" placeholder="Ex: Viagem de férias, Construção, Reserva"></div>
+    <div class="field"><label>Tipo</label>
+      <div class="meta-tipo" id="meta-tipo">
+        <button type="button" data-v="sonho" onclick="setMetaTipo('sonho')">Sonho</button>
+        <button type="button" data-v="reserva" onclick="setMetaTipo('reserva')">Reserva</button>
+      </div>
+    </div>
+    <div class="field"><label>Quanto precisa juntar</label>
+      <div class="valor-hero"><span>R$</span><input type="text" id="meta-alvo" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
+    </div>
+    <div class="field" id="meta-inicial-wrap"><label>Já tem guardado <small class="muted-inline">(opcional)</small></label>
+      <input type="text" id="meta-inicial" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)">
+    </div>
+    <div class="field"><label style="display:flex;align-items:center">Onde fica o dinheiro<button type="button" class="help-q" onclick="ajuda('metaConta')" aria-label="O que é isso?">?</button></label>
+      <div id="meta-conta-btn"></div>
+    </div>
+    <div class="field"><label>Até quando</label>
+      <div class="meta-prazo">
+        <button type="button" onclick="metaPrazoPasso(-1)" aria-label="Mês anterior">‹</button>
+        <span id="meta-prazo-txt">Sem prazo</span>
+        <button type="button" onclick="metaPrazoPasso(1)" aria-label="Próximo mês">›</button>
+      </div>
+      <button type="button" class="mais-opcoes" id="meta-semprazo-btn" onclick="metaSemPrazo()">Deixar sem prazo</button>
+    </div>
+    <div class="field"><label>Cor</label><div class="color-row" id="meta-cores"></div></div>
+    <div id="meta-historico"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="meta-excluir" onclick="excluirMeta()" style="display:none;color:var(--red)">Excluir</button>
+      <button class="btn btn-primary" onclick="salvarMeta()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAL: Guardar na meta ═══ -->
+<div class="modal-overlay" id="modal-guardar">
+  <div class="modal-box">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('modal-guardar')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    <div class="modal-title" id="guardar-titulo">Guardar</div>
+    <div class="guardar-sub" id="guardar-sub"></div>
+    <input type="hidden" id="guardar-meta-id">
+    <div class="meta-tipo" id="guardar-modo">
+      <button type="button" data-v="g" onclick="setGuardarModo('g')">Guardar</button>
+      <button type="button" data-v="r" onclick="setGuardarModo('r')">Retirar</button>
+    </div>
+    <div class="valor-hero" style="margin-top:12px"><span>R$</span><input type="text" id="guardar-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
+    <div class="field" style="margin-top:12px"><label id="guardar-conta-label">Sai da conta</label><div id="guardar-conta-btn"></div></div>
+    <div class="guardar-chips">
+      <button type="button" onclick="guardarSoma(50)">+ 50</button>
+      <button type="button" onclick="guardarSoma(100)">+ 100</button>
+      <button type="button" onclick="guardarSoma(200)">+ 200</button>
+      <button type="button" onclick="guardarSoma(500)">+ 500</button>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('modal-guardar')">Cancelar</button>
+      <button class="btn btn-primary" id="guardar-ok" onclick="salvarGuardar()">Guardar</button>
+    </div>
+  </div>
+</div>
 <!-- ═══ MODAL: Contas a Pagar ═══ -->
 <!-- ═══ MODAL: Extrato da conta ═══ -->
 <div class="modal-overlay" id="modal-extrato">
@@ -1683,6 +1897,9 @@ html.theme-light .balao-nome{background:#fff;color:#1b2030;}
     <div class="field"><label>Nome</label><input type="text" id="categoria-nome" placeholder="Ex: Pet, Combustível..." maxlength="30"></div>
     <div class="field"><label>Cor</label>
       <div class="color-row" id="categoria-cores"></div>
+    </div>
+    <div class="field" id="categoria-limite-wrap"><label style="display:flex;align-items:center">Limite por mês <small class="muted-inline">&nbsp;(opcional)</small><button type="button" class="help-q" onclick="ajuda('limite')" aria-label="O que é isso?">?</button></label>
+      <input type="text" id="categoria-limite" inputmode="numeric" placeholder="Sem limite" autocomplete="off" oninput="mascaraValor(this)">
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-categoria-form')">Cancelar</button>
@@ -2765,7 +2982,7 @@ document.addEventListener('click', (e)=>{
 // Dashboard-Anual, que têm sua própria navegação de ANO dentro do card).
 function updateHeaderNav(){
   const anual = (activeTab==='dashboard' && dashboardView==='anual');
-  const semNav = (activeTab==='contas');
+  const semNav = (activeTab==='contas' || activeTab==='metas');
   document.getElementById('month-nav').style.display = (semNav || anual) ? 'none' : 'flex';
   document.getElementById('year-nav').style.display  = (semNav || !anual) ? 'none' : 'flex';
 
@@ -2836,6 +3053,7 @@ function renderAll(){
   renderPagar();
   renderReceber();
   renderContas();
+  try{ renderMetasTudo(); }catch(e){ console.error(e); }
 }
 
 /* ─── CÁLCULOS ─────────────────────────────────────────────── */
@@ -3920,7 +4138,7 @@ function renderCategoriaLista(tipo){
     return `
     <div class="list-item" style="animation-delay:${staggerDelay(idx)}">
       <div class="li-check" style="background:${c.cor};border-color:${c.cor};cursor:default;"></div>
-      <div class="li-body"><div class="li-title">${escapeHtml(c.nome)}</div></div>
+      <div class="li-body"><div class="li-title">${escapeHtml(c.nome)}</div>${c.limite?`<div class="li-sub"><span>Limite ${fmtMoney(c.limite)}/mês</span></div>`:''}</div>
       <button class="li-del" onclick="openCategoriaForm('${tipo}','${nomeJs}')" title="Editar"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg></button>
       ${c.nome!=='Outros' ? `<button class="li-del" onclick="delCategoria('${tipo}','${nomeJs}')" title="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>` : ''}
     </div>`;
@@ -3945,6 +4163,8 @@ function openCategoriaForm(tipo, nome){
   document.getElementById('categoria-nome-orig').value = isEdit ? cat.nome : '';
   document.getElementById('categoria-nome').value = isEdit ? cat.nome : '';
   renderCategoriaColorPicker(isEdit ? cat.cor : COLORS[0]);
+  document.getElementById('categoria-limite-wrap').style.display = tipo==='pagar' ? '' : 'none';
+  document.getElementById('categoria-limite').value = (isEdit && cat.limite) ? valorParaCampo(cat.limite) : '';
   openModal('modal-categoria-form');
 }
 function salvarCategoria(){
@@ -3965,9 +4185,12 @@ function salvarCategoria(){
       if(nome !== nomeOrig) renomearCategoriaEmLancamentos(tipo, nomeOrig, nome);
       c.nome = nome;
       c.cor = selectedCategoriaColor;
+      if(tipo==='pagar'){ const lim = lerValor('categoria-limite'); if(lim>0) c.limite = lim; else delete c.limite; }
     }
   } else {
-    list.push({nome, cor:selectedCategoriaColor});
+    const nova = {nome, cor:selectedCategoriaColor};
+    if(tipo==='pagar'){ const lim = lerValor('categoria-limite'); if(lim>0) nova.limite = lim; }
+    list.push(nova);
   }
   saveData(finData);
   closeModal('modal-categoria-form');
@@ -4008,35 +4231,47 @@ function renderContas(){
   document.getElementById('contas-total-sub').textContent = n ? `${n} conta${n>1?'s':''} ativa${n>1?'s':''}${inativas.length?` · ${inativas.length} inativa${inativas.length>1?'s':''}`:''}` : 'Nenhuma conta ativa';
   const el = document.getElementById('contas-list');
   if(!finData.contas.length){ el.innerHTML = `<div class="empty-state"><span class="emoji">🏦</span>Nenhuma conta cadastrada.</div>`; return; }
+  const chave = (on, acao)=>`<button type="button" class="acc-switch ${on?'on':''}" role="switch" aria-checked="${on}" onclick="event.stopPropagation();${acao}"><span class="tg"></span><small>${on?'Ativa':'Inativa'}</small></button>`;
+  const icoExt = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>';
   el.innerHTML = ativas.map((c, idx)=>{
     const saldo = saldoConta(c.id);
     const pv = previsaoConta(c.id);
     return `
-    <div class="acc-card" style="animation-delay:${staggerDelay(idx)}" onclick="if(!event.target.closest('.acc-actions'))abrirExtrato(${c.id})">
+    <div class="acc-card acc-v2" style="animation-delay:${staggerDelay(idx)}" onclick="abrirExtrato(${c.id})">
       <div class="acc-top">
         <div class="acc-top-left">
           ${bancoBadge(c, 34)}
           <div>
             <div class="acc-name">${escapeHtml(c.nome)}</div>
-            <div class="acc-owner">Titular: ${escapeHtml(c.titular)}</div>
+            <div class="acc-owner">${escapeHtml(c.titular)}</div>
           </div>
         </div>
+        ${chave(true, `inativarConta(${c.id})`)}
+      </div>
+      <div class="acc-nums">
+        <div><small>Saldo atual</small><b class="acc-money" style="color:${saldo<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo)}</b></div>
+        ${pv.temMov ? `<div><small>Previsão fim do mês</small><b class="acc-money prev" style="color:${pv.fim<0?'var(--red)':'var(--green)'}">${fmtMoney(pv.fim)}</b></div>` : ''}
+      </div>
+      ${(r=>r>0.004?`<div class="acc-res"><span class="acc-res-ic">🎯</span><span><span class="acc-money">${fmtMoney(r)}</span> reservado em metas · livre <b class="acc-money" style="color:${saldo-r<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo-r)}</b></span></div>`:'')(reservadoConta(c.id))}
+      ${pv.diaNeg ? `<div class="acc-alerta">⚠️ Fica negativa ${pv.diaNeg===todayISO()?'hoje':'dia '+fmtDate(pv.diaNeg).slice(0,5)}. Transfira antes.</div>` : ''}
+      <div class="acc-foot">
+        <span class="acc-upd">${ultimoMovConta(c.id)}</span>
+        <button type="button" class="acc-ext" onclick="event.stopPropagation();abrirExtrato(${c.id})">${icoExt}Extrato</button>
         ${lapis(`editConta(${c.id})`)}
       </div>
-      <div class="acc-balance" style="color:${saldo<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo)}</div>
-      ${pv.temMov ? `<div class="acc-prev"><span>Previsão fim do mês</span><span class="acc-money" style="${pv.fim<0?'color:var(--red)':''}">${fmtMoney(pv.fim)}</span></div>` : ''}
-      ${pv.diaNeg ? `<div class="acc-alerta">⚠️ Fica negativa ${pv.diaNeg===todayISO()?'hoje':'dia '+fmtDate(pv.diaNeg).slice(0,5)} (<span class="acc-money" style="color:inherit">${fmtMoney(pv.saldoNeg)}</span>). Transfira antes.</div>` : ''}
-      <div class="acc-actions">
-        <button onclick="abrirExtrato(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Extrato</button>
-        <button onclick="inativarConta(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M9 12h6"></path></svg>Inativar</button>
-      </div>
     </div>`;
-  }).join('') + (inativas.length ? `<details class="contas-inativas"><summary>Contas inativas (${inativas.length}) ▾</summary>${inativas.map(c=>`
-    <div class="acc-card inativa"><div class="acc-top"><div class="acc-top-left">${bancoBadge(c, 34)}
-      <div><div class="acc-name">${escapeHtml(c.nome)}</div><div class="acc-owner">Titular: ${escapeHtml(c.titular)} · saldo <span class="acc-money">${fmtMoney(saldoConta(c.id))}</span></div></div></div></div>
-      <div class="acc-actions"><button onclick="reativarConta(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>Reativar</button>
-        <button onclick="abrirExtrato(${c.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Extrato</button>
-        <button onclick="delConta(${c.id})" class="danger"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg>Excluir</button></div></div>`).join('')}</details>` : '');
+  }).join('') + (inativas.length ? `<details class="contas-inativas"><summary>Inativas (${inativas.length}) ▾</summary>${inativas.map(c=>`
+    <div class="acc-card acc-v2 inativa" onclick="abrirExtrato(${c.id})">
+      <div class="acc-top"><div class="acc-top-left">${bancoBadge(c, 34)}
+        <div><div class="acc-name">${escapeHtml(c.nome)}</div><div class="acc-owner">${escapeHtml(c.titular)} · saldo <span class="acc-money">${fmtMoney(saldoConta(c.id))}</span></div></div></div>
+        ${chave(false, `reativarConta(${c.id})`)}
+      </div>
+      <div class="acc-foot">
+        <span class="acc-upd">Ligue a chave para usar de novo</span>
+        <button type="button" class="acc-ext" onclick="event.stopPropagation();abrirExtrato(${c.id})">${icoExt}Extrato</button>
+        <button type="button" class="btn-lapis lixo" onclick="event.stopPropagation();delConta(${c.id})" aria-label="Excluir conta"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>
+      </div>
+    </div>`).join('')}</details>` : '');
   renderTransferenciasStats();
   renderTransferencias();
   if(document.getElementById('modal-extrato').classList.contains('show')) renderExtrato();
@@ -4696,6 +4931,357 @@ function abrirExtrato(contaId){
 function extNav(d){ const dt = new Date(_ext.y, _ext.m + d, 1); _ext.y = dt.getFullYear(); _ext.m = dt.getMonth(); haptic(); renderExtrato(); }
 function chaveAntes(k, y, m){ const [ky, km] = k.split('-').map(Number); return ky < y || (ky===y && km < m); }
 // Movimentos de uma conta num mês (efetivados e, à parte, os previstos)
+
+// Data do último movimento efetivado da conta (até hoje), para o rodapé do card
+function ultimoMovConta(contaId){
+  const hoje = todayISO(); let ult = '';
+  Object.keys(finData.months).forEach(k=>{
+    const [ky, km] = k.split('-').map(Number);
+    movimentosConta(contaId, ky, km).ef.forEach(x=>{ if(x.data && x.data<=hoje && x.data>ult) ult = x.data; });
+  });
+  if(!ult) return 'Sem movimentos ainda';
+  const dias = Math.round((new Date(hoje+'T12:00') - new Date(ult+'T12:00'))/86400000);
+  return 'Último movimento ' + (dias===0?'hoje':dias===1?'ontem':dias<=30?`há ${dias} dias`:'em '+fmtDate(ult).slice(0,5));
+}
+
+/* ═══ METAS, LIMITES E TOQUE DO DIA (2027) ═══ */
+const MESES_CURTOS = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+let _metasFiltro = 'todas', _metaTipo = 'sonho', _metaPrazo = null, _metaCor = null, _guardarModo = 'g', _toqueIdx = 0;
+function metasLista(){ if(!Array.isArray(finData.metas)) finData.metas = []; return finData.metas; }
+function mesIdx(y, m){ return y*12 + m; }
+function hojeMesIdx(){ const d = new Date(); return mesIdx(d.getFullYear(), d.getMonth()); }
+function prazoIdx(pz){ if(!pz) return null; const [y,m] = pz.split('-').map(Number); return mesIdx(y, m-1); }
+function prazoTxt(pz){ if(!pz) return 'Sem prazo'; const [y,m] = pz.split('-').map(Number); return MESES_CURTOS[m-1]+'/'+y; }
+function metaTem(m){ return Math.round((m.aportes||[]).reduce((s,a)=>s+a.valor,0)*100)/100; }
+function metaGuardadoMes(m){
+  const d = new Date(); const pre = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+  return (m.aportes||[]).filter(a=>!a.inicial && (a.data||'').startsWith(pre)).reduce((s,a)=>s+a.valor,0);
+}
+function metaInfo(m){
+  const tem = metaTem(m), alvo = m.alvo||0, falta = Math.max(0, alvo - tem);
+  const pct = alvo>0 ? Math.min(100, Math.round(tem/alvo*100)) : 0;
+  const conquistada = alvo>0 && tem>=alvo;
+  let porMes = 0, status = 'Guardando', tom = 'ok', restantes = null;
+  if(conquistada){ status = 'Conquistada'; tom = 'ok'; }
+  else if(m.prazo){
+    const fimI = prazoIdx(m.prazo), hojeI = hojeMesIdx();
+    restantes = Math.max(1, fimI - hojeI + 1);
+    porMes = falta / restantes;
+    const iniI = m.criadaEm ? prazoIdx(m.criadaEm) : hojeI;
+    const total = Math.max(1, fimI - iniI + 1);
+    const decorridos = Math.max(0, Math.min(total, hojeI - iniI));
+    const esperado = alvo * decorridos / total;
+    const atraso = esperado - tem;
+    const passo = alvo / total;
+    if(fimI < hojeI){ status = 'Prazo passou'; tom = 'atr'; }
+    else if(atraso <= passo*0.5){ status = 'No ritmo'; tom = 'ok'; }
+    else { const n = Math.ceil(atraso/passo); status = n===1 ? '1 mês atrás' : `${n} meses atrás`; tom = 'atr'; }
+  } else if(pct < 10){ status = 'Começando'; tom = 'roxo'; }
+  return { tem, alvo, falta, pct, conquistada, porMes, status, tom, restantes };
+}
+function anelMeta(pct, cor, tam){
+  const r = tam/2 - 4, C = 2*Math.PI*r;
+  return `<span class="meta-anel" style="width:${tam}px;height:${tam}px"><svg width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true">
+    <circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="var(--surface3)" stroke-width="5"></circle>
+    <circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="${cor}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${tam/2} ${tam/2})"></circle></svg><b>${pct}%</b></span>`;
+}
+function renderMetasTudo(){ renderMetas(); renderDashMetas(); renderDashLimites(); renderToque(); renderLivreHero(); }
+function reservadoConta(cid){ return metasLista().filter(m=>m.contaId===cid).reduce((s,m)=>s+Math.max(0,metaTem(m)),0); }
+function totalReservado(){ return metasLista().filter(m=>m.contaId).reduce((s,m)=>s+Math.max(0,metaTem(m)),0); }
+function renderLivreHero(){
+  const el = document.getElementById('kpi-livre'); if(!el) return;
+  const res = totalReservado();
+  if(res<=0.004){ el.style.display='none'; return; }
+  const livre = saldoTotalContas() - res;
+  el.innerHTML = `<span>Livre para gastar <b class="dash-money" style="color:${livre<0?'#FFB4B4':'#fff'}">${fmtMoney(livre)}</b></span><span class="hl-mut">🎯 <span class="dash-money">${fmtMoney(res)}</span> nas metas</span>`;
+  el.style.display = 'flex';
+}
+function contaPadraoMeta(){
+  const at = contasAtivas();
+  return (at.find(c=>/caixinha|invest|poupan|reserva|cofrinho/i.test(c.nome+' '+(c.titular||''))) || at[0] || {}).id || null;
+}
+let _metaConta = null, _guardarConta = null;
+function renderMetaConta(){
+  const c = finData.contas.find(x=>x.id===_metaConta);
+  document.getElementById('meta-conta-btn').innerHTML = botaoPicker(c?c.cor:'#8A90A0', c?c.nome:'Escolher conta', c?(c.titular||''):'',
+    `abrirPicker('Onde fica o dinheiro', itensConta(_metaConta), _metaConta, v=>{ _metaConta=parseInt(v); renderMetaConta(); })`, c?bancoBadge(c,22):'');
+}
+function renderGuardarConta(){
+  const m = metasLista().find(x=>x.id===Number(document.getElementById('guardar-meta-id').value));
+  const c = finData.contas.find(x=>x.id===_guardarConta);
+  const mesma = m && m.contaId && _guardarConta===m.contaId;
+  document.getElementById('guardar-conta-label').textContent = _guardarModo==='g' ? 'Sai da conta' : 'Volta para a conta';
+  const sub = mesma ? (_guardarModo==='g' ? 'já está aqui, só marcar' : 'continua aqui, só desmarcar') : (c?(c.titular||''):'');
+  document.getElementById('guardar-conta-btn').innerHTML = botaoPicker(c?c.cor:'#8A90A0', c?c.nome:'Escolher conta', sub,
+    `abrirPicker('${_guardarModo==='g'?'Sai da conta':'Volta para a conta'}', itensGuardarConta(), _guardarConta, v=>{ _guardarConta=parseInt(v); renderGuardarConta(); })`, c?bancoBadge(c,22):'');
+}
+function itensGuardarConta(){
+  const m = metasLista().find(x=>x.id===Number(document.getElementById('guardar-meta-id').value));
+  return itensConta(_guardarConta).map(it=> (m && String(m.contaId)===it.v) ? {...it, sub:(it.sub?it.sub+' · ':'')+'conta da meta'} : it);
+}
+
+function setMetasFiltro(f, btn){
+  haptic(); _metasFiltro = f;
+  document.querySelectorAll('#seg-metas button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active'); positionSegIndicator(document.getElementById('seg-metas'));
+  renderMetas();
+}
+function renderMetas(){
+  const lista = document.getElementById('metas-list'); if(!lista) return;
+  const metas = metasLista();
+  const ativos = metas.map(m=>({m, i:metaInfo(m)}));
+  const totTem = ativos.reduce((s,x)=>s+x.i.tem,0), totAlvo = ativos.reduce((s,x)=>s+x.i.alvo,0);
+  const noMes = metas.reduce((s,m)=>s+metaGuardadoMes(m),0);
+  const ritmo = ativos.filter(x=>!x.i.conquistada).reduce((s,x)=>s+x.i.porMes,0);
+  const barras = totAlvo>0 ? ativos.map(x=>`<span style="width:${(x.i.tem/totAlvo*100).toFixed(1)}%;background:${x.m.cor||'var(--blue)'}"></span>`).join('') : '';
+  document.getElementById('metas-hero').innerHTML = metas.length ? `
+    <div class="kpi-hero hero-compacto metas-hero">
+      <div class="kpi-hero-top"><div class="kpi-hero-label">Guardado nas metas</div></div>
+      <div class="kpi-hero-value"><span class="meta-money">${fmtMoney(totTem)}</span> <small class="metas-de">de <span class="meta-money">${fmtMoney(totAlvo)}</span></small></div>
+      <div class="metas-barra">${barras}</div>
+      <div class="hero-prev"><div class="l">Este mês <b class="meta-money" style="color:#7CF0B0">+${fmtMoney(noMes)}</b></div><div class="l" style="text-align:right">Ritmo <b class="meta-money" style="color:#fff">${fmtMoney(ritmo)}/mês</b></div></div>
+    </div>` : '';
+  const seg = document.getElementById('seg-metas');
+  seg.style.display = metas.length ? '' : 'none';
+  if(metas.length) requestAnimationFrame(()=>positionSegIndicator(seg));
+  if(!metas.length){
+    lista.innerHTML = `<div class="empty-state metas-vazio"><span class="emoji">🎯</span><b>Nenhuma meta ainda</b>Crie a primeira: uma viagem, a obra, uma reserva de emergência…<button type="button" class="btn btn-primary" style="margin-top:14px" onclick="openMetaForm()">+ Criar meta</button></div>`;
+    return;
+  }
+  let vis = ativos.filter(x=>_metasFiltro==='todas' || (x.m.tipo||'sonho')===_metasFiltro);
+  vis.sort((a,b)=> (a.i.conquistada - b.i.conquistada) || ((a.m.prazo||'9999') < (b.m.prazo||'9999') ? -1 : 1));
+  lista.innerHTML = vis.map(({m,i}, idx)=>{
+    const rodape = i.conquistada ? `<span>✓ Meta alcançada. Parabéns!</span>`
+      : m.prazo ? `<span>Guardar <b class="meta-money">${fmtMoney(i.porMes)}</b>/mês · até <b>${prazoTxt(m.prazo)}</b></span>`
+      : `<span>Sem prazo · <b class="meta-money">${fmtMoney(metaGuardadoMes(m))}</b> este mês</span>`;
+    return `<div class="meta-card ${i.conquistada?'conquistada':''}" style="animation-delay:${staggerDelay(idx)}">
+      <div class="meta-linha">
+        ${anelMeta(i.pct, m.cor||'#1E56C7', 48)}
+        <div class="meta-txt"><div class="meta-nome">${escapeHtml(m.nome)}</div><div class="meta-sub"><span class="meta-money">${fmtMoney(i.tem)}</span> de <span class="meta-money">${fmtMoney(i.alvo)}</span>${m.contaId?` · ${escapeHtml((finData.contas.find(c=>c.id===m.contaId)||{}).nome||'')}`:''}</div></div>
+        <span class="meta-chip ${i.tom}">${i.conquistada?'✓ ':''}${i.status}</span>
+        ${lapis(`openMetaForm(${m.id})`)}
+      </div>
+      <div class="meta-rodape">${rodape}${i.conquistada?'':`<button type="button" class="meta-guardar" onclick="abrirGuardar(${m.id})">+ Guardar</button>`}</div>
+    </div>`;
+  }).join('') || `<div class="empty-state">Nenhuma meta nesse grupo.</div>`;
+}
+function renderDashMetas(){
+  const el = document.getElementById('dash-metas'); if(!el) return;
+  const metas = metasLista().map(m=>({m, i:metaInfo(m)})).filter(x=>!x.i.conquistada);
+  if(!metas.length){
+    el.innerHTML = metasLista().length ? '' : `<button type="button" class="dash-metas-cta" onclick="switchTab('metas')">🎯 <span><b>Criem a primeira meta</b><small>Viagem, obra, reserva… o app mostra quanto guardar por mês.</small></span>›</button>`;
+    return;
+  }
+  metas.sort((a,b)=>((a.m.prazo||'9999') < (b.m.prazo||'9999') ? -1 : 1));
+  el.innerHTML = `<div class="dash-sec-tit"><span>Metas</span><button type="button" onclick="switchTab('metas')">Ver todas ›</button></div>
+    <div class="dash-metas-row">${metas.slice(0,4).map(({m,i})=>`<button type="button" class="dash-meta" onclick="abrirGuardar(${m.id})" aria-label="Guardar em ${escapeHtml(m.nome)}">
+      ${anelMeta(i.pct, m.cor||'#1E56C7', 54)}<span class="dm-nome">${escapeHtml(m.nome)}</span><span class="dm-prazo">${m.prazo?prazoTxt(m.prazo):'sem prazo'}</span></button>`).join('')}</div>`;
+}
+function gastosCategoriaMes(y, m){
+  const md = finData.months[mKey(y,m)] || {}; const tot = {};
+  (md.despesas||[]).forEach(d=>{ const c = d.cat||'Outros'; tot[c] = (tot[c]||0) + d.val; });
+  return tot;
+}
+function limitesAlertas(){
+  const tot = gastosCategoriaMes(curYear, curMonth);
+  return (finData.categoriasPagar||[]).filter(c=>c.limite>0).map(c=>{
+    const g = tot[c.nome]||0, p = g/c.limite;
+    return { cat:c.nome, gasto:g, limite:c.limite, p };
+  }).filter(x=>x.p>=0.8).sort((a,b)=>b.p-a.p);
+}
+function verGastosCategoria(cat){
+  categoriaDetalheAtual = { cat, tipo:'pagar' };
+  renderCategoriaDetalheModal();
+  openModal('modal-categoria-detalhe');
+}
+function renderDashLimites(){
+  const el = document.getElementById('dash-limites'); if(!el) return;
+  if(dashboardView!=='mensal'){ el.innerHTML=''; return; }
+  const al = limitesAlertas();
+  el.innerHTML = al.map(a=>{
+    const passou = a.p>1;
+    const nomeJs = a.cat.replace(/'/g,"\\'");
+    return `<button type="button" class="lim-aviso ${passou?'red':'amber'}" onclick="verGastosCategoria('${nomeJs}')">
+      <span class="lim-dot"></span>
+      <span class="lim-txt"><b>${escapeHtml(a.cat)}</b> ${passou?'passou do limite':`em ${Math.round(a.p*100)}% do limite`} <span class="lim-mut">· ${passou?`<span class="meta-money">${fmtMoney(a.gasto)}</span> de <span class="meta-money">${fmtMoney(a.limite)}</span>`:`sobram <span class="meta-money">${fmtMoney(a.limite-a.gasto)}</span>`}</span></span>
+      <span class="lim-tag">Limite</span></button>`;
+  }).join('');
+}
+function toquesDoDia(){
+  const t = [];
+  const hoje = new Date(); const mesAtual = curYear===hoje.getFullYear() && curMonth===hoje.getMonth();
+  if(!mesAtual) return t;
+  const al = limitesAlertas().filter(a=>a.p>1);
+  al.forEach(a=> t.push({ txt:`<b>${escapeHtml(a.cat)}</b> passou do limite do mês em <span class="meta-money">${fmtMoney(a.gasto-a.limite)}</span>. Dá para segurar até o fim do mês?`, bt:'Ver gastos', acao:`verGastosCategoria('${a.cat.replace(/'/g,"\\'")}')` }));
+  metasLista().forEach(m=>{
+    const i = metaInfo(m); if(i.conquistada || !m.prazo) return;
+    const falta = Math.round((i.porMes - metaGuardadoMes(m))*100)/100;
+    if(falta>0.5) t.push({ txt:`Faltam <b class="meta-money">${fmtMoney(falta)}</b> este mês para <b>${escapeHtml(m.nome)}</b> ficar no ritmo.`, bt:'Guardar', acao:`abrirGuardar(${m.id},${Math.ceil(falta)})` });
+  });
+  const hj = todayISO(), am = isoMaisDias(1);
+  Object.entries(finData.months).forEach(([k, md])=>{
+    const [ky, km] = k.split('-').map(Number);
+    (md.despesas||[]).forEach(d=>{ if(!d.pago && (d.venc===hj || d.venc===am))
+      t.push({ txt:`<b>${escapeHtml(tituloLanc(d))}</b> vence ${d.venc===hj?'hoje':'amanhã'} · <span class="meta-money">${fmtMoney(d.val)}</span>`, bt:'Abrir', acao:`extAbrirLanc('pagar',${ky},${km},${d.id})` }); });
+  });
+  const md = finData.months[mKey(curYear,curMonth)] || {};
+  const sobra = (md.receitas||[]).reduce((s,r)=>s+r.val,0) - (md.despesas||[]).reduce((s,d)=>s+d.val,0);
+  const metaAlvo = metasLista().find(m=>!metaInfo(m).conquistada);
+  if(hoje.getDate()>=20 && sobra>50 && metaAlvo){
+    const v = Math.max(10, Math.floor(sobra*0.3/10)*10);
+    t.push({ txt:`A previsão é sobrar <b class="meta-money">${fmtMoney(sobra)}</b> este mês. Guardar uma parte em <b>${escapeHtml(metaAlvo.nome)}</b>?`, bt:`Guardar`, acao:`abrirGuardar(${metaAlvo.id},${v})` });
+  }
+  if(!metasLista().length) t.push({ txt:'Que tal começar 2027 com uma meta? <span class="toque-mut">Viagem, obra, reserva de emergência…</span>', bt:'Criar meta', acao:'openMetaForm()' });
+  return t;
+}
+function renderToque(){
+  const el = document.getElementById('dash-toque'); if(!el) return;
+  let off = ''; try{ off = localStorage.getItem('aj_toque_off')||''; }catch(e){}
+  const lista = toquesDoDia();
+  if(!lista.length || off===todayISO() || dashboardView!=='mensal'){ el.innerHTML=''; return; }
+  const t = lista[_toqueIdx % lista.length];
+  el.innerHTML = `<div class="toque">
+    <span class="toque-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path></svg></span>
+    <span class="toque-txt">${t.txt}${lista.length>1?`<button type="button" class="toque-outro" onclick="toqueProximo()">outro ›</button>`:''}</span>
+    <button type="button" class="toque-bt" onclick="${t.acao}">${t.bt}</button>
+    <button type="button" class="toque-x" onclick="toqueFechar()" aria-label="Esconder por hoje">${'×'}</button>
+  </div>`;
+}
+function toqueProximo(){ haptic(); _toqueIdx++; renderToque(); }
+function toqueFechar(){ try{ localStorage.setItem('aj_toque_off', todayISO()); }catch(e){} renderToque(); toast('Toque do dia escondido até amanhã'); }
+
+/* ── Formulário da meta ── */
+function setMetaTipo(t){ _metaTipo = t; document.querySelectorAll('#meta-tipo button').forEach(b=>b.classList.toggle('active', b.dataset.v===t)); }
+function renderMetaPrazo(){
+  document.getElementById('meta-prazo-txt').textContent = prazoTxt(_metaPrazo);
+  document.getElementById('meta-semprazo-btn').style.display = _metaPrazo ? '' : 'none';
+}
+function metaPrazoPasso(d){
+  const base = _metaPrazo ? prazoIdx(_metaPrazo) : hojeMesIdx() + 11 - (d>0?1:0);
+  const n = Math.max(hojeMesIdx(), base + d);
+  _metaPrazo = `${Math.floor(n/12)}-${String(n%12+1).padStart(2,'0')}`;
+  renderMetaPrazo();
+}
+function metaSemPrazo(){ _metaPrazo = null; renderMetaPrazo(); }
+function renderMetaCores(){
+  const cores = ['#1E56C7','#2FBE73','#E0A93D','#8A5FD1','#2FA9BE','#E05252','#D97757'];
+  document.getElementById('meta-cores').innerHTML = cores.map(c=>`<span class="color-dot ${c===_metaCor?'sel':''}" style="background:${c}" onclick="_metaCor='${c}';renderMetaCores()"></span>`).join('');
+}
+function openMetaForm(id){
+  const m = id ? metasLista().find(x=>x.id===id) : null;
+  document.getElementById('meta-titulo').textContent = m ? 'Editar meta' : 'Nova meta';
+  document.getElementById('meta-id').value = m ? m.id : '';
+  document.getElementById('meta-nome').value = m ? m.nome : '';
+  document.getElementById('meta-alvo').value = m ? valorParaCampo(m.alvo) : '';
+  document.getElementById('meta-inicial').value = '';
+  document.getElementById('meta-inicial-wrap').style.display = m ? 'none' : '';
+  document.getElementById('meta-excluir').style.display = m ? '' : 'none';
+  setMetaTipo(m ? (m.tipo||'sonho') : 'sonho');
+  _metaPrazo = m ? (m.prazo||null) : null;
+  _metaCor = m ? (m.cor||'#1E56C7') : ['#1E56C7','#2FBE73','#E0A93D','#8A5FD1','#2FA9BE'][metasLista().length % 5];
+  renderMetaPrazo(); renderMetaCores();
+  _metaConta = m ? (m.contaId||contaPadraoMeta()) : contaPadraoMeta(); renderMetaConta();
+  const h = document.getElementById('meta-historico');
+  if(m && (m.aportes||[]).length){
+    const ap = [...m.aportes].sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+    h.innerHTML = `<div class="meta-hist-tit">Histórico</div>` + ap.slice(0,30).map(a=>`<div class="meta-hist">
+      <span>${fmtDate(a.data)}${a.obs?` · ${escapeHtml(a.obs)}`:''}</span><b class="meta-money" style="color:${a.valor<0?'var(--red)':'var(--green)'}">${a.valor<0?'−':'+'}${fmtMoney(Math.abs(a.valor))}</b>
+      <button type="button" class="btn-lapis lixo" onclick="excluirAporte(${m.id},${a.id})" aria-label="Excluir"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button></div>`).join('');
+  } else h.innerHTML = '';
+  openModal('modal-meta');
+}
+function salvarMeta(){
+  const nome = document.getElementById('meta-nome').value.trim();
+  const alvo = lerValor('meta-alvo');
+  if(!nome){ toast('⚠️ Dê um nome para a meta.'); return; }
+  if(!(alvo>0)){ toast('⚠️ Informe quanto precisa juntar.'); return; }
+  if(!_metaConta){ toast('⚠️ Escolha onde fica o dinheiro.'); return; }
+  const id = Number(document.getElementById('meta-id').value)||0;
+  const metas = metasLista();
+  if(id){
+    const m = metas.find(x=>x.id===id); if(!m) return;
+    Object.assign(m, { nome, alvo, tipo:_metaTipo, prazo:_metaPrazo, cor:_metaCor, contaId:_metaConta });
+  } else {
+    const d = new Date();
+    const m = { id: (finData.metasNextId||1), nome, alvo, tipo:_metaTipo, prazo:_metaPrazo, cor:_metaCor, contaId:_metaConta, aportes:[],
+      criadaEm:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}` };
+    finData.metasNextId = m.id + 1;
+    const ini = lerValor('meta-inicial');
+    if(ini>0) m.aportes.push({ id:1, data:todayISO(), valor:ini, obs:'Já guardado', inicial:true });
+    metas.push(m);
+  }
+  saveData(finData); closeModal('modal-meta'); renderAll(); toast('✅ Meta salva!');
+}
+function excluirMeta(){
+  const id = Number(document.getElementById('meta-id').value)||0;
+  const m = metasLista().find(x=>x.id===id); if(!m) return;
+  confirmAction('Excluir meta?', `${m.nome} e o histórico do que foi guardado nela serão apagados. As transferências já lançadas continuam nas contas.`, ()=>{
+    const snap = JSON.stringify(finData);
+    finData.metas = metasLista().filter(x=>x.id!==id);
+    saveData(finData); closeModal('modal-confirm'); closeModal('modal-meta'); renderAll();
+    toastDesfazer('Meta excluída', snap);
+  }, null, 'Excluir');
+}
+function excluirAporte(metaId, apId){
+  const m = metasLista().find(x=>x.id===metaId); if(!m) return;
+  const snap = JSON.stringify(finData);
+  const ap = (m.aportes||[]).find(a=>a.id===apId);
+  if(ap && ap.transf && finData.months[ap.transf.k]){
+    const md = finData.months[ap.transf.k];
+    md.transferencias = (md.transferencias||[]).filter(t=>t.id!==ap.transf.id);
+  }
+  m.aportes = (m.aportes||[]).filter(a=>a.id!==apId);
+  saveData(finData); renderAll(); openMetaForm(metaId);
+  toastDesfazer('Movimento apagado', snap);
+}
+
+/* ── Guardar / retirar ── */
+function setGuardarModo(md){
+  _guardarModo = md;
+  document.querySelectorAll('#guardar-modo button').forEach(b=>b.classList.toggle('active', b.dataset.v===md));
+  document.getElementById('guardar-ok').textContent = md==='g' ? 'Guardar' : 'Retirar';
+  if(document.getElementById('guardar-meta-id').value) renderGuardarConta();
+}
+function abrirGuardar(id, sugestao){
+  const m = metasLista().find(x=>x.id===id); if(!m) return;
+  const i = metaInfo(m);
+  document.getElementById('guardar-meta-id').value = id;
+  document.getElementById('guardar-titulo').textContent = m.nome;
+  document.getElementById('guardar-sub').innerHTML = `<span class="meta-money">${fmtMoney(i.tem)}</span> de <span class="meta-money">${fmtMoney(i.alvo)}</span> · ${i.conquistada?'meta alcançada':'faltam <span class="meta-money">'+fmtMoney(i.falta)+'</span>'}`;
+  document.getElementById('guardar-val').value = sugestao ? valorParaCampo(sugestao) : '';
+  let ult = null; try{ ult = parseInt(localStorage.getItem('aj_guardar_conta')); }catch(e){}
+  const at = contasAtivas();
+  _guardarConta = (ult && ult!==m.contaId && at.some(c=>c.id===ult)) ? ult : ((at.find(c=>c.id!==m.contaId)||at[0]||{}).id || m.contaId || null);
+  setGuardarModo('g');
+  openModal('modal-guardar');
+}
+function guardarSoma(v){ const at = lerValor('guardar-val'); document.getElementById('guardar-val').value = valorParaCampo(at + v); haptic(); }
+function salvarGuardar(){
+  const id = Number(document.getElementById('guardar-meta-id').value)||0;
+  const m = metasLista().find(x=>x.id===id); if(!m) return;
+  const v = lerValor('guardar-val');
+  if(!(v>0)){ toast('⚠️ Digite o valor.'); return; }
+  m.aportes = m.aportes || [];
+  const nid = m.aportes.reduce((mx,a)=>Math.max(mx,a.id),0) + 1;
+  const antes = metaInfo(m).conquistada;
+  const ap = { id:nid, data:todayISO(), valor: _guardarModo==='g' ? v : -v };
+  if(m.contaId && _guardarConta && _guardarConta!==m.contaId){
+    if(_guardarModo==='r' && v > metaTem(m)+0.004){ toast('⚠️ A meta não tem esse valor guardado.'); m.aportes = m.aportes; return; }
+    const hj = todayISO(); const [ty, tm] = hj.split('-').map(Number);
+    const md = ensureMonthComRecorrentes(ty, tm-1);
+    const tid = md.transfNextId++;
+    md.transferencias.push({ id:tid, data:hj, valor:v, desc:`Meta: ${m.nome}`,
+      contaOrigemId: _guardarModo==='g' ? _guardarConta : m.contaId,
+      contaDestinoId: _guardarModo==='g' ? m.contaId : _guardarConta });
+    ap.transf = { k: mKey(ty, tm-1), id: tid };
+    try{ localStorage.setItem('aj_guardar_conta', String(_guardarConta)); }catch(e){}
+  }
+  m.aportes.push(ap);
+  saveData(finData); closeModal('modal-guardar'); renderAll();
+  const depois = metaInfo(m);
+  if(!antes && depois.conquistada) toast(`🎉 ${m.nome}: meta alcançada!`);
+  else toast(_guardarModo==='g' ? `✅ Guardado em ${m.nome} · ${depois.pct}%` : `Retirado de ${m.nome}`);
+}
 function movimentosConta(contaId, y, m){
   const md = finData.months[mKey(y,m)] || {};
   const ef = [], prev = [];
@@ -5407,6 +5993,10 @@ function salvarPessEdit(){
 
 /* ═══ AJUDA "?" ════════════════════════════════════════════════ */
 const AJUDA = {
+  metas: ['Metas', 'Cada meta é um objetivo de vocês: viagem, obra, reserva de emergência, um sonho.<br><br>Toque em <b>+ Guardar</b> sempre que separar dinheiro para ela e escolha de qual conta ele sai. Se for outra conta, o app já faz a transferência para a conta da meta.<br><br>O que está nas metas aparece como <b>reservado</b> nas contas e não conta no <b>livre para gastar</b> do Dashboard. Assim fica mais difícil gastar sem perceber.'],
+  metaConta: ['Onde fica o dinheiro', 'É a conta onde o dinheiro da meta fica guardado: uma caixinha, a poupança, uma conta de investimento… ou a própria conta do dia a dia.<br><br>Ao tocar em <b>Guardar</b>, se o dinheiro sair de outra conta, o app já lança a transferência para esta. O valor guardado aparece como <b>reservado</b> nessa conta e sai do "livre para gastar".'],
+  metas_antigo: ['Metas', 'Cada meta é um objetivo de vocês: viagem, obra, reserva de emergência, um sonho.<br><br>Toque em <b>+ Guardar</b> sempre que separar dinheiro para ela. O app mostra quanto falta, quanto guardar por mês para chegar no prazo e se vocês estão no ritmo.<br><br>As metas são um controle à parte: guardar aqui <b>não mexe no saldo das contas</b>. Se o dinheiro vai para uma caixinha ou outra conta, faça também a transferência em Contas.'],
+  limite: ['Limite por mês', 'É o máximo que vocês querem gastar nessa categoria por mês.<br><br>Quando os lançamentos do mês chegam a 80% do limite, aparece um aviso amarelo no Dashboard. Quando passa, o aviso fica vermelho.<br><br>Deixe vazio para não ter limite.'],
   saldoInicial: ['Saldo inicial', 'É o saldo que a conta tinha no dia em que vocês começaram a usar o app. Ele é a base de todo o cálculo.<br><br>Se depois o saldo do app não bater com o do banco, não mude o saldo inicial: use <b>Ajustar saldo</b> no extrato da conta. Assim a diferença fica registrada e o histórico continua certo.'],
   ajusteSaldo: ['Ajustar saldo', 'Abra o app do banco, veja o saldo e digite aqui.<br><br>O app compara com o saldo calculado e mostra a diferença. Ela pode entrar como <b>gasto</b> (os Pix e gastinhos que não foram lançados) ou <b>só acertar o saldo</b>, sem contar nos gastos e receitas do mês.'],
   sigla: ['Sigla do ícone', 'O app reconhece o banco pelo nome da conta e mostra a sigla e a cor dele (Nu, CX, In, S…). Se quiser outra sigla, é só escrever aqui (até 3 letras).'],
@@ -5454,6 +6044,7 @@ function novoAction(){
     return;
   }
   if(activeTab==='contas'){ openContaModal(); return; }
+  if(activeTab==='metas'){ openMetaForm(); return; }
   openCadastroMenu();
 }
 function openConfigMenu(){ try{ atualizarUIBiometria(); atualizarLabelBloqueio(); }catch(e){} openModal('modal-config'); }
