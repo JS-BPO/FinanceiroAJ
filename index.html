@@ -1285,6 +1285,67 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
 .acc-res{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.74rem;color:var(--muted);background:var(--surface2);border-radius:9px;padding:7px 10px;position:relative;z-index:1;}
 .acc-res b{color:var(--white);}
 .acc-res-ic{font-size:.85rem;}
+
+/* ═══ Ícones de traço no lugar dos emojis ═══ */
+.ico{width:1em;height:1em;flex-shrink:0;vertical-align:-.14em;}
+.seg button .ico,.pchip .ico{width:15px;height:15px;margin-right:6px;vertical-align:-3px;}
+.grp-tit{display:inline-flex;align-items:center;gap:7px;}
+.grp-tit .ico{width:15px;height:15px;}
+.list-section-header.urgent .grp-tit{color:var(--red);}
+.list-section-header.soon .grp-tit{color:var(--amber);}
+.empty-state .emoji .ico{width:30px;height:30px;color:var(--muted);}
+.empty-state .emoji{display:flex;justify-content:center;}
+.ico.periodo{width:20px;height:20px;color:var(--amber);vertical-align:-3px;margin-left:4px;}
+.ext-mov .ic .ico{width:16px;height:16px;}
+.ext-mov .ic.tr{background:var(--blue-glow);color:#6f9bff;}
+.btn-pix .ico,#btn-bio-unlock .ico,.btn-excluir .ico,.btn-danger .ico,.pchip .ico,.acc-alerta .ico,.prox-vazio .ico,.bx .ok .ico,.label-acao button .ico{width:15px;height:15px;margin-right:5px;vertical-align:-3px;}
+.lbl-ico{display:inline-flex;align-items:center;gap:8px;}
+.lbl-ico .ico{width:17px;height:17px;color:var(--muted);}
+.switch-row .ico.ok{width:16px;height:16px;color:var(--green);vertical-align:-3px;}
+.rec-ico .ico{width:13px;height:13px;color:var(--muted);vertical-align:-1px;}
+.acc-res-ic .ico{width:15px;height:15px;color:var(--amber);}
+.hero-livre .hl-mut .ico{width:12px;height:12px;vertical-align:-2px;}
+.cta-ic{width:34px;height:34px;border-radius:10px;background:var(--blue-glow);color:#6f9bff;display:flex;align-items:center;justify-content:center;flex:0 0 34px !important;}
+.cta-ic .ico{width:18px;height:18px;}
+/* avisos */
+.toast{display:flex;align-items:center;gap:9px;}
+.toast .t-ic{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:#0A0B0F;}
+.toast .t-ic .ico{width:13px;height:13px;stroke-width:3;}
+.confirm-ic{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:10px;}
+.confirm-ic .ico{width:22px;height:22px;}
+.confirm-ic.red{background:var(--red-glow);color:#ff7b7b;}
+.confirm-ic.amber{background:rgba(224,169,61,.15);color:var(--amber);}
+.confirm-ic.blue{background:var(--blue-glow);color:#6f9bff;}
+/* topo das abas */
+.header-bar{justify-content:space-between !important;gap:12px;height:auto !important;min-height:44px;padding-top:12px !important;padding-bottom:10px !important;}
+.hdr-tit{display:flex;flex-direction:column;min-width:0;}
+.hdr-tit b{font-size:1.35rem;font-weight:800;letter-spacing:-.3px;line-height:1.15;}
+.hdr-tit small{font-size:.75rem;color:var(--muted);margin-top:2px;}
+.sync-wrap{display:none !important;}
+body.tab-dashboard .header-bar{display:none;}
+body.tab-dashboard header{border-bottom:none;}
+.dash-greeting{margin:12px 0 22px !important;}
+.dash-greeting-info{flex:1;min-width:0;}
+.eng-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;flex-shrink:0;padding:0;}
+.eng-btn svg{width:21px;height:21px;}
+.eng-btn .eng-dot{fill:var(--muted2);stroke:var(--muted2);transition:fill .3s;}
+.eng-btn.synced .eng-dot{fill:var(--green);stroke:var(--green);}
+.eng-btn.syncing .eng-dot{fill:var(--amber);stroke:var(--amber);animation:pulse 1s infinite;}
+.eng-btn.error .eng-dot{fill:var(--red);stroke:var(--red);}
+.ajustes-sync{display:flex;align-items:center;gap:10px;border-radius:12px;padding:10px 12px;font-size:.8rem;margin:2px 0 6px;background:var(--surface2);border:1px solid var(--border);}
+.ajustes-sync i{width:9px;height:9px;border-radius:50%;background:var(--muted2);flex-shrink:0;}
+.ajustes-sync.synced{background:var(--green-glow);border-color:rgba(47,190,115,.35);} .ajustes-sync.synced i{background:var(--green);}
+.ajustes-sync.syncing i{background:var(--amber);} .ajustes-sync.error{background:var(--red-glow);border-color:rgba(224,82,82,.4);} .ajustes-sync.error i{background:var(--red);}
+.metas-como{background:none;border:0;color:var(--muted);font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:6px;padding:6px 0;cursor:pointer;}
+.metas-como .help-q{margin:0;}
+/* metas com ícone */
+.anel-ic{display:flex;align-items:center;justify-content:center;}
+.anel-ic .ico{width:38%;height:38%;}
+.meta-icones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;}
+.mi-op{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 2px;border-radius:12px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:.64rem;font-weight:600;}
+.mi-op .ico{width:21px;height:21px;}
+.mi-op.sel{background:var(--blue-glow);border:1.5px solid #4f86ff;color:#9db9ff;}
+html.theme-light .mi-op.sel{color:var(--blue);}
 </style>
 </head>
 <body class="values-hidden">
@@ -1305,7 +1366,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     </div>
     <div class="login-error" id="login-error"></div>
     <button class="btn btn-primary" style="width:100%;" onclick="entrarSenha()">Entrar</button>
-    <button type="button" class="btn btn-ghost" id="btn-bio-unlock" style="width:100%;margin-top:8px;display:none;" onclick="tentarDesbloqueioBiometrico(true)">👆 Desbloquear com biometria</button>
+    <button type="button" class="btn btn-ghost" id="btn-bio-unlock" style="width:100%;margin-top:8px;display:none;" onclick="tentarDesbloqueioBiometrico(true)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11v3a8 8 0 0 1-1 4M8 13a4 4 0 0 1 8 0v1M5 13a7 7 0 0 1 14 0v2M9 21a10 10 0 0 0 2-4M16 18c-.2 1-.5 2-1 3M2 12a10 10 0 0 1 18-6"/></svg>Desbloquear com biometria</button>
     <a class="login-forgot" onclick="esqueciSenha()">Esqueci minha senha</a>
   </div>
 
@@ -1345,7 +1406,8 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
 
 <header>
   <div class="header-bar">
-    <button type="button" class="hdr-engrenagem" onclick="openConfigMenu()" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></button>
+    <div class="hdr-tit"><b id="hdr-titulo"></b><small id="hdr-sub"></small></div>
+    <span id="hdr-eng"></span>
     <div class="sync-wrap" onclick="showSyncToast()" title="Status de sincronização">
       <span class="sync-status offline" id="sync-status"></span>
       <span class="sync-label" id="sync-label">offline</span>
@@ -1398,8 +1460,8 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
 
     <div class="seg" id="seg-dash-view">
       <span class="seg-indicator" aria-hidden="true"></span>
-      <button class="active" onclick="setDashboardView('mensal',this)">📅 Mensal</button>
-      <button onclick="setDashboardView('anual',this)">📊 Anual</button>
+      <button class="active" onclick="setDashboardView('mensal',this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Mensal</button>
+      <button onclick="setDashboardView('anual',this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-8"/></svg>Anual</button>
     </div>
 
     <!-- Slot que recebe a barra de navegação de mês (month-nav-wrap), movida
@@ -1448,8 +1510,8 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
         <div class="card-title">Categorias do mês</div>
         <div class="seg" id="seg-dash-cat">
           <span class="seg-indicator" aria-hidden="true"></span>
-          <button class="active" onclick="setDashCatTab('pagar',this)">💸 Despesas</button>
-          <button onclick="setDashCatTab('receber',this)">💰 Receitas</button>
+          <button class="active" onclick="setDashCatTab('pagar',this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Despesas</button>
+          <button onclick="setDashCatTab('receber',this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Receitas</button>
         </div>
         <div id="cat-chart" class="dash-cat-subsection active"></div>
         <div id="cat-chart-receber" class="dash-cat-subsection"></div>
@@ -1503,8 +1565,8 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
   <section class="tab-content" id="tab-financeiro">
     <div class="seg" id="seg-financeiro">
       <span class="seg-indicator" aria-hidden="true"></span>
-      <button class="active" onclick="setFinSubTab('pagar',this)">💸 Despesas</button>
-      <button onclick="setFinSubTab('receber',this)">💰 Receitas</button>
+      <button class="active" onclick="setFinSubTab('pagar',this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Despesas</button>
+      <button onclick="setFinSubTab('receber',this)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>Receitas</button>
     </div>
 
     <!-- Slot que recebe a barra de navegação de mês (month-nav-wrap), movida
@@ -1555,7 +1617,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
       <div class="selection-bar-count" id="selection-count-pagar">0 selecionadas</div>
       <div class="selection-bar-actions">
         <button class="btn btn-ghost" onclick="cancelSelectionMode('pagar')">Cancelar</button>
-        <button class="btn btn-danger" id="selection-delete-pagar" onclick="bulkDeleteSelected('pagar')" disabled>🗑 Excluir selecionadas</button>
+        <button class="btn btn-danger" id="selection-delete-pagar" onclick="bulkDeleteSelected('pagar')" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Excluir selecionadas</button>
       </div>
     </div>
     </div>
@@ -1600,7 +1662,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
       <div class="selection-bar-count" id="selection-count-receber">0 selecionadas</div>
       <div class="selection-bar-actions">
         <button class="btn btn-ghost" onclick="cancelSelectionMode('receber')">Cancelar</button>
-        <button class="btn btn-danger" id="selection-delete-receber" onclick="bulkDeleteSelected('receber')" disabled>🗑 Excluir selecionadas</button>
+        <button class="btn btn-danger" id="selection-delete-receber" onclick="bulkDeleteSelected('receber')" disabled><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Excluir selecionadas</button>
       </div>
     </div>
     </div>
@@ -1609,7 +1671,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <!-- ═══ METAS ═══ -->
   <section class="tab-content" id="tab-metas">
     <div class="metas-topo">
-      <h2 class="metas-titulo">Metas <button type="button" class="help-q" onclick="ajuda('metas')" aria-label="Como funcionam as metas?">?</button></h2>
+      <button type="button" class="metas-como" onclick="ajuda('metas')">Como funcionam as metas <span class="help-q" aria-hidden="true">?</span></button>
       <button type="button" class="btn btn-primary metas-nova" onclick="openMetaForm()">+ Nova meta</button>
     </div>
     <div id="metas-hero"></div>
@@ -1680,7 +1742,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <button class="modal-close" onclick="closeModal('modal-meta')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title" id="meta-titulo">Nova meta</div>
     <input type="hidden" id="meta-id">
-    <div class="field"><label>Nome da meta</label><input type="text" id="meta-nome" maxlength="40" placeholder="Ex: Viagem de férias, Construção, Reserva"></div>
+    <div class="field"><label>Nome da meta</label><input type="text" id="meta-nome" maxlength="40" placeholder="Ex: Viagem de férias, Construção, Reserva" oninput="metaSugereIcone()"></div>
     <div class="field"><label>Tipo</label>
       <div class="meta-tipo" id="meta-tipo">
         <button type="button" data-v="sonho" onclick="setMetaTipo('sonho')">Sonho</button>
@@ -1704,6 +1766,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
       </div>
       <button type="button" class="mais-opcoes" id="meta-semprazo-btn" onclick="metaSemPrazo()">Deixar sem prazo</button>
     </div>
+    <div class="field"><label>Ícone <small class="muted-inline">· o app sugere pelo nome</small></label><div class="meta-icones" id="meta-icones"></div></div>
     <div class="field"><label>Cor</label><div class="color-row" id="meta-cores"></div></div>
     <div id="meta-historico"></div>
     <div class="modal-actions">
@@ -1757,31 +1820,31 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <input type="hidden" id="pagar-id">
     <input type="hidden" id="pagar-recid">
     <div class="valor-hero"><span>R$</span><input type="text" id="pagar-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
-    <div class="field ac-wrap"><label class="label-acao"><span>Fornecedor</span><button type="button" id="pagar-pess-editar" style="display:none" onclick="editarPessoaDoForm('pagar')">✎ Editar cadastro</button></label>
+    <div class="field ac-wrap"><label class="label-acao"><span>Fornecedor</span><button type="button" id="pagar-pess-editar" style="display:none" onclick="editarPessoaDoForm('pagar')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Editar cadastro</button></label>
       <input type="text" id="pagar-forn" autocomplete="off" placeholder="Ex: Mercado, Enel, Nubank" oninput="acInput('pagar');syncPixCampo()" onfocus="acInput('pagar')" onblur="acBlur('pagar');syncPixCampo()">
       <div class="ac-list" id="pagar-forn-ac"></div>
     </div>
     <div class="field" id="pagar-pix-wrap" style="display:none"><label>Chave Pix do fornecedor <span style="text-transform:none;font-weight:500">(opcional)</span></label>
-      <div class="pix-row"><input type="text" id="pagar-pix" autocomplete="off" placeholder="CPF, celular, e-mail ou chave"><button type="button" class="btn-pix" onclick="copiarTexto(document.getElementById('pagar-pix').value)">📋 Copiar</button></div>
+      <div class="pix-row"><input type="text" id="pagar-pix" autocomplete="off" placeholder="CPF, celular, e-mail ou chave"><button type="button" class="btn-pix" onclick="copiarTexto(document.getElementById('pagar-pix').value)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar</button></div>
     </div>
     <div class="field"><label>Descrição <span style="text-transform:none;font-weight:500">(opcional)</span></label><input type="text" id="pagar-desc" placeholder="Ex: compras da semana"></div>
     <div class="field"><label>Data / vencimento</label><div class="chip-row" id="pagar-data-chips"></div><input type="hidden" id="pagar-venc"></div>
     <div class="field"><label>Categoria</label><div class="chip-row wrap" id="pagar-cat-chips"></div><select id="pagar-cat" hidden></select></div>
     <div class="field"><label>Conta</label><div class="chip-row wrap" id="pagar-conta-chips"></div><select id="pagar-conta" hidden></select></div>
-    <label class="switch-row"><span>✅ Já paguei</span><input type="checkbox" id="pagar-feito" onchange="feitoTocado('pagar')"><span class="sw"></span></label>
+    <label class="switch-row"><span><svg class="ico ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Já paguei</span><input type="checkbox" id="pagar-feito" onchange="feitoTocado('pagar')"><span class="sw"></span></label>
     <button type="button" class="mais-opcoes" id="pagar-mais-btn" onclick="toggleMaisOpcoes('pagar')">＋ Parcelar ou repetir todo mês</button>
     <div class="mais-opcoes-body" id="pagar-mais">
       <div class="field"><label>Nº de parcelas</label><input type="number" id="pagar-parcelas" min="1" max="60" value="1" inputmode="numeric" oninput="onParcelasChange('pagar')"></div>
       <div class="checkbox-field">
         <input type="checkbox" id="pagar-recorrente" onchange="onRecorrenteChange('pagar')">
-        <label for="pagar-recorrente">🔁 Repetir todo mês (mesmo dia)</label>
+        <label for="pagar-recorrente" class="lbl-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Repetir todo mês (mesmo dia)</label>
       </div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-pagar')">Cancelar</button>
       <button class="btn btn-primary" onclick="salvarPagar()">Salvar</button>
     </div>
-    <button type="button" class="btn-excluir" id="pagar-excluir" onclick="excluirDoModal('pagar')" style="display:none">🗑 Excluir lançamento</button>
+    <button type="button" class="btn-excluir" id="pagar-excluir" onclick="excluirDoModal('pagar')" style="display:none"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Excluir lançamento</button>
   </div>
 </div>
 
@@ -1794,7 +1857,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <input type="hidden" id="receber-id">
     <input type="hidden" id="receber-recid">
     <div class="valor-hero"><span>R$</span><input type="text" id="receber-val" inputmode="numeric" placeholder="0,00" autocomplete="off" oninput="mascaraValor(this)"></div>
-    <div class="field ac-wrap"><label class="label-acao"><span>Cliente / pagador</span><button type="button" id="receber-pess-editar" style="display:none" onclick="editarPessoaDoForm('receber')">✎ Editar cadastro</button></label>
+    <div class="field ac-wrap"><label class="label-acao"><span>Cliente / pagador</span><button type="button" id="receber-pess-editar" style="display:none" onclick="editarPessoaDoForm('receber')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Editar cadastro</button></label>
       <input type="text" id="receber-cli" autocomplete="off" placeholder="Ex: Empresa X, Salário" oninput="acInput('receber');syncBotaoEditarPessoa('receber')" onfocus="acInput('receber')" onblur="acBlur('receber');syncBotaoEditarPessoa('receber')">
       <div class="ac-list" id="receber-cli-ac"></div>
     </div>
@@ -1802,20 +1865,20 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <div class="field"><label>Data / previsão</label><div class="chip-row" id="receber-data-chips"></div><input type="hidden" id="receber-data"></div>
     <div class="field"><label>Categoria</label><div class="chip-row wrap" id="receber-cat-chips"></div><select id="receber-cat" hidden></select></div>
     <div class="field"><label>Conta de destino</label><div class="chip-row wrap" id="receber-conta-chips"></div><select id="receber-conta" hidden></select></div>
-    <label class="switch-row"><span>✅ Já recebi</span><input type="checkbox" id="receber-feito" onchange="feitoTocado('receber')"><span class="sw"></span></label>
+    <label class="switch-row"><span><svg class="ico ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Já recebi</span><input type="checkbox" id="receber-feito" onchange="feitoTocado('receber')"><span class="sw"></span></label>
     <button type="button" class="mais-opcoes" id="receber-mais-btn" onclick="toggleMaisOpcoes('receber')">＋ Parcelar ou repetir todo mês</button>
     <div class="mais-opcoes-body" id="receber-mais">
       <div class="field"><label>Nº de parcelas</label><input type="number" id="receber-parcelas" min="1" max="60" value="1" inputmode="numeric" oninput="onParcelasChange('receber')"></div>
       <div class="checkbox-field">
         <input type="checkbox" id="receber-recorrente" onchange="onRecorrenteChange('receber')">
-        <label for="receber-recorrente">🔁 Repetir todo mês (mesmo dia)</label>
+        <label for="receber-recorrente" class="lbl-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>Repetir todo mês (mesmo dia)</label>
       </div>
     </div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-receber')">Cancelar</button>
       <button class="btn btn-primary" onclick="salvarReceber()">Salvar</button>
     </div>
-    <button type="button" class="btn-excluir" id="receber-excluir" onclick="excluirDoModal('receber')" style="display:none">🗑 Excluir lançamento</button>
+    <button type="button" class="btn-excluir" id="receber-excluir" onclick="excluirDoModal('receber')" style="display:none"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Excluir lançamento</button>
   </div>
 </div>
 
@@ -1873,12 +1936,12 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <button class="modal-close" onclick="closeModal('modal-categorias')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title">Categorias<button type="button" class="help-q" onclick="ajuda('categorias')" aria-label="O que é isso?">?</button></div>
     <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
-      <span>📤 A pagar</span>
+      <span class="grp-tit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>A pagar</span>
       <button class="li-del" style="width:auto;height:auto;padding:4px 10px;background:var(--surface2);border-radius:8px;color:var(--blue);font-size:.72rem;font-weight:700;" onclick="openCategoriaForm('pagar')">+ Nova</button>
     </div>
     <div id="categorias-pagar-list" style="margin-bottom:18px;"></div>
     <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;">
-      <span>📥 A receber</span>
+      <span class="grp-tit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>A receber</span>
       <button class="li-del" style="width:auto;height:auto;padding:4px 10px;background:var(--surface2);border-radius:8px;color:var(--blue);font-size:.72rem;font-weight:700;" onclick="openCategoriaForm('receber')">+ Nova</button>
     </div>
     <div id="categorias-receber-list"></div>
@@ -1931,9 +1994,9 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
       <input type="number" id="meses-provisao-recorrente" min="1" max="36" inputmode="numeric" onchange="salvarMesesProvisao(this.value)">
     </div>
     <div class="fixas-resumo" id="recorrentes-resumo"></div>
-    <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;">📤 A pagar</div>
+    <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;"><span class="grp-tit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>A pagar</span></div>
     <div id="recorrentes-pagar-list" style="margin-bottom:18px;"></div>
-    <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;">📥 A receber</div>
+    <div class="section-label" style="font-size:.72rem;color:var(--muted);text-transform:uppercase;font-weight:700;margin-bottom:8px;"><span class="grp-tit"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>A receber</span></div>
     <div id="recorrentes-receber-list"></div>
     <div class="modal-actions"><button class="btn btn-ghost" style="flex:1" onclick="closeModal('modal-recorrentes')">Fechar</button></div>
   </div>
@@ -1979,7 +2042,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <button class="modal-close" onclick="closeModal('modal-pessoas')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title">Fornecedores e clientes<button type="button" class="help-q" onclick="ajuda('fornecedores')" aria-label="O que é isso?">?</button></div>
     <div class="chip-row" style="margin-bottom:12px"><button class="pchip on" id="pess-tab-pagar" onclick="pessTab('pagar')">Fornecedores</button><button class="pchip" id="pess-tab-receber" onclick="pessTab('receber')">Clientes</button></div>
-    <input type="text" id="pess-busca" placeholder="🔎 Buscar…" autocomplete="off" oninput="renderPessoas()">
+    <input type="text" id="pess-busca" placeholder="Buscar…" autocomplete="off" oninput="renderPessoas()">
     <div class="pess-add"><input type="text" id="pess-novo" placeholder="Novo nome"><button class="btn btn-primary" style="flex:0 0 auto" onclick="pessAdicionar()">Adicionar</button></div>
     
     <div id="pess-lista"></div>
@@ -1990,6 +2053,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
   <div class="modal-box">
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-confirm')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+    <div class="confirm-ic" id="confirm-ic"></div>
     <div class="modal-title" id="confirm-title">Confirmar?</div>
     <p id="confirm-msg" style="color:var(--muted);font-size:.85rem;margin-bottom:16px;"></p>
     <div class="modal-actions">
@@ -2036,7 +2100,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-config')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title">Ajustes</div>
-    <div class="ajustes-sec">Cadastros</div><div class="settings-row" onclick="closeModal('modal-config');openPessoasModal();">
+    <div class="ajustes-sync" id="ajustes-sync"></div><div class="ajustes-sec">Cadastros</div><div class="settings-row" onclick="closeModal('modal-config');openPessoasModal();">
       <svg viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
       <div class="txt"><b>Fornecedores e clientes</b><small>Cadastrar, renomear ou remover</small></div>
     </div><div class="settings-row" onclick="closeModal('modal-config');openCategoriasModal();">
@@ -2171,12 +2235,12 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <div class="field"><label style="display:flex;align-items:center">Categoria padrão<button type="button" class="help-q" onclick="ajuda('padrao')" aria-label="O que é isso?">?</button></label><div id="pe-cat-btn"></div><select id="pe-cat" hidden></select></div>
     <div class="field"><label>Conta padrão</label><div id="pe-conta-btn"></div><select id="pe-conta" hidden></select></div>
     <div class="field" id="pe-pix-wrap"><label style="display:flex;align-items:center">Chave Pix<button type="button" class="help-q" onclick="ajuda('pix')" aria-label="O que é isso?">?</button></label>
-      <div class="pix-row"><input type="text" id="pe-pix" autocomplete="off" placeholder="CPF, celular, e-mail ou chave"><button type="button" class="btn-pix" onclick="copiarTexto(document.getElementById('pe-pix').value)">📋 Copiar</button></div></div>
+      <div class="pix-row"><input type="text" id="pe-pix" autocomplete="off" placeholder="CPF, celular, e-mail ou chave"><button type="button" class="btn-pix" onclick="copiarTexto(document.getElementById('pe-pix').value)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar</button></div></div>
     <div class="modal-actions">
       <button class="btn btn-ghost" onclick="closeModal('modal-pess-edit')">Cancelar</button>
       <button class="btn btn-primary" onclick="salvarPessEdit()">Salvar</button>
     </div>
-    <button type="button" class="btn-excluir" onclick="pessExcluir(parseInt(document.getElementById('pe-idx').value))">🗑 Remover do cadastro</button>
+    <button type="button" class="btn-excluir" onclick="pessExcluir(parseInt(document.getElementById('pe-idx').value))"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>Remover do cadastro</button>
   </div>
 </div>
 
@@ -2211,7 +2275,7 @@ body.values-hidden .meta-money{filter:blur(7px);user-select:none;}
     <div class="modal-handle"></div>
     <button class="modal-close" onclick="closeModal('modal-picker')" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
     <div class="modal-title" id="picker-titulo">Escolher</div>
-    <input type="text" class="picker-busca" id="picker-busca" placeholder="🔎 Buscar…" autocomplete="off" oninput="renderPicker()">
+    <input type="text" class="picker-busca" id="picker-busca" placeholder="Buscar…" autocomplete="off" oninput="renderPicker()">
     <div class="picker-lista" id="picker-lista"></div>
   </div>
 </div>
@@ -2323,12 +2387,15 @@ function setSyncStatus(state){
   const el = document.getElementById('sync-status');
   if(!el) return;
   el.className = 'sync-status ' + state;
+  _syncState = state;
+  document.querySelectorAll('.eng-btn').forEach(b=>{ b.className = 'eng-btn ' + state; });
+  try{ renderAjustesSync(); }catch(e){}
   const lbl = document.getElementById('sync-label');
   if(lbl) lbl.textContent = SYNC_LABELS_SHORT[state] || state;
 }
 function showSyncToast(){
   const state = document.getElementById('sync-status').className.replace('sync-status','').trim() || 'offline';
-  const icons = {synced:'🟢', syncing:'🟡', offline:'⚪', error:'🔴'};
+  const icons = {synced:'✅', syncing:'🟡', offline:'⚪', error:'🔴'};
   toast(`${icons[state]||'⚪'} ${SYNC_LABELS[state]||state}`);
 }
 if(fbAuth){
@@ -2749,10 +2816,39 @@ function urgenciaClass(iso, feito){
   if(dias <= 2) return 'venc-soon';
   return '';
 }
+const ICO = {"aviao": "<path d=\"M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z\"/>", "casa": "<path d=\"M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z\"/>", "escudo": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/>", "estrela": "<path d=\"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z\"/>", "carro": "<path d=\"M3 16v-3l2-5h14l2 5v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z\"/><circle cx=\"7.5\" cy=\"17\" r=\"1.8\"/><circle cx=\"16.5\" cy=\"17\" r=\"1.8\"/><path d=\"M3 12h18\"/>", "estudo": "<path d=\"M22 10 12 5 2 10l10 5 10-5z\"/><path d=\"M6 12v5c3 2 9 2 12 0v-5\"/>", "presente": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5\"/>", "coracao": "<path d=\"M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z\"/>", "notebook": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"11\" rx=\"2\"/><path d=\"M2 19h20\"/>", "lampada": "<path d=\"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"/>", "cal": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>", "barras": "<path d=\"M3 3v18h18\"/><path d=\"M7 16v-5M12 16V8M17 16v-8\"/>", "check": "<path d=\"M20 6 9 17l-5-5\"/>", "sol": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4\"/>", "lua": "<path d=\"M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z\"/>", "nuvemsol": "<path d=\"M12 2v2M4.9 4.9l1.4 1.4M2 12h2M17.7 6.3l1.4-1.4\"/><path d=\"M15.9 11.1A4 4 0 1 0 8.1 10\"/><path d=\"M17 20H8a4 4 0 1 1 .9-7.9A5 5 0 0 1 18 14h-1a3 3 0 0 1 0 6z\"/>", "alerta": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z\"/><path d=\"M12 9v4M12 17h.01\"/>", "alvo": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1.5\"/>", "lapis": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z\"/>", "seta_cima": "<path d=\"M12 19V5M5 12l7-7 7 7\"/>", "seta_baixo": "<path d=\"M12 5v14M19 12l-7 7-7-7\"/>", "transf": "<path d=\"M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13\"/>", "balanca": "<path d=\"M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z\"/>", "repetir": "<path d=\"M17 2l4 4-4 4\"/><path d=\"M3 11v-1a4 4 0 0 1 4-4h14\"/><path d=\"M7 22l-4-4 4-4\"/><path d=\"M21 13v1a4 4 0 0 1-4 4H3\"/>", "copiar": "<rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/>", "lixo": "<path d=\"M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6\"/>", "relogio": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "busca": "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/>", "digital": "<path d=\"M12 11v3a8 8 0 0 1-1 4M8 13a4 4 0 0 1 8 0v1M5 13a7 7 0 0 1 14 0v2M9 21a10 10 0 0 0 2-4M16 18c-.2 1-.5 2-1 3M2 12a10 10 0 0 1 18-6\"/>", "desfazer": "<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h11a5 5 0 0 1 0 10h-3\"/>", "banco": "<path d=\"M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z\"/>", "tag": "<path d=\"M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\"/>", "chave": "<circle cx=\"7.5\" cy=\"15.5\" r=\"4.5\"/><path d=\"m10.7 12.3 9.8-9.8M17 6l3 3M15 8l2 2\"/>", "baixar": "<path d=\"M12 3v12M7 10l5 5 5-5M5 21h14\"/>", "pessoa": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>", "lista": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "recibo": "<path d=\"M4 2v20l3-2 3 2 3-2 3 2 3-2 3 2V2l-3 2-3-2-3 2-3-2-3 2z\"/><path d=\"M8 9h8M8 13h6\"/>", "cadeado": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4\"/>", "info": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 16v-4M12 8h.01\"/>"};
+
+const ENG_PATH = "<path d=\"M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z\"/>";
+function ico(n, cls){ return `<svg class="${cls||'ico'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICO[n]||ICO.info}</svg>`; }
+var _syncState = 'offline';
+function engBtn(){ return `<button type="button" class="eng-btn ${_syncState}" onclick="openConfigMenu()" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ENG_PATH}<circle class="eng-dot" cx="12" cy="12" r="3.4"></circle></svg></button>`; }
+/* Emoji do começo de uma mensagem → tipo do ícone */
+const EMO_RE = /^\s*(?:\p{Extended_Pictographic}|️|‍|[↩⇄⚖✎✓])+\s*/u;
+function tipoDoEmoji(e){
+  if(!e) return null;
+  if(/⚠/.test(e)) return 'warn';
+  if(/🗑/.test(e)) return 'del';
+  if(/↩/.test(e)) return 'undo';
+  if(/🎉/.test(e)) return 'star';
+  if(/🔒|🔑/.test(e)) return 'lock';
+  if(/👆/.test(e)) return 'bio';
+  if(/🔴/.test(e)) return 'err';
+  if(/🟡/.test(e)) return 'sync';
+  if(/⚪/.test(e)) return 'off';
+  return 'ok';
+}
+const TOAST_ICO = { ok:['check','var(--green)'], warn:['alerta','var(--amber)'], del:['lixo','#ff7b7b'], undo:['desfazer','var(--muted)'],
+  star:['estrela','var(--amber)'], lock:['cadeado','var(--muted)'], bio:['digital','#6f9bff'], err:['alerta','#ff7b7b'], sync:['relogio','var(--amber)'], off:['info','var(--muted)'] };
+function separaEmoji(msg){
+  msg = String(msg||''); const m = msg.match(EMO_RE);
+  return m ? { tipo: tipoDoEmoji(m[0]), txt: msg.slice(m[0].length) } : { tipo:null, txt:msg };
+}
+function bolhaToast(tipo){ const t = TOAST_ICO[tipo]; return t ? `<span class="t-ic" style="background:${t[1]}">${ico(t[0])}</span>` : ''; }
 function toast(msg, wide=false){
   const el = document.getElementById('toast');
   el.classList.remove('acao');
-  el.textContent = msg;
+  const sp = separaEmoji(msg);
+  el.innerHTML = bolhaToast(sp.tipo) + `<span>${escapeHtml(sp.txt)}</span>`;
   el.classList.toggle('wide', !!wide);
   el.classList.add('show');
   clearTimeout(el._t);
@@ -3054,6 +3150,7 @@ function renderAll(){
   renderReceber();
   renderContas();
   try{ renderMetasTudo(); }catch(e){ console.error(e); }
+  try{ renderTabHead(); }catch(e){ console.error(e); }
 }
 
 /* ─── CÁLCULOS ─────────────────────────────────────────────── */
@@ -3211,7 +3308,7 @@ function salvarPerfil(){
 function renderDashGreeting(){
   const h = new Date().getHours();
   const saudacao = h<12 ? 'Bom dia' : h<18 ? 'Boa tarde' : 'Boa noite';
-  const emojiPeriodo = h<6 ? '🌙' : h<12 ? '☀️' : h<18 ? '🌤️' : '🌙';
+  const emojiPeriodo = ico(h<6 ? 'lua' : h<12 ? 'sol' : h<18 ? 'nuvemsol' : 'lua', 'ico periodo');
   let dataStr = new Date().toLocaleDateString('pt-BR',{weekday:'long', day:'numeric', month:'long'});
   dataStr = dataStr.charAt(0).toUpperCase() + dataStr.slice(1);
   const el = document.getElementById('dash-greeting');
@@ -3222,7 +3319,7 @@ function renderDashGreeting(){
     ? `<img class="dash-greeting-avatar" src="${foto}" alt="" onclick="openPerfilModal()">`
     : `<span class="dash-greeting-avatar" onclick="openPerfilModal()">${iniciaisPerfil(nome)}</span>`;
   const saudacaoTexto = nome ? `${saudacao}, ${escapeHtml(nome)}` : saudacao;
-  el.innerHTML = `${avatarHtml}<div class="dash-greeting-info"><span class="dash-greeting-name">${emojiPeriodo} ${saudacaoTexto}</span><span class="dash-greeting-date">${dataStr}</span></div>`;
+  el.innerHTML = `${avatarHtml}<div class="dash-greeting-info"><span class="dash-greeting-name">${saudacaoTexto} ${emojiPeriodo}</span><span class="dash-greeting-date">${dataStr}</span></div>${engBtn()}`;
 }
 function renderDashboard(){
   renderDashGreeting();
@@ -3440,7 +3537,7 @@ function renderCategoriaChart(tipo){
   const chartEl = document.getElementById(tipo==='pagar' ? 'cat-chart' : 'cat-chart-receber');
   if(!cats.length){
     const msg = tipo==='pagar' ? 'Nenhuma despesa lançada neste mês.' : 'Nenhuma receita lançada neste mês.';
-    chartEl.innerHTML = `<div class="empty-state"><span class="emoji">📊</span>${msg}</div>`;
+    chartEl.innerHTML = `<div class="empty-state"><span class="emoji">${ico('barras')}</span>${msg}</div>`;
     return;
   }
   const total = cats.reduce((s,[,v])=>s+v,0);
@@ -3545,7 +3642,7 @@ function renderCategoriaDetalheModal(){
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
       <div class="li-body">
-        <div class="li-title">${escapeHtml(tituloLanc(d))}${d.recId?' <span title="Conta recorrente" style="opacity:.75">🔁</span>':''}</div>
+        <div class="li-title">${escapeHtml(tituloLanc(d))}${d.recId?' <span title="Conta recorrente" class="rec-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>':''}</div>
         <div class="li-sub"><span>${contaNome(d.contaId)}</span><span>${dateLabel}</span></div>
       </div>
       <div class="li-val ${isPagar?'pagar':'receber'}">${fmtMoney(d.val)}</div>
@@ -3681,8 +3778,9 @@ function compareVenc(a, b){
 // Classifica um lançamento num grupo de urgência, pra exibição agrupada
 // (Atrasadas / Vence hoje / Esta semana / Mais tarde / Pagas-Recebidas).
 const GRUPO_ORDEM = ['atrasada','hoje','semana','depois','feito'];
-const GRUPO_LABELS_PAGAR   = { atrasada:'⚠️ Atrasadas', hoje:'📅 Vence hoje', semana:'Esta semana', depois:'Mais tarde', feito:'✅ Pagas' };
-const GRUPO_LABELS_RECEBER = { atrasada:'⚠️ Atrasadas', hoje:'📅 Recebe hoje', semana:'Esta semana', depois:'Mais tarde', feito:'✅ Recebidas' };
+const GRUPO_ICO = { atrasada:'alerta', hoje:'cal', semana:'relogio', depois:'cal', feito:'check' };
+const GRUPO_LABELS_PAGAR   = { atrasada:'Atrasadas', hoje:'Vence hoje', semana:'Esta semana', depois:'Mais tarde', feito:'Pagas' };
+const GRUPO_LABELS_RECEBER = { atrasada:'Atrasadas', hoje:'Recebe hoje', semana:'Esta semana', depois:'Mais tarde', feito:'Recebidas' };
 function classificarGrupo(venc, feito){
   if(feito) return 'feito';
   if(!venc) return 'depois';
@@ -3704,7 +3802,7 @@ function pagarItemHtml(d, idx, sel){
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
       <div class="li-body" onclick="${bodyOnClick}">
-        <div class="li-title">${escapeHtml(tituloLanc(d))}${d.recId?' <span title="Conta recorrente" style="opacity:.75">🔁</span>':''}</div>
+        <div class="li-title">${escapeHtml(tituloLanc(d))}${d.recId?' <span title="Conta recorrente" class="rec-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>':''}</div>
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(d.cat||'Outros')}</span><span>${contaNome(d.contaId)}</span><span class="${urgenciaClass(d.venc,d.pago)}">${labelVencimento(d.venc,d.pago)}</span></div>
       </div>
       <div class="li-val pagar">${fmtMoney(d.val)}</div>
@@ -3733,8 +3831,8 @@ function renderPagar(){
     };
     const msg = EMPTY_MSG_PAGAR[filterPagar] || EMPTY_MSG_PAGAR.todas;
     el.innerHTML = searchPagar
-      ? `<div class="empty-state"><span class="emoji">🔎</span>Nenhum resultado para "${escapeHtml(searchPagar)}".</div>`
-      : `<div class="empty-state"><span class="emoji">${msg.emoji}</span>${msg.txt}</div>`;
+      ? `<div class="empty-state"><span class="emoji">${ico('busca')}</span>Nenhum resultado para "${escapeHtml(searchPagar)}".</div>`
+      : `<div class="empty-state"><span class="emoji">${ico(msg.emoji==='📥'?'seta_baixo':'seta_cima')}</span>${msg.txt}</div>`;
     updateSelectionBar('pagar');
     return;
   }
@@ -3747,7 +3845,7 @@ function renderPagar(){
     let idxG = 0;
     el.innerHTML = GRUPO_ORDEM.filter(g=>grupos[g] && grupos[g].length).map(g=>{
       const itensHtml = grupos[g].map(d=>pagarItemHtml(d, idxG++, sel)).join('');
-      return `<div class="list-section-header ${g==='atrasada'?'urgent':g==='hoje'?'soon':''}"><span>${GRUPO_LABELS_PAGAR[g]}</span><span class="count">${grupos[g].length}</span></div>${itensHtml}`;
+      return `<div class="list-section-header ${g==='atrasada'?'urgent':g==='hoje'?'soon':''}"><span class="grp-tit">${ico(GRUPO_ICO[g])}${GRUPO_LABELS_PAGAR[g]}</span><span class="count">${grupos[g].length}</span></div>${itensHtml}`;
     }).join('');
   } else {
     el.innerHTML = list.map((d, idx)=>pagarItemHtml(d, idx, sel)).join('');
@@ -3851,7 +3949,7 @@ function receberItemHtml(r, idx, sel){
         <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"></path></svg>
       </div>
       <div class="li-body" onclick="${bodyOnClick}">
-        <div class="li-title">${escapeHtml(tituloLanc(r))}${r.recId?' <span title="Conta recorrente" style="opacity:.75">🔁</span>':''}</div>
+        <div class="li-title">${escapeHtml(tituloLanc(r))}${r.recId?' <span title="Conta recorrente" class="rec-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>':''}</div>
         <div class="li-sub"><span class="li-tag" style="background:${catMeta.color}22;color:${catMeta.color}">${escapeHtml(r.cat||'Outros')}</span><span>${contaNome(r.contaId)}</span><span class="${urgenciaClass(r.data,r.recebido)}">${labelVencimento(r.data,r.recebido,'receber')}</span></div>
       </div>
       <div class="li-val receber">${fmtMoney(r.val)}</div>
@@ -3879,8 +3977,8 @@ function renderReceber(){
     };
     const msg = EMPTY_MSG_RECEBER[filterReceber] || EMPTY_MSG_RECEBER.todas;
     el.innerHTML = searchReceber
-      ? `<div class="empty-state"><span class="emoji">🔎</span>Nenhum resultado para "${escapeHtml(searchReceber)}".</div>`
-      : `<div class="empty-state"><span class="emoji">${msg.emoji}</span>${msg.txt}</div>`;
+      ? `<div class="empty-state"><span class="emoji">${ico('busca')}</span>Nenhum resultado para "${escapeHtml(searchReceber)}".</div>`
+      : `<div class="empty-state"><span class="emoji">${ico(msg.emoji==='📥'?'seta_baixo':'seta_cima')}</span>${msg.txt}</div>`;
     updateSelectionBar('receber');
     return;
   }
@@ -3892,7 +3990,7 @@ function renderReceber(){
     let idxG = 0;
     el.innerHTML = GRUPO_ORDEM.filter(g=>grupos[g] && grupos[g].length).map(g=>{
       const itensHtml = grupos[g].map(r=>receberItemHtml(r, idxG++, sel)).join('');
-      return `<div class="list-section-header ${g==='atrasada'?'urgent':g==='hoje'?'soon':''}"><span>${GRUPO_LABELS_RECEBER[g]}</span><span class="count">${grupos[g].length}</span></div>${itensHtml}`;
+      return `<div class="list-section-header ${g==='atrasada'?'urgent':g==='hoje'?'soon':''}"><span class="grp-tit">${ico(GRUPO_ICO[g])}${GRUPO_LABELS_RECEBER[g]}</span><span class="count">${grupos[g].length}</span></div>${itensHtml}`;
     }).join('');
   } else {
     el.innerHTML = list.map((r, idx)=>receberItemHtml(r, idx, sel)).join('');
@@ -4038,7 +4136,7 @@ function renderRecorrentes(){
       ${lapis(`editarRecorrente('pagar',${r.id})`)}
       <button class="li-del" onclick="delRecorrentePagar(${r.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>
     </div>`;
-  }).join('') : `<div class="empty-state"><span class="emoji">📤</span>Nenhuma conta a pagar recorrente ainda.</div>`;
+  }).join('') : `<div class="empty-state"><span class="emoji">${ico('seta_cima')}</span>Nenhuma conta a pagar recorrente ainda.</div>`;
 
   const elR = document.getElementById('recorrentes-receber-list');
   const listR = finData.recorrentesReceber || [];
@@ -4057,7 +4155,7 @@ function renderRecorrentes(){
       ${lapis(`editarRecorrente('receber',${r.id})`)}
       <button class="li-del" onclick="delRecorrenteReceber(${r.id})"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"></path></svg></button>
     </div>`;
-  }).join('') : `<div class="empty-state"><span class="emoji">📥</span>Nenhuma conta a receber recorrente ainda.</div>`;
+  }).join('') : `<div class="empty-state"><span class="emoji">${ico('seta_baixo')}</span>Nenhuma conta a receber recorrente ainda.</div>`;
 }
 function toggleRecorrentePagar(id){
   haptic();
@@ -4230,7 +4328,7 @@ function renderContas(){
   const n = ativas.length;
   document.getElementById('contas-total-sub').textContent = n ? `${n} conta${n>1?'s':''} ativa${n>1?'s':''}${inativas.length?` · ${inativas.length} inativa${inativas.length>1?'s':''}`:''}` : 'Nenhuma conta ativa';
   const el = document.getElementById('contas-list');
-  if(!finData.contas.length){ el.innerHTML = `<div class="empty-state"><span class="emoji">🏦</span>Nenhuma conta cadastrada.</div>`; return; }
+  if(!finData.contas.length){ el.innerHTML = `<div class="empty-state"><span class="emoji">${ico('banco')}</span>Nenhuma conta cadastrada.</div>`; return; }
   const chave = (on, acao)=>`<button type="button" class="acc-switch ${on?'on':''}" role="switch" aria-checked="${on}" onclick="event.stopPropagation();${acao}"><span class="tg"></span><small>${on?'Ativa':'Inativa'}</small></button>`;
   const icoExt = '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>';
   el.innerHTML = ativas.map((c, idx)=>{
@@ -4252,8 +4350,8 @@ function renderContas(){
         <div><small>Saldo atual</small><b class="acc-money" style="color:${saldo<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo)}</b></div>
         ${pv.temMov ? `<div><small>Previsão fim do mês</small><b class="acc-money prev" style="color:${pv.fim<0?'var(--red)':'var(--green)'}">${fmtMoney(pv.fim)}</b></div>` : ''}
       </div>
-      ${(r=>r>0.004?`<div class="acc-res"><span class="acc-res-ic">🎯</span><span><span class="acc-money">${fmtMoney(r)}</span> reservado em metas · livre <b class="acc-money" style="color:${saldo-r<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo-r)}</b></span></div>`:'')(reservadoConta(c.id))}
-      ${pv.diaNeg ? `<div class="acc-alerta">⚠️ Fica negativa ${pv.diaNeg===todayISO()?'hoje':'dia '+fmtDate(pv.diaNeg).slice(0,5)}. Transfira antes.</div>` : ''}
+      ${(r=>r>0.004?`<div class="acc-res"><span class="acc-res-ic">${ico('alvo')}</span><span><span class="acc-money">${fmtMoney(r)}</span> reservado em metas · livre <b class="acc-money" style="color:${saldo-r<0?'var(--red)':'var(--white)'}">${fmtMoney(saldo-r)}</b></span></div>`:'')(reservadoConta(c.id))}
+      ${pv.diaNeg ? `<div class="acc-alerta">${ico('alerta')} Fica negativa ${pv.diaNeg===todayISO()?'hoje':'dia '+fmtDate(pv.diaNeg).slice(0,5)}. Transfira antes.</div>` : ''}
       <div class="acc-foot">
         <span class="acc-upd">${ultimoMovConta(c.id)}</span>
         <button type="button" class="acc-ext" onclick="event.stopPropagation();abrirExtrato(${c.id})">${icoExt}Extrato</button>
@@ -4456,7 +4554,7 @@ function renderTransferencias(){
   const md = curMonthData();
   const list = [...(md.transferencias||[])].sort((a,b)=> (b.data||'').localeCompare(a.data||''));
   const el = document.getElementById('transferencias-list');
-  if(!list.length){ el.innerHTML = `<div class="empty-state"><span class="emoji">🔁</span>Nenhuma transferência neste mês.</div>`; return; }
+  if(!list.length){ el.innerHTML = `<div class="empty-state"><span class="emoji">${ico('transf')}</span>Nenhuma transferência neste mês.</div>`; return; }
   const totalT = list.length;
   const mostrar = _transfTodas ? list : list.slice(0,3);
   el.innerHTML = mostrar.map((t, idx)=>`
@@ -4482,7 +4580,12 @@ function openModal(id){
 }
 function closeModal(id){ document.getElementById(id).classList.remove('show'); }
 function confirmAction(title, msg, cb, cbAll, labelOne, estilo){
-  document.getElementById('confirm-title').textContent = title;
+  { const m = String(title||'').match(EMO_RE); const e = m ? m[0] : '';
+    const nome = /🗑/.test(e) ? 'lixo' : /🏷/.test(e) ? 'tag' : /🔁/.test(e) ? 'repetir' : /🔑/.test(e) ? 'chave' : /📥/.test(e) ? 'baixar' : /👆/.test(e) ? 'digital' : (estilo==='primary' ? 'info' : 'alerta');
+    const cor = estilo==='primary' ? 'blue' : (/🔑|📥|👆/.test(e) ? 'amber' : 'red');
+    document.getElementById('confirm-ic').className = 'confirm-ic ' + cor;
+    document.getElementById('confirm-ic').innerHTML = ico(nome);
+    document.getElementById('confirm-title').textContent = m ? String(title).slice(m[0].length) : title; }
   document.getElementById('confirm-msg').textContent = msg;
   const btn = document.getElementById('confirm-btn');
   const newBtn = btn.cloneNode(true);
@@ -4645,7 +4748,7 @@ function renderDataChips(tipo){
   document.getElementById(`${tipo}-data-chips`).innerHTML =
     [['Hoje',hoje],['Ontem',ontem],['Amanhã',amanha]].map(([l,iso])=>
       `<button type="button" class="pchip ${v===iso?'on':''}" onclick="setDataLanc('${tipo}','${iso}')">${l}</button>`).join('') +
-    `<button type="button" class="pchip ${outra?'on':''}" onclick="abrirCalendario('${tipo}')">📅 ${outra ? fmtDate(v) : 'Outra data'}</button>`;
+    `<button type="button" class="pchip ${outra?'on':''}" onclick="abrirCalendario('${tipo}')">${ico('cal')}${outra ? fmtDate(v) : 'Outra data'}</button>`;
 }
 function renderCatContaChips(tipo){
   const selCat = document.getElementById(`${tipo}-cat`);
@@ -4859,8 +4962,8 @@ function renderPessoas(){
   }).join('') : '';
   if(ordem.length) return;
   document.getElementById('pess-lista').innerHTML = ordem.length ? ordem.map(([x,i])=>
-    `<div class="pess-row"><input value="${escapeHtml(x.nome)}" onchange="pessRenomear(${i}, this.value)"><small>${escapeHtml(x.cat||'')}</small><button onclick="pessExcluir(${i})" aria-label="Remover">🗑</button>${_pessTipo==='pagar' ? `<div class="pess-pix"><input value="${escapeHtml(x.pix||'')}" placeholder="+ chave Pix" onchange="pessSalvarPix(${i}, this.value)">${x.pix?`<button class="btn-pix" onclick="copiarTexto(this.previousElementSibling.value)">📋 Copiar</button>`:''}</div>` : ''}</div>`).join('')
-    : `<div class="empty-state"><span class="emoji">👤</span>${_pessTipo==='pagar'?'Nenhum fornecedor ainda. Eles entram aqui sozinhos ao lançar uma despesa. Depois é só tocar no lápis para guardar a chave Pix.':'Nenhum cliente ainda. Eles entram aqui sozinhos ao lançar uma receita.'}</div>`;
+    `<div class="pess-row"><input value="${escapeHtml(x.nome)}" onchange="pessRenomear(${i}, this.value)"><small>${escapeHtml(x.cat||'')}</small><button onclick="pessExcluir(${i})" aria-label="Remover">🗑</button>${_pessTipo==='pagar' ? `<div class="pess-pix"><input value="${escapeHtml(x.pix||'')}" placeholder="+ chave Pix" onchange="pessSalvarPix(${i}, this.value)">${x.pix?`<button class="btn-pix" onclick="copiarTexto(this.previousElementSibling.value)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar</button>`:''}</div>` : ''}</div>`).join('')
+    : `<div class="empty-state"><span class="emoji">${ico('pessoa')}</span>${_pessTipo==='pagar'?'Nenhum fornecedor ainda. Eles entram aqui sozinhos ao lançar uma despesa. Depois é só tocar no lápis para guardar a chave Pix.':'Nenhum cliente ainda. Eles entram aqui sozinhos ao lançar uma receita.'}</div>`;
 }
 function pessAdicionar(){
   const el = document.getElementById('pess-novo');
@@ -4979,11 +5082,62 @@ function metaInfo(m){
   } else if(pct < 10){ status = 'Começando'; tom = 'roxo'; }
   return { tem, alvo, falta, pct, conquistada, porMes, status, tom, restantes };
 }
-function anelMeta(pct, cor, tam){
+function anelMeta(pct, cor, tam, icone){
   const r = tam/2 - 4, C = 2*Math.PI*r;
   return `<span class="meta-anel" style="width:${tam}px;height:${tam}px"><svg width="${tam}" height="${tam}" viewBox="0 0 ${tam} ${tam}" aria-hidden="true">
     <circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="var(--surface3)" stroke-width="5"></circle>
-    <circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="${cor}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${tam/2} ${tam/2})"></circle></svg><b>${pct}%</b></span>`;
+    <circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="${cor}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C*pct/100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 ${tam/2} ${tam/2})"></circle></svg>${icone ? `<b class="anel-ic" style="color:${cor}">${ico(icone)}</b>` : `<b>${pct}%</b>`}</span>`;
+}
+
+function renderTabHead(){
+  const t = document.getElementById('hdr-titulo'); if(!t) return;
+  const sub = document.getElementById('hdr-sub');
+  const nomes = { financeiro:'Financeiro', metas:'Metas', contas:'Contas' };
+  t.textContent = nomes[activeTab] || '';
+  let txt = '';
+  if(activeTab==='financeiro'){
+    const md = curMonthData();
+    const ap = (md.despesas||[]).filter(d=>!d.pago).length, ar = (md.receitas||[]).filter(r=>!r.recebido).length;
+    txt = `${ap} ${ap===1?'conta':'contas'} a pagar · ${ar} a receber`;
+  } else if(activeTab==='metas'){
+    const ms = metasLista();
+    txt = ms.length ? `${fmtMoney(ms.reduce((s,m)=>s+Math.max(0,metaTem(m)),0))} guardados` : 'Nenhuma meta ainda';
+  } else if(activeTab==='contas'){
+    const n = contasAtivas().length; txt = `${n} ${n===1?'conta ativa':'contas ativas'}`;
+  }
+  sub.textContent = txt;
+  sub.classList.toggle('meta-money', activeTab==='metas');
+  document.getElementById('hdr-eng').innerHTML = activeTab==='dashboard' ? '' : engBtn();
+}
+function renderAjustesSync(){
+  const el = document.getElementById('ajustes-sync'); if(!el) return;
+  const txt = { synced:'Sincronizado · nos dois celulares', syncing:'Enviando alterações…', offline:'Sem conexão com a nuvem', error:'Erro ao sincronizar' }[_syncState] || _syncState;
+  el.className = 'ajustes-sync ' + _syncState;
+  el.innerHTML = `<i></i><span><b>${txt}</b></span>`;
+}
+
+const META_ICONES = [['aviao','Viagem'],['casa','Casa/obra'],['escudo','Reserva'],['carro','Carro'],['estudo','Estudos'],['presente','Presente'],['coracao','Família'],['notebook','Eletrônico'],['estrela','Sonho']];
+let _metaIcone = 'estrela', _metaIconeManual = false;
+function iconePeloNome(n, tipo){
+  n = normTxt(n||'');
+  if(/viag|ferias|passag|hotel|praia|disney|europa|cruzeiro|trip/.test(n)) return 'aviao';
+  if(/constru|obra|casa|reforma|apart|ape\b|terreno|moveis|cozinha/.test(n)) return 'casa';
+  if(/reserva|emergenc|seguranc|colchao/.test(n)) return 'escudo';
+  if(/carro|moto|veicul|automov/.test(n)) return 'carro';
+  if(/estud|curso|facul|escola|pos\b|mba|intercamb/.test(n)) return 'estudo';
+  if(/presente|natal|aniver|casamento|festa/.test(n)) return 'presente';
+  if(/famil|filho|bebe|filha|pet|cachorro/.test(n)) return 'coracao';
+  if(/celular|iphone|notebook|computador|tv\b|televis|eletron|video ?game/.test(n)) return 'notebook';
+  return tipo==='reserva' ? 'escudo' : 'estrela';
+}
+function metaIconeDe(m){ return m.icone || iconePeloNome(m.nome, m.tipo); }
+function renderMetaIcones(){
+  document.getElementById('meta-icones').innerHTML = META_ICONES.map(([k,lb])=>`<button type="button" class="mi-op ${k===_metaIcone?'sel':''}" onclick="_metaIcone='${k}';_metaIconeManual=true;renderMetaIcones()">${ico(k)}<span>${lb}</span></button>`).join('');
+}
+function metaSugereIcone(){
+  if(_metaIconeManual) return;
+  _metaIcone = iconePeloNome(document.getElementById('meta-nome').value, _metaTipo);
+  renderMetaIcones();
 }
 function renderMetasTudo(){ renderMetas(); renderDashMetas(); renderDashLimites(); renderToque(); renderLivreHero(); }
 function reservadoConta(cid){ return metasLista().filter(m=>m.contaId===cid).reduce((s,m)=>s+Math.max(0,metaTem(m)),0); }
@@ -4993,7 +5147,7 @@ function renderLivreHero(){
   const res = totalReservado();
   if(res<=0.004){ el.style.display='none'; return; }
   const livre = saldoTotalContas() - res;
-  el.innerHTML = `<span>Livre para gastar <b class="dash-money" style="color:${livre<0?'#FFB4B4':'#fff'}">${fmtMoney(livre)}</b></span><span class="hl-mut">🎯 <span class="dash-money">${fmtMoney(res)}</span> nas metas</span>`;
+  el.innerHTML = `<span>Livre para gastar <b class="dash-money" style="color:${livre<0?'#FFB4B4':'#fff'}">${fmtMoney(livre)}</b></span><span class="hl-mut">${ico('alvo')} <span class="dash-money">${fmtMoney(res)}</span> nas metas</span>`;
   el.style.display = 'flex';
 }
 function contaPadraoMeta(){
@@ -5045,7 +5199,7 @@ function renderMetas(){
   seg.style.display = metas.length ? '' : 'none';
   if(metas.length) requestAnimationFrame(()=>positionSegIndicator(seg));
   if(!metas.length){
-    lista.innerHTML = `<div class="empty-state metas-vazio"><span class="emoji">🎯</span><b>Nenhuma meta ainda</b>Crie a primeira: uma viagem, a obra, uma reserva de emergência…<button type="button" class="btn btn-primary" style="margin-top:14px" onclick="openMetaForm()">+ Criar meta</button></div>`;
+    lista.innerHTML = `<div class="empty-state metas-vazio"><span class="emoji">${ico('alvo')}</span><b>Nenhuma meta ainda</b>Crie a primeira: uma viagem, a obra, uma reserva de emergência…<button type="button" class="btn btn-primary" style="margin-top:14px" onclick="openMetaForm()">+ Criar meta</button></div>`;
     return;
   }
   let vis = ativos.filter(x=>_metasFiltro==='todas' || (x.m.tipo||'sonho')===_metasFiltro);
@@ -5056,8 +5210,8 @@ function renderMetas(){
       : `<span>Sem prazo · <b class="meta-money">${fmtMoney(metaGuardadoMes(m))}</b> este mês</span>`;
     return `<div class="meta-card ${i.conquistada?'conquistada':''}" style="animation-delay:${staggerDelay(idx)}">
       <div class="meta-linha">
-        ${anelMeta(i.pct, m.cor||'#1E56C7', 48)}
-        <div class="meta-txt"><div class="meta-nome">${escapeHtml(m.nome)}</div><div class="meta-sub"><span class="meta-money">${fmtMoney(i.tem)}</span> de <span class="meta-money">${fmtMoney(i.alvo)}</span>${m.contaId?` · ${escapeHtml((finData.contas.find(c=>c.id===m.contaId)||{}).nome||'')}`:''}</div></div>
+        ${anelMeta(i.pct, m.cor||'#1E56C7', 48, metaIconeDe(m))}
+        <div class="meta-txt"><div class="meta-nome">${escapeHtml(m.nome)}</div><div class="meta-sub"><span class="meta-money">${fmtMoney(i.tem)}</span> de <span class="meta-money">${fmtMoney(i.alvo)}</span> · ${i.pct}%${m.contaId?` · ${escapeHtml((finData.contas.find(c=>c.id===m.contaId)||{}).nome||'')}`:''}</div></div>
         <span class="meta-chip ${i.tom}">${i.conquistada?'✓ ':''}${i.status}</span>
         ${lapis(`openMetaForm(${m.id})`)}
       </div>
@@ -5069,13 +5223,13 @@ function renderDashMetas(){
   const el = document.getElementById('dash-metas'); if(!el) return;
   const metas = metasLista().map(m=>({m, i:metaInfo(m)})).filter(x=>!x.i.conquistada);
   if(!metas.length){
-    el.innerHTML = metasLista().length ? '' : `<button type="button" class="dash-metas-cta" onclick="switchTab('metas')">🎯 <span><b>Criem a primeira meta</b><small>Viagem, obra, reserva… o app mostra quanto guardar por mês.</small></span>›</button>`;
+    el.innerHTML = metasLista().length ? '' : `<button type="button" class="dash-metas-cta" onclick="switchTab('metas')"><span class="cta-ic">${ico('alvo')}</span><span><b>Criem a primeira meta</b><small>Viagem, obra, reserva… o app mostra quanto guardar por mês.</small></span>›</button>`;
     return;
   }
   metas.sort((a,b)=>((a.m.prazo||'9999') < (b.m.prazo||'9999') ? -1 : 1));
   el.innerHTML = `<div class="dash-sec-tit"><span>Metas</span><button type="button" onclick="switchTab('metas')">Ver todas ›</button></div>
     <div class="dash-metas-row">${metas.slice(0,4).map(({m,i})=>`<button type="button" class="dash-meta" onclick="abrirGuardar(${m.id})" aria-label="Guardar em ${escapeHtml(m.nome)}">
-      ${anelMeta(i.pct, m.cor||'#1E56C7', 54)}<span class="dm-nome">${escapeHtml(m.nome)}</span><span class="dm-prazo">${m.prazo?prazoTxt(m.prazo):'sem prazo'}</span></button>`).join('')}</div>`;
+      ${anelMeta(i.pct, m.cor||'#1E56C7', 54, metaIconeDe(m))}<span class="dm-nome">${escapeHtml(m.nome)}</span><span class="dm-prazo">${i.pct}% · ${m.prazo?prazoTxt(m.prazo):'sem prazo'}</span></button>`).join('')}</div>`;
 }
 function gastosCategoriaMes(y, m){
   const md = finData.months[mKey(y,m)] || {}; const tot = {};
@@ -5151,7 +5305,7 @@ function toqueProximo(){ haptic(); _toqueIdx++; renderToque(); }
 function toqueFechar(){ try{ localStorage.setItem('aj_toque_off', todayISO()); }catch(e){} renderToque(); toast('Toque do dia escondido até amanhã'); }
 
 /* ── Formulário da meta ── */
-function setMetaTipo(t){ _metaTipo = t; document.querySelectorAll('#meta-tipo button').forEach(b=>b.classList.toggle('active', b.dataset.v===t)); }
+function setMetaTipo(t){ _metaTipo = t; try{ if(document.getElementById('meta-icones').innerHTML) metaSugereIcone(); }catch(e){} document.querySelectorAll('#meta-tipo button').forEach(b=>b.classList.toggle('active', b.dataset.v===t)); }
 function renderMetaPrazo(){
   document.getElementById('meta-prazo-txt').textContent = prazoTxt(_metaPrazo);
   document.getElementById('meta-semprazo-btn').style.display = _metaPrazo ? '' : 'none';
@@ -5180,6 +5334,7 @@ function openMetaForm(id){
   _metaPrazo = m ? (m.prazo||null) : null;
   _metaCor = m ? (m.cor||'#1E56C7') : ['#1E56C7','#2FBE73','#E0A93D','#8A5FD1','#2FA9BE'][metasLista().length % 5];
   renderMetaPrazo(); renderMetaCores();
+  _metaIcone = m ? metaIconeDe(m) : 'estrela'; _metaIconeManual = !!(m && m.icone); renderMetaIcones();
   _metaConta = m ? (m.contaId||contaPadraoMeta()) : contaPadraoMeta(); renderMetaConta();
   const h = document.getElementById('meta-historico');
   if(m && (m.aportes||[]).length){
@@ -5200,10 +5355,10 @@ function salvarMeta(){
   const metas = metasLista();
   if(id){
     const m = metas.find(x=>x.id===id); if(!m) return;
-    Object.assign(m, { nome, alvo, tipo:_metaTipo, prazo:_metaPrazo, cor:_metaCor, contaId:_metaConta });
+    Object.assign(m, { nome, alvo, tipo:_metaTipo, prazo:_metaPrazo, cor:_metaCor, contaId:_metaConta, icone:_metaIcone });
   } else {
     const d = new Date();
-    const m = { id: (finData.metasNextId||1), nome, alvo, tipo:_metaTipo, prazo:_metaPrazo, cor:_metaCor, contaId:_metaConta, aportes:[],
+    const m = { id: (finData.metasNextId||1), nome, alvo, tipo:_metaTipo, prazo:_metaPrazo, cor:_metaCor, contaId:_metaConta, icone:_metaIcone, aportes:[],
       criadaEm:`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}` };
     finData.metasNextId = m.id + 1;
     const ini = lerValor('meta-inicial');
@@ -5287,17 +5442,17 @@ function movimentosConta(contaId, y, m){
   const ef = [], prev = [];
   const pad = `${y}-${String(m+1).padStart(2,'0')}-01`;
   (md.receitas||[]).forEach(r=>{ if(r.contaId!==contaId) return;
-    const mov = { data:r.data||pad, titulo:tituloLanc(r), sub:r.cat||'Receita', valor:r.val, ic:'in', simb:'↓', acao:`extAbrirLanc('receber',${y},${m},${r.id})` };
+    const mov = { data:r.data||pad, titulo:tituloLanc(r), sub:r.cat||'Receita', valor:r.val, ic:'in', simb:ico('seta_baixo'), acao:`extAbrirLanc('receber',${y},${m},${r.id})` };
     (r.recebido ? ef : prev).push(mov); });
   (md.despesas||[]).forEach(d=>{ if(d.contaId!==contaId) return;
-    const mov = { data:d.venc||pad, titulo:tituloLanc(d), sub:d.cat||'Despesa', valor:-d.val, ic:'out', simb:'↑', acao:`extAbrirLanc('pagar',${y},${m},${d.id})` };
+    const mov = { data:d.venc||pad, titulo:tituloLanc(d), sub:d.cat||'Despesa', valor:-d.val, ic:'out', simb:ico('seta_cima'), acao:`extAbrirLanc('pagar',${y},${m},${d.id})` };
     (d.pago ? ef : prev).push(mov); });
   (md.transferencias||[]).forEach(t=>{
-    if(t.contaOrigemId===contaId) ef.push({ data:t.data||pad, titulo:t.desc||'Transferência enviada', sub:'Para '+contaNome(t.contaDestinoId), valor:-t.valor, ic:'out', simb:'⇄', acao:`extExcluirTransf(${y},${m},${t.id})` });
-    if(t.contaDestinoId===contaId) ef.push({ data:t.data||pad, titulo:t.desc||'Transferência recebida', sub:'De '+contaNome(t.contaOrigemId), valor:t.valor, ic:'in', simb:'⇄', acao:`extExcluirTransf(${y},${m},${t.id})` });
+    if(t.contaOrigemId===contaId) ef.push({ data:t.data||pad, titulo:t.desc||'Transferência enviada', sub:'Para '+contaNome(t.contaDestinoId), valor:-t.valor, ic:'tr', simb:ico('transf'), acao:`extExcluirTransf(${y},${m},${t.id})` });
+    if(t.contaDestinoId===contaId) ef.push({ data:t.data||pad, titulo:t.desc||'Transferência recebida', sub:'De '+contaNome(t.contaOrigemId), valor:t.valor, ic:'tr', simb:ico('transf'), acao:`extExcluirTransf(${y},${m},${t.id})` });
   });
   (md.ajustes||[]).forEach(a=>{ if(a.contaId!==contaId) return;
-    ef.push({ data:a.data||pad, titulo:'Ajuste de saldo', sub:a.obs||'Acerto com o saldo do banco', valor:a.valor, ic:'aj', simb:'⚖', acao:`extExcluirAjuste(${y},${m},${a.id})` }); });
+    ef.push({ data:a.data||pad, titulo:'Ajuste de saldo', sub:a.obs||'Acerto com o saldo do banco', valor:a.valor, ic:'aj', simb:ico('balanca'), acao:`extExcluirAjuste(${y},${m},${a.id})` }); });
   return { ef, prev };
 }
 function saldoInicioMes(contaId, y, m){
@@ -5329,7 +5484,7 @@ function renderExtrato(){
   const linhaMov = (x, previsto)=>`<div class="ext-mov ${previsto?'prev':''}"><div class="ic ${x.ic}">${x.simb}</div><div class="tx"><b>${escapeHtml(x.titulo)}</b><small>${escapeHtml(x.sub)}${previsto?' · '+fmtDate(x.data):''}</small></div><span class="ext-money ${x.valor<0?'neg':'pos'}">${x.valor<0?'−':'+'} ${fmtMoney(Math.abs(x.valor))}</span>${x.acao.startsWith('extAbrirLanc') ? lapis(x.acao) : lixeiraBtn(x.acao)}</div>`;
   const listaEf = dias.length ? dias.map(d=>`<div class="ext-dia"><span>${fmtDate(d)} · ${diaSemanaCurto(d)}</span><span>saldo <span class="ext-money">${fmtMoney(saldoDia[d])}</span></span></div>` +
       asc.filter(x=>x.data===d).map(x=>linhaMov(x,false)).join('')).join('')
-    : `<div class="empty-state"><span class="emoji">🧾</span>Nenhuma movimentação efetivada neste mês.</div>`;
+    : `<div class="empty-state"><span class="emoji">${ico('recibo')}</span>Nenhuma movimentação efetivada neste mês.</div>`;
   const listaPrev = prev.length ? `<div class="ext-dia" style="margin-top:20px"><span>Previsto, ainda não pago/recebido</span><span>${prev.length}</span></div>` +
       prev.sort((a,b)=>a.data.localeCompare(b.data)).map(x=>linhaMov(x,true)).join('') : '';
   const atual = saldoConta(contaId);
@@ -5406,7 +5561,7 @@ function previewAjuste(){
   const gasto = a.dif < 0;
   let h = `Saldo no app em ${fmtDate(a.iso)}: <b>${fmtMoney(a.app)}</b>`;
   if(!a.temValor) h += '<br>Digite o saldo que aparece no app do banco.';
-  else if(a.dif === 0) h += '<br>✅ Já bate com o banco, nada para ajustar.';
+  else if(a.dif === 0) h += '<br>'+ico('check','ico ok')+' Já bate com o banco, nada para ajustar.';
   else h += `<br>Diferença: <b class="${gasto?'neg':'pos'}">${gasto?'−':'+'} ${fmtMoney(Math.abs(a.dif))}</b>` +
     (_ajModo==='lanc'
       ? (gasto ? ' — entra como <b>despesa paga</b> nesse dia (os gastinhos e Pix que não foram lançados).' : ' — entra como <b>receita recebida</b> nesse dia.')
@@ -5416,8 +5571,8 @@ function previewAjuste(){
   document.getElementById('ajuste-cat-wrap').style.display = (temDif && _ajModo==='lanc') ? '' : 'none';
   if(!temDif) return;
   document.getElementById('ajuste-modo-chips').innerHTML =
-    `<button type="button" class="pchip ${_ajModo==='lanc'?'on':''}" onclick="setAjModo('lanc')">${gasto?'💸 Lançar como gasto':'💰 Lançar como receita'}</button>` +
-    `<button type="button" class="pchip ${_ajModo==='ajuste'?'on':''}" onclick="setAjModo('ajuste')">⚖️ Só acertar o saldo</button>`;
+    `<button type="button" class="pchip ${_ajModo==='lanc'?'on':''}" onclick="setAjModo('lanc')">${gasto?'Lançar como gasto':'Lançar como receita'}</button>` +
+    `<button type="button" class="pchip ${_ajModo==='ajuste'?'on':''}" onclick="setAjModo('ajuste')">Só acertar o saldo</button>`;
   const tipoCat = gasto ? 'pagar' : 'receber';
   const sel = document.getElementById('ajuste-cat');
   if(sel.dataset.tipo !== tipoCat){
@@ -5466,7 +5621,7 @@ function cartaoResumoDash(tipo, aberto, total, qtd, pctFeito){
   const alvo = ()=>{ switchTab('financeiro'); const b = document.querySelectorAll('#seg-financeiro button')[isP?0:1]; if(b) setFinSubTab(tipo, b); };
   window['_dashAbre_'+tipo] = alvo;
   if(!total) return `<div class="bx" onclick="_dashAbre_${tipo}()"><div class="t">${isP?'A pagar':'A receber'}</div><span class="ok" style="color:var(--muted)">Nada lançado</span><small>neste mês</small></div>`;
-  if(!qtd) return `<div class="bx" onclick="_dashAbre_${tipo}()"><div class="t">${isP?'A pagar':'A receber'}</div><span class="ok">✅ ${isP?'Tudo pago':'Tudo recebido'}</span><small>${fmtMoneyDash(total)} no mês</small><div class="barra"><i style="width:100%;background:${corBarra}"></i></div></div>`;
+  if(!qtd) return `<div class="bx" onclick="_dashAbre_${tipo}()"><div class="t">${isP?'A pagar':'A receber'}</div><span class="ok">${ico('check')} ${isP?'Tudo pago':'Tudo recebido'}</span><small>${fmtMoneyDash(total)} no mês</small><div class="barra"><i style="width:100%;background:${corBarra}"></i></div></div>`;
   return `<div class="bx" onclick="_dashAbre_${tipo}()"><div class="t">${isP?'Falta pagar':'Falta receber'}</div><span class="dash-money" style="color:${cor}">${fmtMoney(aberto)}</span>
     <small>de <span class="dash-money" style="display:inline;font-size:inherit;font-weight:700;margin:0">${fmtMoney(total)}</span> · ${qtd} ${qtd===1?'conta':'contas'} em aberto</small>
     <div class="barra"><i style="width:${Math.max(0,Math.min(100,pctFeito)).toFixed(0)}%;background:${corBarra}"></i></div></div>`;
@@ -5509,7 +5664,7 @@ function renderProximos(){
     (md.receitas||[]).forEach(r=>{ if(!r.recebido && r.data && r.data>=hoje && r.data<=limite) itens.push({tipo:'receber', y:ky, m:km, x:r, data:r.data}); });
   });
   itens.sort((a,b)=>a.data.localeCompare(b.data) || (a.tipo==='pagar'?-1:1));
-  if(!itens.length){ el.innerHTML = '<div class="prox-vazio">🎉 Nada vencendo nos próximos 7 dias.</div>'; return; }
+  if(!itens.length){ el.innerHTML = '<div class="prox-vazio">'+ico('check')+' Nada vencendo nos próximos 7 dias.</div>'; return; }
   const amanha = isoMaisDias(1);
   el.innerHTML = itens.slice(0,8).map((it, idx)=>{
     const isP = it.tipo==='pagar';
@@ -5562,7 +5717,8 @@ function toastDesfazer(msg, snap){
   const el = document.getElementById('toast');
   el.classList.remove('wide');
   el.classList.add('acao');
-  el.innerHTML = `<span>${escapeHtml(msg)}</span><button onclick="desfazerAgora()">Desfazer</button>`;
+  const sp = separaEmoji(msg);
+  el.innerHTML = bolhaToast(sp.tipo || 'ok') + `<span>${escapeHtml(sp.txt)}</span><button onclick="desfazerAgora()">Desfazer</button>`;
   el.classList.add('show');
   clearTimeout(el._t);
   el._t = setTimeout(()=>{ el.classList.remove('show'); _snapDesfazer = null; }, 5000);
@@ -5928,7 +6084,7 @@ function contaNomeDigitado(){
 function previaSigla(){
   const el = document.getElementById('conta-sigla-prev'); if(!el) return;
   const c = { nome: document.getElementById('conta-nome').value, sigla: document.getElementById('conta-sigla').value.trim(), cor: selectedColor };
-  el.innerHTML = c.nome.trim() || c.sigla ? bancoBadge(c, 42) : '<span class="bk bk-42" style="background:var(--surface2);color:var(--muted)">🏦</span>';
+  el.innerHTML = c.nome.trim() || c.sigla ? bancoBadge(c, 42) : '<span class="bk bk-42" style="background:var(--surface2);color:var(--muted)">'+ico('banco')+'</span>';
   document.getElementById('conta-sigla').placeholder = c.nome.trim() ? 'Automática: ' + siglaConta({ nome:c.nome }) : 'Automática pelo nome';
 }
 
@@ -6047,7 +6203,7 @@ function novoAction(){
   if(activeTab==='metas'){ openMetaForm(); return; }
   openCadastroMenu();
 }
-function openConfigMenu(){ try{ atualizarUIBiometria(); atualizarLabelBloqueio(); }catch(e){} openModal('modal-config'); }
+function openConfigMenu(){ try{ atualizarUIBiometria(); atualizarLabelBloqueio(); renderAjustesSync(); }catch(e){} openModal('modal-config'); }
 function exportBackup(){
   const blob = new Blob([JSON.stringify(finData, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(blob);
