@@ -2483,17 +2483,41 @@ function defaultData(){
     // ensureCategoriasFields(). Semeadas aqui com as mesmas categorias e
     // cores que sempre existiram no app, pra não mudar nada visualmente
     // pra quem já usa.
+    // Categorias de 2027 (planilha de cadastro). Ao "Apagar todos os dados"
+    // o app já nasce com elas; dá pra editar e excluir normalmente.
     categoriasPagar: [
-      {nome:'Cartão de Crédito', cor:'#1E56C7'}, {nome:'Moradia', cor:'#2FA9BE'},
-      {nome:'Transporte', cor:'#E0A93D'}, {nome:'Saúde', cor:'#E05252'},
-      {nome:'Educação', cor:'#8A5FD1'}, {nome:'Assinaturas', cor:'#4FC3E8'},
-      {nome:'Impostos', cor:'#D97757'}, {nome:'Alimentação', cor:'#2FBE73'},
-      {nome:'Lazer', cor:'#E0559E'}, {nome:'Outros', cor:'#8A90A0'}
+      {nome:'Moradia', cor:'#2FA9BE'},
+      {nome:'Energia/Luz', cor:'#F2C94C'},
+      {nome:'Água', cor:'#4FC3E8'},
+      {nome:'Internet', cor:'#5B8DEF'},
+      {nome:'Móveis e eletro', cor:'#9C6B4E'},
+      {nome:'Mercado', cor:'#2FBE73'},
+      {nome:'Lanches e restaurantes', cor:'#F2994A'},
+      {nome:'Combustível', cor:'#E0A93D'},
+      {nome:'Seguro Veicular', cor:'#3D7DD8'},
+      {nome:'Manutenção do veículo', cor:'#7A869A'},
+      {nome:'IPVA e Licenciamento', cor:'#B07D2B'},
+      {nome:'Saúde', cor:'#E05252'},
+      {nome:'Cuidados pessoais', cor:'#E0559E'},
+      {nome:'Bebê', cor:'#F48FB1'},
+      {nome:'Ajuda à família', cor:'#A1887F'},
+      {nome:'Presentes', cor:'#C2185B'},
+      {nome:'Assinaturas', cor:'#26A69A'},
+      {nome:'Celular', cor:'#7E57C2'},
+      {nome:'Impostos', cor:'#D97757'},
+      {nome:'Empréstimos e financiamentos', cor:'#8D6E63'},
+      {nome:'Cartão de Crédito', cor:'#1E56C7'},
+      {nome:'Lazer', cor:'#AB47BC'},
+      {nome:'Educação', cor:'#8A5FD1'},
+      {nome:'Gastos avulsos', cor:'#90A4AE'},
+      {nome:'Outros', cor:'#8A90A0'}
     ],
     categoriasReceber: [
-      {nome:'Salário', cor:'#2FBE73'}, {nome:'Honorário / Serviço BPO', cor:'#1E56C7'},
-      {nome:'Freelance', cor:'#4FC3E8'}, {nome:'Investimento', cor:'#8A5FD1'},
-      {nome:'Reembolso', cor:'#E0A93D'}, {nome:'Outros', cor:'#8A90A0'}
+      {nome:'Salário', cor:'#2FBE73'},
+      {nome:'Freelance', cor:'#4FC3E8'},
+      {nome:'Rendimentos', cor:'#8A5FD1'},
+      {nome:'Reembolso', cor:'#E0A93D'},
+      {nome:'Outros', cor:'#8A90A0'}
     ]
   };
 }
@@ -6237,7 +6261,7 @@ function importBackup(evt){
   evt.target.value = '';
 }
 function confirmClearData(){
-  confirmAction('Apagar todos os dados?', 'Lançamentos, contas, recorrentes, fornecedores e chaves Pix serão apagados neste aparelho, no outro celular e na nuvem. Antes disso o app baixa um backup automático.', ()=>{
+  confirmAction('Apagar todos os dados?', 'Lançamentos, contas, recorrentes, fornecedores e chaves Pix serão apagados neste aparelho, no outro celular e na nuvem. As categorias voltam para a lista de 2027. Antes disso o app baixa um backup automático.', ()=>{
     try{ exportBackup(); }catch(e){}
     closeModal('modal-confirm');
     setTimeout(()=>{
